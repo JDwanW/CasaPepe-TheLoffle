@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import com.example.theloffle.core.UI_System.theme.ThemeMode
 import com.example.theloffle.features.configuración.presentation.model.SettingsViewModel
 
 @Composable
@@ -11,7 +12,9 @@ fun SettingsScreenRoot(
     viewModel: SettingsViewModel,
     onBackClick: () -> Unit,
     onNavigateToPersonalData: () -> Unit,
-    onLanguageClick: (String) -> Unit
+    onLanguageClick: (String) -> Unit,
+    selectedThemeMode: ThemeMode,
+    onThemeModeChange: (ThemeMode) -> Unit
 ) {
     SettingsScreen(
         backClick = onBackClick,
@@ -20,7 +23,9 @@ fun SettingsScreenRoot(
         },
         showDataPersonal = onNavigateToPersonalData,
         changePassword = {},
-        onLanguageClick = onLanguageClick
+        onLanguageClick = onLanguageClick,
+        selectedThemeMode = selectedThemeMode,
+        onThemeModeChange = onThemeModeChange
     )
 }
 

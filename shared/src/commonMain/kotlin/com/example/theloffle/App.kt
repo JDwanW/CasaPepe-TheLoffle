@@ -7,8 +7,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -17,8 +21,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.foundation.isSystemInDarkTheme
 //APP DATA
 import com.example.theloffle.core.UI_System.theme.AppColors
+import com.example.theloffle.core.UI_System.theme.AppPalettes
+import com.example.theloffle.core.UI_System.theme.LocalAppColors
+import com.example.theloffle.core.UI_System.theme.LocalThemeMode
+import com.example.theloffle.core.UI_System.theme.ThemeMode
 
 //ROUTE
 import com.example.theloffle.core.UI_System.components.BottomBar
@@ -140,6 +149,22 @@ fun App(
         }
     }
 
+    val themeMode by containerRepo.themeMode.collectAsState()
+    val systemDark = isSystemInDarkTheme()
+    val palette = AppPalettes.forMode(themeMode, systemDark)
+    val darkTheme = when (themeMode) {
+        ThemeMode.DARK -> true
+        ThemeMode.LIGHT -> false
+        ThemeMode.SYSTEM -> systemDark
+    }
+
+    CompositionLocalProvider(
+        LocalAppColors provides palette,
+        LocalThemeMode provides themeMode
+    ) {
+        MaterialTheme(
+            colorScheme = if (darkTheme) darkColorScheme() else lightColorScheme()
+        ) {
     Scaffold(
         containerColor = AppColors.background,
         bottomBar = {
@@ -448,7 +473,9 @@ fun App(
                         onBackClick = {
                             navController.popBackStack()
                         },
-                        onLanguageClick = onLanguageClick
+                        onLanguageClick = onLanguageClick,
+                        selectedThemeMode = themeMode,
+                        onThemeModeChange = { containerRepo.setThemeMode(it) }
 
                     )
                 }
@@ -469,6 +496,8 @@ fun App(
                     )
                 }
             }
+        }
+    }
         }
     }
 }

@@ -14,9 +14,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.theloffle.core.UI_System.theme.AppColors
+import com.example.theloffle.core.UI_System.theme.ThemeMode
 //for the icons
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
@@ -77,10 +81,15 @@ fun SettingsScreen(
     onLogoutClick: () -> Unit,
     showDataPersonal : () -> Unit,
     changePassword : () -> Unit,
-    onLanguageClick: (String) -> Unit
+    onLanguageClick: (String) -> Unit,
+    selectedThemeMode: ThemeMode,
+    onThemeModeChange: (ThemeMode) -> Unit
 ) {
 
     var showLanguageDialog by remember {
+        mutableStateOf(false)
+    }
+    var showAppearanceDialog by remember {
         mutableStateOf(false)
     }
 
@@ -106,7 +115,7 @@ fun SettingsScreen(
                 modifier = Modifier
                     .size(50.dp)
                     .clickable { backClick() },
-                tint = Color.Black
+                tint = AppColors.textPrimary
             )
 
             Spacer(Modifier.width(16.dp))
@@ -115,6 +124,7 @@ fun SettingsScreen(
                 text = stringResource(Res.string.settings_title),
                 fontSize = 26.sp,
                 fontWeight = FontWeight.Bold,
+                color = AppColors.textPrimary,
                 modifier = Modifier.align(Alignment.Center)
             )
 
@@ -158,8 +168,19 @@ fun SettingsScreen(
             title = stringResource(Res.string.settings_appearance),
             subtitle = stringResource(Res.string.settings_appearance_subtitle),
             icon = Res.drawable.icon_appearance,
-            onClick = { }
+            onClick = { showAppearanceDialog = true }
         )
+
+        if (showAppearanceDialog) {
+            AppearanceDialog(
+                selectedMode = selectedThemeMode,
+                onDismiss = { showAppearanceDialog = false },
+                onModeSelected = { mode ->
+                    onThemeModeChange(mode)
+                    showAppearanceDialog = false
+                }
+            )
+        }
 
         //para cambiar el idioma de la applicación
         SettingsItem(
@@ -204,7 +225,7 @@ fun SettingsScreen(
         )
 
         Spacer(Modifier.height(22.dp))
-        HorizontalDivider(color = Color(0xFFE0E0E0))
+        HorizontalDivider(color = AppColors.settingsGray)
         Spacer(Modifier.height(12.dp))
 
         //Aqui vienen los botones para LogOut y delete account
@@ -248,7 +269,8 @@ fun SettingsSection(title: String) {
     Text(
         text = title,
         fontSize = 14.sp,
-        fontWeight = FontWeight.Bold
+        fontWeight = FontWeight.Bold,
+        color = AppColors.textPrimary
     )
 }
 
@@ -262,7 +284,7 @@ private fun SettingsItem(
     isDanger: Boolean = false,
     showArrow: Boolean = true
 ) {
-    val foreground = if (isDanger) AppColors.settingsRed else Color(0xFF252525)
+    val foreground = if (isDanger) AppColors.settingsRed else AppColors.textPrimary
 
     Row(
         modifier = Modifier
@@ -313,10 +335,52 @@ private fun SettingsItem(
             Icon(
                 painter = painterResource(Res.drawable.arrow_right),
                 contentDescription = null,
-                tint = Color.Gray,
+                tint = AppColors.settingsGray,
                 modifier = Modifier.size(20.dp)
             )
 
         }
     }
+}@Composable
+private fun AppearanceDialog(
+    selectedMode: ThemeMode,
+    onDismiss: () -> Unit,
+    onModeSelected: (ThemeMode) -> Unit
+) {
+    val options = listOf(
+        ThemeMode.SYSTEM to "Sistema",
+        ThemeMode.LIGHT to "Modo claro",
+        ThemeMode.DARK to "Modo oscuro"
+    )
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(text = "Apariencia") },
+        text = {
+            Column {
+                options.forEach { (mode, label) ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onModeSelected(mode) }
+                            .padding(vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RadioButton(
+                            selected = selectedMode == mode,
+                            onClick = { onModeSelected(mode) }
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(text = label, color = AppColors.textPrimary)
+                    }
+                }
+            }
+        },
+        confirmButton = {},
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Cerrar")
+            }
+        }
+    )
 }
