@@ -9,9 +9,11 @@ import com.example.theloffle.features.diario.domain.repository.MealRegisterRepo
 import com.example.theloffle.features.recetas.domain.model.Recipe
 import com.example.theloffle.features.recetas.domain.repository.RecipeRepo
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
+import theloffle.shared.generated.resources.Res
 
 // Right now the list is hardcode but we can make it dynamic from bbdd
-private val filters = listOf(
+private val filters2 = listOf(
     "Española",
     "Italiana",
     "Asiática",
@@ -34,7 +36,7 @@ private val filters = listOf(
     "Sartén"
 )
 
-private val ingredients = listOf(
+private val ingredients2 = listOf(
     "Arroz",
     "Pollo",
     "Huevos",
@@ -64,11 +66,23 @@ class MealRegisterRepoImp(
     // Tambien la uso por si falla la bbdd
     private val webMeals = mutableMapOf<FoodPages, Int>()
 
+    private var cachedIngredients: List<String>? = null
     override suspend fun getIngredientsList(): List<String> {
+        cachedIngredients?.let { return it }
+
+        val bytes = Res.readBytes("files/ingredients.json")
+        val ingredients: List<String> = Json.decodeFromString(bytes.decodeToString())
+        cachedIngredients = ingredients
         return ingredients
     }
-
+    
+    private var cachedFilters: List<String>? = null
     override suspend fun getFilterList(): List<String> {
+        cachedFilters?.let { return it }
+
+        val bytes = Res.readBytes("files/filters.json")
+        val filters: List<String> = Json.decodeFromString(bytes.decodeToString())
+        cachedFilters = filters
         return filters
     }
 
