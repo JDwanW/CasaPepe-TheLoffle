@@ -351,7 +351,8 @@ private fun AppearanceDialog(
     val options = listOf(
         ThemeMode.SYSTEM to "Sistema",
         ThemeMode.LIGHT to "Modo claro",
-        ThemeMode.DARK to "Modo oscuro"
+        ThemeMode.DARK to "Modo oscuro",
+        ThemeMode.DALTONIC to "Modo daltónico (Okabe-Ito)"
     )
 
     AlertDialog(

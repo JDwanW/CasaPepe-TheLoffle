@@ -39,10 +39,11 @@ fun Header(
     val fontRegular = FontFamily(Font(Res.font.OleoScriptSwashCaps_Regular))
     val fontBold = FontFamily(Font(Res.font.OleoScriptSwashCaps_Bold))
 
-    //Para escoger el color del logo según el modo. Como DALT (daltónico) también usa el logo en negro, lo he dejado con una sola variable
+    // El modo daltónico usa fondo claro, por eso mantiene el logo negro.
     val isDark: Boolean = when (LocalThemeMode.current) {
         ThemeMode.DARK -> true
         ThemeMode.LIGHT -> false
+        ThemeMode.DALTONIC -> false
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
     }
     val logo = if (isDark) Res.drawable.logo100_blanco else Res.drawable.logo100

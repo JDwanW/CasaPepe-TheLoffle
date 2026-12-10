@@ -157,6 +157,7 @@ fun App(
     val darkTheme = when (themeMode) {
         ThemeMode.DARK -> true
         ThemeMode.LIGHT -> false
+        ThemeMode.DALTONIC -> false
         ThemeMode.SYSTEM -> systemDark
     }
 
