@@ -83,7 +83,7 @@ fun SettingsScreen(
     changePassword : () -> Unit,
     onLanguageClick: (String) -> Unit,
     selectedThemeMode: ThemeMode,
-    onThemeModeChange: (ThemeMode) -> Unit
+    onThemeModeChange: (ThemeMode) -> Unit,
     onAboutClick: () -> Unit
 ) {
 

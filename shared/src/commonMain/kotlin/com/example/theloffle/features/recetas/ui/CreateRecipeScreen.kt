@@ -17,6 +17,13 @@ import com.example.theloffle.core.UI_System.theme.AppColors
 import com.example.theloffle.features.diario.domain.model.FoodPages
 import com.example.theloffle.features.diario.presentation.MealRegisterViewModel
 import com.example.theloffle.features.recetas.ui.components.RecipeDetailLayout
+import org.jetbrains.compose.resources.stringResource
+import theloffle.shared.generated.resources.Res
+import theloffle.shared.generated.resources.create_recipe_cancel
+import theloffle.shared.generated.resources.create_recipe_publish
+import theloffle.shared.generated.resources.create_recipe_saving
+import theloffle.shared.generated.resources.create_recipe_upload
+import theloffle.shared.generated.resources.settings_about
 
 @Composable
 fun CreateRecipeScreenRoot(
@@ -65,7 +72,7 @@ fun CreateRecipeScreenRoot(
                         enabled = !uiState.isLoading && isFormValid,
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text(if (uiState.isLoading) "Guardando..." else "Subir Receta")
+                        Text(if (uiState.isLoading) stringResource(Res.string.create_recipe_saving) else stringResource(Res.string.create_recipe_upload))
                     }
 
                     Button(
@@ -77,7 +84,7 @@ fun CreateRecipeScreenRoot(
                         ),
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text(if (uiState.isLoading) "Guardando..." else "Publicar Receta")
+                        Text(if (uiState.isLoading) stringResource(Res.string.create_recipe_saving) else stringResource(Res.string.create_recipe_publish))
                     }
                 }
 
@@ -88,7 +95,7 @@ fun CreateRecipeScreenRoot(
                     ),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Cancelar Receta")
+                    stringResource(Res.string.create_recipe_cancel)
                 }
             }
         },

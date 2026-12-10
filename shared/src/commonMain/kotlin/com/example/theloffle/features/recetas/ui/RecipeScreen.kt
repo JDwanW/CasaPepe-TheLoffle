@@ -50,6 +50,18 @@ import coil3.compose.AsyncImage
 import com.example.theloffle.core.UI_System.components.Header
 import com.example.theloffle.core.UI_System.theme.AppColors
 import com.example.theloffle.features.recetas.domain.model.File
+import org.jetbrains.compose.resources.stringResource
+import theloffle.shared.generated.resources.Res
+import theloffle.shared.generated.resources.recipe_add_to_log
+import theloffle.shared.generated.resources.recipe_cancel_logging
+import theloffle.shared.generated.resources.recipe_category_empty
+import theloffle.shared.generated.resources.recipe_no_image
+import theloffle.shared.generated.resources.recipe_select_category
+import theloffle.shared.generated.resources.recipe_tab_create
+import theloffle.shared.generated.resources.recipe_tab_my_recipes
+import theloffle.shared.generated.resources.recipe_tab_published
+import theloffle.shared.generated.resources.recipe_tab_saved
+import theloffle.shared.generated.resources.settings_about
 
 @Composable
 fun RecipeScreenRoot(
@@ -98,9 +110,9 @@ private fun RecipeScreen(
 ) {
     val collections = remember(isSelectionMode) {
         if (isSelectionMode) {
-            listOf("Mis Recetas", "Publicadas", "Guardadas")
+            listOf(Res.string.recipe_tab_my_recipes,Res.string.recipe_tab_published,Res.string.recipe_tab_saved)
         } else {
-            listOf("Mis Recetas", "Publicadas", "Guardadas", "Crear Receta")
+            listOf(Res.string.recipe_tab_my_recipes,Res.string.recipe_tab_published,Res.string.recipe_tab_saved,Res.string.recipe_tab_create)
         }
     }
     var selectedCollectionIndex by remember { mutableStateOf(0) }
@@ -135,7 +147,7 @@ private fun RecipeScreen(
                     },
                     selectedContentColor = AppColors.textPrimary,
                     unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    text = { Text(text = title, fontSize = 12.sp, fontWeight = FontWeight.SemiBold) }
+                    text = { Text(text = stringResource(title), fontSize = 12.sp, fontWeight = FontWeight.SemiBold) }
                 )
             }
         }
@@ -182,8 +194,8 @@ private fun RecipeScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = if (uiState.selectedFilters.isNotEmpty()) "No hay recetas guardadas en esta categoria"
-                        else "Selecciona una categoria para ver sus recetas",
+                        text = if (uiState.selectedFilters.isNotEmpty()) stringResource(Res.string.recipe_category_empty)
+                        else stringResource(Res.string.recipe_select_category),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center
@@ -234,7 +246,7 @@ private fun RecipeScreen(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Text(
-                                            text = "Sin imagen",
+                                            text = stringResource(Res.string.recipe_no_image),
                                             textAlign = TextAlign.Center,
                                             autoSize = TextAutoSize.StepBased(
                                                 minFontSize = 10.sp,
@@ -291,7 +303,7 @@ private fun RecipeScreen(
                     ),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Añadir a mi registro")
+                    Text(stringResource(Res.string.recipe_add_to_log))
                 }
 
                 OutlinedButton(
@@ -301,7 +313,7 @@ private fun RecipeScreen(
                     ),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Cancelar registro")
+                    stringResource(Res.string.recipe_cancel_logging)
                 }
             }
         }

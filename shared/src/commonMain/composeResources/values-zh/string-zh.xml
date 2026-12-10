@@ -1,7 +1,58 @@
 <resources>
 
+    <!-- CreateRecipeScreen-->
+    <string name="create_recipe_saving">正在保存...</string>
+    <string name="create_recipe_upload">上传食谱</string>
+    <string name="create_recipe_publish">发布食谱</string>
+    <string name="create_recipe_cancel">取消</string>
 
-    <!-- feature Inicio -->
+    <!-- RecipeDetailLayout-->
+    <string name="recipe_name_hint">食谱名称 *</string>
+    <string name="recipe_add_photo">+ 添加食谱照片（可选）</string>
+    <string name="recipe_author_label">食谱作者：%1$s</string>
+    <string name="recipe_author_you">你</string>
+    <string name="recipe_author_unknown">未知作者</string>
+    <string name="recipe_status_draft">草稿</string>
+    <string name="recipe_status_unpublished">未发布</string>
+    <string name="recipe_add_category">添加分类或筛选条件 *</string>
+    <string name="recipe_no_more_filters">没有更多可用的筛选条件</string>
+    <string name="recipe_description_title">描述</string>
+    <string name="recipe_description_hint">填写制作步骤（可选）…</string>
+    <string name="recipe_no_description">暂无描述。</string>
+    <string name="recipe_ingredients_title">食材：</string>
+    <string name="recipe_select_ingredient">从列表中选择食材</string>
+    <string name="recipe_no_more_ingredients">没有更多可用的食材</string>
+    <string name="recipe_ingredients_hint">请从下拉列表中添加食材。</string>
+    <string name="recipe_no_ingredients">未列出食材。</string>
+
+    <!-- RecipeScreen-->
+    <string name="recipe_tab_my_recipes">我的食谱</string>
+    <string name="recipe_tab_published">已发布</string>
+    <string name="recipe_tab_saved">已保存</string>
+    <string name="recipe_tab_create">创建食谱</string>
+    <string name="recipe_category_empty">此分类下暂无已保存的食谱</string>
+    <string name="recipe_select_category">请选择一个分类以查看其中的食谱</string>
+    <string name="recipe_no_image">暂无图片</string>
+    <string name="recipe_add_to_log">添加到我的饮食记录</string>
+    <string name="recipe_cancel_logging">取消记录</string>
+
+    <!-- SearchScreen-->
+    <string name="search_username_placeholder">请输入用户名</string>
+    <string name="search_no_results">未找到符合搜索条件的食谱</string>
+    <string name="search_no_recipes">暂无食谱可显示</string>
+    <string name="search_no_image">暂无图片</string>
+
+    <!-- ProfileScreen -->
+    <string name="profile_recipe_singular">个已发布的食谱</string>
+    <string name="profile_recipe_plural">个已发布的食谱</string>
+    <string name="profile_settings">设置</string>
+    <string name="profile_published_recipes">已发布的食谱</string>
+    <string name="profile_empty_own">你还没有发布任何食谱。</string>
+    <string name="profile_empty_other">该用户还没有发布任何食谱。</string>
+    <string name="profile_no_image">暂无图片</string>
+
+
+    <!-- LogIn-Register Screen shared Strings -->
     <string name="auth_email">电子邮箱</string>
     <string name="auth_password">密码</string>
     <string name="try_again_button">返回</string>
