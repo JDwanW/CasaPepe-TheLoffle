@@ -11,7 +11,8 @@ fun SettingsScreenRoot(
     viewModel: SettingsViewModel,
     onBackClick: () -> Unit,
     onNavigateToPersonalData: () -> Unit,
-    onLanguageClick: (String) -> Unit
+    onLanguageClick: (String) -> Unit,
+    onAboutClick: () -> Unit,
 ) {
     SettingsScreen(
         backClick = onBackClick,
@@ -20,7 +21,8 @@ fun SettingsScreenRoot(
         },
         showDataPersonal = onNavigateToPersonalData,
         changePassword = {},
-        onLanguageClick = onLanguageClick
+        onLanguageClick = onLanguageClick,
+        onAboutClick = onAboutClick
     )
 }
 

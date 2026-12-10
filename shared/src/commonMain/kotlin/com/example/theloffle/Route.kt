@@ -9,6 +9,8 @@ sealed interface Route {
     @Serializable
     data object SettingsScreen : Route
     @Serializable
+    data object AboutScreen : Route
+    @Serializable
     data object PersonalDataScreen : Route
     @Serializable
     data object LogInScreen : Route

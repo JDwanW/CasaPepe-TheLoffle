@@ -67,6 +67,8 @@ import com.example.theloffle.features.recetas.ui.CreateRecipeScreenRoot
 import com.example.theloffle.features.buscador.ui.SearchScreenRoot
 import com.example.theloffle.features.buscador.ui.SearchViewModel
 import com.example.theloffle.features.configuración.presentation.model.SettingsViewModel
+//ABOUT SCREEN
+import com.example.theloffle.features.configuración.presentation.ui.AboutScreen
 import com.example.theloffle.features.configuración.presentation.ui.PersonalDataScreen
 import com.example.theloffle.features.configuración.presentation.ui.PersonalDataScreenRoot
 import com.example.theloffle.features.configuración.presentation.ui.SettingsScreen
@@ -448,8 +450,10 @@ fun App(
                         onBackClick = {
                             navController.popBackStack()
                         },
-                        onLanguageClick = onLanguageClick
-
+                        onLanguageClick = onLanguageClick,
+                        onAboutClick = {
+                            navController.navigate(Route.AboutScreen)
+                        }
                     )
                 }
 
@@ -463,6 +467,14 @@ fun App(
 
                     PersonalDataScreenRoot(
                         viewModel = viewModel,
+                        onBackClick = {
+                            navController.popBackStack()
+                        }
+                    )
+                }
+
+                composable<Route.AboutScreen> {
+                    AboutScreen(
                         onBackClick = {
                             navController.popBackStack()
                         }
