@@ -41,6 +41,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.example.theloffle.core.UI_System.components.Header
+import com.example.theloffle.features.buscador.presentation.SearchAction
+import com.example.theloffle.features.buscador.presentation.SearchUiState
 
 @Composable
 fun SearchScreenRoot(
@@ -53,10 +55,13 @@ fun SearchScreenRoot(
 
     SearchScreen(
         uiState = uiState,
-        onSearchQueryChange = viewModel::onSearchQueryChange,
-        onToggleFilter = viewModel::onToggleFilter,
-        onRecipeClick = onRecipeClick,
-        onNavigateToHome = onNavigateToHome,
+        onAction = { action ->
+            when (action) {
+                is SearchAction.OnRecipeClick -> onRecipeClick(action.recipeId)
+                SearchAction.OnNavigateToHome -> onNavigateToHome()
+                else -> viewModel.onAction(action)
+            }
+        },
         modifier = modifier
     )
 }
@@ -64,10 +69,7 @@ fun SearchScreenRoot(
 @Composable
 private fun SearchScreen(
     uiState: SearchUiState,
-    onSearchQueryChange: (String) -> Unit,
-    onToggleFilter: (String) -> Unit,
-    onRecipeClick: (Int) -> Unit,
-    onNavigateToHome: () -> Unit = {},
+    onAction: (SearchAction) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -77,13 +79,13 @@ private fun SearchScreen(
     ) {
         // Se le pasa onHomeClick permitiendole el onClick para usar el logo como route a HomeScreen
         Header(
-            onHomeClick = onNavigateToHome
+            onHomeClick = { onAction(SearchAction.OnNavigateToHome) }
         )
         // Se crea aqui la barra del buscador
         OutlinedTextField(
             value = uiState.searchQuery,
             // TODO: se debe modificar la funcion en SearchViewModel para la logica de busqueda
-            onValueChange = onSearchQueryChange,
+            onValueChange = { onAction(SearchAction.OnSearchQueryChange(it)) },
             modifier = Modifier.fillMaxWidth(),
             placeholder = { Text("Introduzca nombre de usuario") },
             singleLine = true,
@@ -106,7 +108,7 @@ private fun SearchScreen(
                     // TODO: se debe modificar la funcion en RecipeViewModel para que la busqueda sea por
                     //  nota de valoracion de la publicacion.
                     //  Creo que idealmente seria crear una nueva funcion para mantener esta
-                    onClick = { onToggleFilter(filterName) },
+                    onClick = { onAction(SearchAction.OnToggleFilter(filterName)) },
                     label = { Text(filterName) }
                 )
             }
@@ -157,7 +159,7 @@ private fun SearchScreen(
                         Card(
                             modifier = Modifier
                                 .height(140.dp)
-                                .clickable { onRecipeClick(recipe.id) },
+                                .clickable { onAction(SearchAction.OnRecipeClick(recipe.id)) },
                             colors = CardDefaults.cardColors(
                                 containerColor = MaterialTheme.colorScheme.surfaceVariant
                             )

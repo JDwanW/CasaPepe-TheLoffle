@@ -3,21 +3,14 @@ package com.example.theloffle.features.buscador.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.theloffle.features.buscador.domain.repository.SearchRepo
+import com.example.theloffle.features.buscador.presentation.SearchAction
 import com.example.theloffle.features.recetas.domain.model.Recipe
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-
-data class SearchUiState(
-    val searchQuery: String = "",
-    val filters: List<String> = emptyList(),
-    val selectedFilters: Set<String> = emptySet(),
-    val recipes: List<Recipe> = emptyList(),
-    val isLoading: Boolean = false
-)
-
+import com.example.theloffle.features.buscador.presentation.SearchUiState
 class SearchViewModel(
     private val repository: SearchRepo
 ) : ViewModel() {
@@ -27,6 +20,14 @@ class SearchViewModel(
 
     init {
         loadFilters()
+    }
+    fun onAction(action: SearchAction) {
+        when (action) {
+            is SearchAction.OnSearchQueryChange -> onSearchQueryChange(action.query)
+            is SearchAction.OnToggleFilter -> onToggleFilter(action.filter)
+            SearchAction.OnClearFilters -> onClearFilters()
+            else -> Unit // Las acciones de navegación las gestiona el Root
+        }
     }
     // Funcion que carga la lista de filtros de la repo
     private fun loadFilters() {
@@ -51,6 +52,11 @@ class SearchViewModel(
             }
             state.copy(selectedFilters = updated)
         }
+        performSearch()
+    }
+    // Funcion que limpia la lista de filtro seleccionados
+    private fun onClearFilters() {
+        _uiState.update { it.copy(selectedFilters = emptySet(), searchQuery = "") }
         performSearch()
     }
     // Funcion que realiza la busqueda
