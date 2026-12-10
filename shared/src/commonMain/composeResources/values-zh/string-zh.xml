@@ -76,4 +76,16 @@
     <string name="personal_data_username">用户名</string>
     <string name="personal_data_email">电子邮箱</string>
 
+
+    <!-- AboutScreen -->
+
+    <string name="about_title">关于 TheLöffel</string>
+    <string name="about_app_name">TheLöffel</string>
+    <string name="about_version">版本 1.0</string>
+    <string name="about_history_title">我们的故事</string>
+    <string name="about_history_text_1">TheLöffel 源于一个简单的想法：让烹饪变得更简单、更有趣，让每个人都能享受烹饪的乐趣。</string>
+    <string name="about_history_text_2">我们希望帮助你发现新食谱，在厨房中寻找灵感，并享受制作自己喜爱美食的过程。</string>
+    <string name="about_footer">用 ♥ 与对烹饪的热爱精心打造。</string>
+    <string name="about_back">返回</string>
+
 </resources>

@@ -2,7 +2,6 @@ package com.example.theloffle.features.configuración.presentation.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,7 +23,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.theloffle.core.UI_System.theme.AppColors
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import theloffle.shared.generated.resources.Res
+import theloffle.shared.generated.resources.about_app_name
+import theloffle.shared.generated.resources.about_footer
+import theloffle.shared.generated.resources.about_history_text_1
+import theloffle.shared.generated.resources.about_history_text_2
+import theloffle.shared.generated.resources.about_history_title
+import theloffle.shared.generated.resources.about_title
+import theloffle.shared.generated.resources.about_version
 import theloffle.shared.generated.resources.arrow_back
 
 
@@ -62,7 +69,7 @@ fun AboutScreen(
             Spacer(modifier = Modifier.width(20.dp))
 
             Text(
-                text = "Acerca de TheLöffel",
+                text = stringResource(Res.string.about_title),
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -72,14 +79,14 @@ fun AboutScreen(
 
         // App-Name
         Text(
-            text = "TheLöffel",
+            text = stringResource(Res.string.about_app_name),
             fontSize = 28.sp,
             fontWeight = FontWeight.Bold,
             color = AppColors.buttonSecondary
         )
 
         Text(
-            text = "Versión 1.0",
+            text = stringResource(Res.string.about_version),
             fontSize = 13.sp,
             color = Color.Gray
         )
@@ -88,7 +95,7 @@ fun AboutScreen(
 
         // Geschichte
         Text(
-            text = "Nuestra historia",
+            text = stringResource(Res.string.about_history_title),
             fontSize = 19.sp,
             fontWeight = FontWeight.Bold
         )
@@ -96,9 +103,7 @@ fun AboutScreen(
         Spacer(modifier = Modifier.height(14.dp))
 
         Text(
-            text = "TheLöffel nació con una idea sencilla: " +
-                    "hacer que cocinar sea más fácil, divertido " +
-                    "y accesible para todos.",
+            text = stringResource(Res.string.about_history_text_1),
             fontSize = 15.sp,
             lineHeight = 24.sp,
             color = AppColors.settingsGray
@@ -107,9 +112,7 @@ fun AboutScreen(
         Spacer(modifier = Modifier.height(20.dp))
 
         Text(
-            text = "Queremos ayudarte a descubrir nuevas " +
-                    "recetas, encontrar inspiración en la cocina " +
-                    "y disfrutar preparando tus platos favoritos.",
+            text = stringResource(Res.string.about_history_text_2),
             fontSize = 15.sp,
             lineHeight = 24.sp,
             color = AppColors.settingsGray
@@ -119,7 +122,7 @@ fun AboutScreen(
 
         // Abschlusstext
         Text(
-            text = "Hecho con ♥ y pasión por la cocina.",
+            text = stringResource(Res.string.about_footer),
             fontSize = 13.sp,
             color = AppColors.settingsGray
         )

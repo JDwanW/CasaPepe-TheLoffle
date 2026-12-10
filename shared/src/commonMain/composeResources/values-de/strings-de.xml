@@ -77,4 +77,15 @@
     <string name="personal_data_username">Benutzername</string>
     <string name="personal_data_email">E-Mail-Adresse</string>
 
+    
+    <!-- AboutScreen -->
+
+    <string name="about_title">Über TheLöffel</string>
+    <string name="about_app_name">TheLöffel</string>
+    <string name="about_version">Version 1.0</string>
+    <string name="about_history_title">Unsere Geschichte</string>
+    <string name="about_history_text_1">TheLöffel entstand aus einer einfachen Idee: Kochen für alle einfacher, unterhaltsamer und zugänglicher zu machen.</string>
+    <string name="about_history_text_2">Wir möchten dir helfen, neue Rezepte zu entdecken, Inspiration in der Küche zu finden und Freude daran zu haben, deine Lieblingsgerichte zuzubereiten.</string>
+    <string name="about_footer">Mit ♥ und Leidenschaft fürs Kochen gemacht.</string>
+    <string name="about_back">Zurück</string>
 </resources>
