@@ -133,7 +133,8 @@ fun App(
             currentDestination?.hasRoute<Route.LogInScreen>() == true ||
             currentDestination?.hasRoute<Route.RegisterScreen>() == true ||
             currentDestination?.hasRoute<Route.SettingsScreen>() == true ||
-            isRecipeInSelectionMode
+            isRecipeInSelectionMode ||
+            isViewingOtherProfile
         )
 
     val bottomItems = listOf(
@@ -433,7 +434,7 @@ fun App(
                     val routeData = backStackEntry.toRoute<Route.ProfileScreen>()
                     val targetUsername = routeData.username ?: currentUsername ?: ""
 
-                    val viewModel: ProfileViewModel = viewModel(key = targetUsername) {
+                    val viewModel: ProfileViewModel = viewModel(key = "profile_$targetUsername") {
                         ProfileViewModel(
                             targetUsername = targetUsername,
                             currentUsername = currentUsername,
@@ -455,6 +456,7 @@ fun App(
                         onNavigateToHome = {
                             navController.navigate(Route.HomeScreen) {
                                 popUpTo<Route.HomeScreen> { inclusive = true }
+                                launchSingleTop = true
                             }
                         },
                         modifier = Modifier.padding(innerPadding)
