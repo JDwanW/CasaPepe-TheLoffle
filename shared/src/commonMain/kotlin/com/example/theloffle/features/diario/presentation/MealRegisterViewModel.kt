@@ -10,25 +10,6 @@ import com.example.theloffle.features.diario.domain.repository.MealRegisterRepo
 import com.example.theloffle.features.recetas.domain.model.Recipe
 import kotlinx.coroutines.launch
 
-data class MealRegisterUiState(
-    val selectedMealType: FoodPages = FoodPages.NONE,
-    val savedRecipeId: Int?= null,
-    val name: String = "",
-    val author: String = "",
-    val ingredients: List<String> = emptyList(),
-    val availableIngredients: List<String> = emptyList(),
-    val selectedTags: List<String> = emptyList(),
-    val chosenTags: List<String> = emptyList(),
-    val description: String = "",
-    val published: Boolean? = false,
-    val rating: Double = 0.0,
-    val imageUri: String? = null,
-    val selectedImageBytes: ByteArray? = null,
-    val isLoading: Boolean = false,
-    val isSuccess: Boolean = false,
-    val errorMessage: String? = null
-)
-
 class MealRegisterViewModel(
     private val repository: MealRegisterRepo
 ) : ViewModel() {
@@ -38,6 +19,22 @@ class MealRegisterViewModel(
 
     init {
         loadFormInitialData()
+    }
+
+    fun onAction(action: MealRegisterAction) {
+        when (action) {
+            is MealRegisterAction.OnInitMealType -> initMealType(action.mealType)
+            is MealRegisterAction.OnTitleChanged -> onTitleChanged(action.newName)
+            is MealRegisterAction.OnDescriptionChanged -> onDescriptionChanged(action.newDescription)
+            is MealRegisterAction.OnAddIngredient -> onAddIngredient(action.ingredient)
+            is MealRegisterAction.OnRemoveIngredient -> onRemoveIngredient(action.ingredient)
+            is MealRegisterAction.OnAddTag -> onAddTag(action.tag)
+            is MealRegisterAction.OnRemoveTag -> onRemoveTag(action.tag)
+            is MealRegisterAction.OnSaveExistingRecipe -> onSaveExistingRecipe(action.recipe)
+            is MealRegisterAction.OnSaveRecipe -> onSaveRecipe(action.imageBytes, action.isPublished)
+            MealRegisterAction.OnResetSuccessState -> resetSuccessState()
+            MealRegisterAction.OnNavigateBack -> Unit // Gestionado en CreateRecipeScreenRoot
+        }
     }
 
     // Se llama desde MealRegisterScreenRoot con la comida que trajo la navegación

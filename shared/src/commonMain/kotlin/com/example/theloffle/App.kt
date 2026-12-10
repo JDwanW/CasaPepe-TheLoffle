@@ -57,7 +57,7 @@ import theloffle.shared.generated.resources.search_unfilled
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.theloffle.di.AppContainer
 //LOG-IN SCREEN
-import com.example.theloffle.features.inicio.presentation.model.LogInViewModell
+import com.example.theloffle.features.inicio.presentation.model.LogInViewModel
 import com.example.theloffle.features.inicio.presentation.ui.LogInScreenRoot
 //REGISTER SCREEN
 import com.example.theloffle.features.inicio.presentation.model.RegisterViewModel
@@ -69,22 +69,22 @@ import com.example.theloffle.features.diario.presentation.HomeViewModel
 import com.example.theloffle.features.diario.presentation.MealRegisterViewModel
 //RECIPE SCREEN
 import com.example.theloffle.features.recetas.ui.RecipeScreenRoot
-import com.example.theloffle.features.recetas.ui.RecipeViewModel
+import com.example.theloffle.features.recetas.presentation.RecipeViewModel
 //CREATE RECIPE SCREEN
 import com.example.theloffle.features.recetas.ui.CreateRecipeScreenRoot
 //SEARCH SCREEN
 import com.example.theloffle.features.buscador.ui.SearchScreenRoot
-import com.example.theloffle.features.buscador.ui.SearchViewModel
-import com.example.theloffle.features.configuración.presentation.model.SettingsViewModel
+import com.example.theloffle.features.buscador.presentation.SearchViewModel
 //ABOUT SCREEN
 import com.example.theloffle.features.configuración.presentation.ui.AboutScreen
-import com.example.theloffle.features.configuración.presentation.ui.PersonalDataScreen
 import com.example.theloffle.features.configuración.presentation.ui.PersonalDataScreenRoot
-import com.example.theloffle.features.configuración.presentation.ui.SettingsScreen
 import com.example.theloffle.features.configuración.presentation.ui.SettingsScreenRoot
 import com.example.theloffle.features.diario.domain.model.FoodPages
+import com.example.theloffle.features.diario.presentation.HomeAction
+import com.example.theloffle.features.diario.presentation.MealRegisterAction
 import com.example.theloffle.features.perfil.presentation.ProfileViewModel
 import com.example.theloffle.features.perfil.ui.ProfileScreenRoot
+import com.example.theloffle.features.configuración.presentation.model.SettingsViewModel
 //PUBLICATION SCREEN
 import com.example.theloffle.features.recetas.ui.PublicationScreenRoot
 import com.example.theloffle.features.recetas.presentation.PublicationViewModel
@@ -217,8 +217,8 @@ fun App(
 
                 composable<Route.LogInScreen> {
 
-                    val viewModel: LogInViewModell = viewModel {
-                        LogInViewModell(
+                    val viewModel: LogInViewModel = viewModel {
+                        LogInViewModel(
                             repository = containerRepo.authRepoInstance
                         )
                     }
@@ -281,7 +281,7 @@ fun App(
 
                     LaunchedEffect(mealName, recipeId) {
                         if (mealName != null && recipeId != null) {
-                            viewModel.registerMealRecipe(FoodPages.valueOf(mealName), recipeId)
+                            viewModel.onAction(HomeAction.OnRegisterMealRecipe(FoodPages.valueOf(mealName), recipeId))
                             savedStateHandle.remove<String>("registered_meal")
                             savedStateHandle.remove<Int>("registered_recipe_id")
                         }
@@ -319,13 +319,13 @@ fun App(
                     var selectedIdToReturn by remember { mutableStateOf<Int?>(null) }
                     LaunchedEffect(mealRegisterViewModel.uiState.isSuccess) {
                         if (mealRegisterViewModel.uiState.isSuccess) {
-                            mealRegisterViewModel.resetSuccessState()
-                            selectedIdToReturn?.let { id ->
-                                navController.previousBackStackEntry?.savedStateHandle?.apply {
-                                    set("registered_meal", routeData.mealId)
-                                    set("registered_recipe_id", id)
+                            mealRegisterViewModel.onAction(MealRegisterAction.OnResetSuccessState)
+                                selectedIdToReturn?.let { id ->
+                                    navController.previousBackStackEntry?.savedStateHandle?.apply {
+                                        set("registered_meal", routeData.mealId)
+                                        set("registered_recipe_id", id)
+                                    }
                                 }
-                            }
                             navController.popBackStack()
                         }
                     }
@@ -339,8 +339,7 @@ fun App(
                             selectedIdToReturn = selectedRecipeId
                             val selectedRecipe = viewModel.uiState.value.recipes.find { it.id == selectedRecipeId }
                             if (selectedRecipe != null) {
-                                mealRegisterViewModel.onSaveExistingRecipe(selectedRecipe)
-                            }
+                                mealRegisterViewModel.onAction(MealRegisterAction.OnSaveExistingRecipe(selectedRecipe))                            }
                         },
                         onNavigateToCreateRecipe = {
                             navController.navigate(Route.CreateRecipeScreen(mealId = FoodPages.NONE.name))
@@ -370,7 +369,7 @@ fun App(
 
                     LaunchedEffect(viewModel.uiState.isSuccess) {
                         if (viewModel.uiState.isSuccess) {
-                            viewModel.resetSuccessState()
+                            viewModel.onAction(MealRegisterAction.OnResetSuccessState)
                             if (foodPage != FoodPages.NONE) {
                                 navController.previousBackStackEntry?.savedStateHandle?.apply {
                                     set("registered_meal", foodPage.name)

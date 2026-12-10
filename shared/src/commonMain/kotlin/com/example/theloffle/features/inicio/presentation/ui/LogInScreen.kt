@@ -1,6 +1,5 @@
 package com.example.theloffle.features.inicio.presentation.ui
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -16,7 +15,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -37,17 +35,13 @@ import theloffle.shared.generated.resources.Res
 import theloffle.shared.generated.resources.circle_confirmation
 import theloffle.shared.generated.resources.circle_error
 import com.example.theloffle.core.UI_System.theme.AppColors
-import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import theloffle.shared.generated.resources.auth_email
 import theloffle.shared.generated.resources.auth_password
 import theloffle.shared.generated.resources.login_button
 import theloffle.shared.generated.resources.login_no_account
-import theloffle.shared.generated.resources.login_no_account
 import theloffle.shared.generated.resources.login_successfull_messsage
 import theloffle.shared.generated.resources.login_failed_message
-import theloffle.shared.generated.resources.logo
-import theloffle.shared.generated.resources.settings_back
 import theloffle.shared.generated.resources.try_again_button
 
 @Composable

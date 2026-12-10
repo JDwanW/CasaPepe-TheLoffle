@@ -1,16 +1,14 @@
-package com.example.theloffle.features.buscador.ui
+package com.example.theloffle.features.buscador.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.theloffle.features.buscador.domain.repository.SearchRepo
-import com.example.theloffle.features.buscador.presentation.SearchAction
-import com.example.theloffle.features.recetas.domain.model.Recipe
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import com.example.theloffle.features.buscador.presentation.SearchUiState
+
 class SearchViewModel(
     private val repository: SearchRepo
 ) : ViewModel() {

@@ -50,6 +50,8 @@ import coil3.compose.AsyncImage
 import com.example.theloffle.core.UI_System.components.Header
 import com.example.theloffle.core.UI_System.theme.AppColors
 import com.example.theloffle.features.recetas.domain.model.File
+import com.example.theloffle.features.recetas.presentation.RecipeUiState
+import com.example.theloffle.features.recetas.presentation.RecipeViewModel
 
 @Composable
 fun RecipeScreenRoot(

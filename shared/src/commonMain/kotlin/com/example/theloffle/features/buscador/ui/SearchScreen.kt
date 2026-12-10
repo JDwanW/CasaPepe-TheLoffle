@@ -43,6 +43,7 @@ import coil3.compose.AsyncImage
 import com.example.theloffle.core.UI_System.components.Header
 import com.example.theloffle.features.buscador.presentation.SearchAction
 import com.example.theloffle.features.buscador.presentation.SearchUiState
+import com.example.theloffle.features.buscador.presentation.SearchViewModel
 
 @Composable
 fun SearchScreenRoot(

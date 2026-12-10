@@ -1,4 +1,4 @@
-package com.example.theloffle.features.recetas.ui
+package com.example.theloffle.features.recetas.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
