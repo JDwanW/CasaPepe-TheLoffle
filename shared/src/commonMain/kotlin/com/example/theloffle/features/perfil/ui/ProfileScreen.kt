@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.example.theloffle.core.UI_System.components.Header
 import com.example.theloffle.core.UI_System.theme.AppColors
+import com.example.theloffle.features.perfil.presentation.ProfileAction
 import com.example.theloffle.features.perfil.presentation.ProfileUiState
 import com.example.theloffle.features.perfil.presentation.ProfileViewModel
 import org.jetbrains.compose.resources.painterResource
@@ -64,9 +65,14 @@ fun ProfileScreenRoot(
 
     ProfileScreen(
         uiState = uiState,
-        onRecipeClick = onRecipeClick,
-        onSettingsClick = onSettingsClick,
-        onNavigateToHome = onNavigateToHome,
+        onAction = { action ->
+            when (action) {
+                is ProfileAction.OnRecipeClick -> onRecipeClick(action.recipeId)
+                ProfileAction.OnSettingsClick -> onSettingsClick()
+                ProfileAction.OnNavigateToHome -> onNavigateToHome()
+                else -> viewModel.onAction(action)
+            }
+        },
         modifier = modifier
     )
 }
@@ -74,9 +80,7 @@ fun ProfileScreenRoot(
 @Composable
 private fun ProfileScreen(
     uiState: ProfileUiState,
-    onRecipeClick: (Int) -> Unit,
-    onSettingsClick: () -> Unit,
-    onNavigateToHome: () -> Unit,
+    onAction: (ProfileAction) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -85,7 +89,7 @@ private fun ProfileScreen(
             .padding(horizontal = 24.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Header(onHomeClick = onNavigateToHome)
+        Header(onHomeClick = {onAction(ProfileAction.OnNavigateToHome)})
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -142,7 +146,7 @@ private fun ProfileScreen(
             // Boton de ajustes, solo si es su perfil
             if (uiState.isOwnProfile) {
                 Button(
-                    onClick = onSettingsClick,
+                    onClick = {onAction(ProfileAction.OnSettingsClick)},
                     shape = RoundedCornerShape(10.dp),
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                     colors = ButtonDefaults.buttonColors(
@@ -227,7 +231,7 @@ private fun ProfileScreen(
                         Card(
                             modifier = Modifier
                                 .height(140.dp)
-                                .clickable { onRecipeClick(recipe.id) },
+                                .clickable { onAction(ProfileAction.OnRecipeClick(recipe.id)) },
                             colors = CardDefaults.cardColors(
                                 containerColor = MaterialTheme.colorScheme.surfaceVariant
                             )
