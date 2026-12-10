@@ -477,7 +477,7 @@ fun App(
                         },
                         onLanguageClick = onLanguageClick,
                         selectedThemeMode = themeMode,
-                        onThemeModeChange = { containerRepo.setThemeMode(it) }
+                        onThemeModeChange = { containerRepo.setThemeMode(it) },
 
                         onAboutClick = {
                             navController.navigate(Route.AboutScreen)

@@ -14,7 +14,7 @@ fun SettingsScreenRoot(
     onNavigateToPersonalData: () -> Unit,
     onLanguageClick: (String) -> Unit,
     selectedThemeMode: ThemeMode,
-    onThemeModeChange: (ThemeMode) -> Unit
+    onThemeModeChange: (ThemeMode) -> Unit,
     onAboutClick: () -> Unit,
 ) {
     SettingsScreen(
@@ -26,7 +26,7 @@ fun SettingsScreenRoot(
         changePassword = {},
         onLanguageClick = onLanguageClick,
         selectedThemeMode = selectedThemeMode,
-        onThemeModeChange = onThemeModeChange
+        onThemeModeChange = onThemeModeChange,
         onAboutClick = onAboutClick
     )
 }
