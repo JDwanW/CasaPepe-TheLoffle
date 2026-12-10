@@ -38,8 +38,8 @@ class HomeViewModel(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
             try {
-                // TODO: we gonna do a random select for this loadFeed
-                val recipes = repository.getRecipesByFilters(listOf("Pizza"))
+                // Random feed
+                val recipes = repository.getFeed(10)
                 _uiState.update {
                     it.copy(feedRecipes = recipes, isLoading = false)
                 }

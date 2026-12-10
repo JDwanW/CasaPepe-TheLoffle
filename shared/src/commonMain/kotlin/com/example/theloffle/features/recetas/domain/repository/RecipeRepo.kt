@@ -17,4 +17,6 @@ interface RecipeRepo {
     suspend fun isRecipeSaved(recipeId: Int): Boolean
     suspend fun toggleSavedRecipe(recipeId: Int): Boolean
     suspend fun searchRecipes(query: String, filters: List<String>): List<Recipe>
+    // La usaremos para que la feed no sea siempre la misma
+    suspend fun getFeed(limit: Int): List<Recipe>
 }

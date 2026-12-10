@@ -212,4 +212,14 @@ class RecipeRepoImp(
                             recipe.name.contains(text, ignoreCase = true))
         })
     }
+
+    // Funcion para obtener la feed
+    override suspend fun getFeed(limit: Int): List<Recipe> {
+        val recipes = if (localDataSource != null) {
+            withContext(workDispatcher) { localDataSource.getAll() }
+        } else {
+            allRecipes
+        }
+        return recipes.filter { it.published }.shuffled().take(limit)
+    }
 }
