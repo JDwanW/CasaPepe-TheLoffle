@@ -10,20 +10,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-
-data class ProfileUiState(
-    val username: String = "Usuario",
-    val profileImageUrl: String? = null,
-    val publishedRecipes: List<Recipe> = emptyList(),
-    val isOwnProfile: Boolean = false,
-    val isLoading: Boolean = false,
-    val errorMessage: String? = null
-) {
-    // Propiedad calculada automáticamente a partir de la lista
-    val publishedCount: Int
-        get() = publishedRecipes.size
-}
-
 class ProfileViewModel(
     private val targetUsername: String,
     private val currentUsername: String?,
@@ -38,7 +24,12 @@ class ProfileViewModel(
     init {
         loadUserProfile(targetUsername)
     }
-
+    fun onAction(action: ProfileAction) {
+        when (action) {
+            ProfileAction.OnRefreshProfile -> loadUserProfile(targetUsername)
+            else -> Unit // Las acciones de navegación las gestiona ProfileScreenRoot
+        }
+    }
     fun loadUserProfile(username: String) {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null) }
