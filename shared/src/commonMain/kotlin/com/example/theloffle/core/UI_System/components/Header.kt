@@ -2,6 +2,7 @@ package com.example.theloffle.core.UI_System.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -19,12 +20,16 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.theloffle.core.UI_System.theme.AppColors
+import com.example.theloffle.core.UI_System.theme.LocalThemeMode
+import com.example.theloffle.core.UI_System.theme.ThemeMode
 import org.jetbrains.compose.resources.Font
 import org.jetbrains.compose.resources.painterResource
 import theloffle.shared.generated.resources.OleoScriptSwashCaps_Bold
 import theloffle.shared.generated.resources.OleoScriptSwashCaps_Regular
 import theloffle.shared.generated.resources.Res
 import theloffle.shared.generated.resources.logo100
+import theloffle.shared.generated.resources.logo100_blanco
 
 @Composable
 fun Header(
@@ -33,6 +38,14 @@ fun Header(
 ) {
     val fontRegular = FontFamily(Font(Res.font.OleoScriptSwashCaps_Regular))
     val fontBold = FontFamily(Font(Res.font.OleoScriptSwashCaps_Bold))
+
+    //Para escoger el color del logo según el modo. Como DALT (daltónico) también usa el logo en negro, lo he dejado con una sola variable
+    val isDark: Boolean = when (LocalThemeMode.current) {
+        ThemeMode.DARK -> true
+        ThemeMode.LIGHT -> false
+        ThemeMode.SYSTEM -> isSystemInDarkTheme()
+    }
+    val logo = if (isDark) Res.drawable.logo100_blanco else Res.drawable.logo100
 
     Row(
         modifier = modifier
@@ -52,7 +65,7 @@ fun Header(
                             .clickable { onHomeClick() }
                     } else Modifier
                 ),
-            painter = painterResource(Res.drawable.logo100),
+            painter = painterResource(logo),
             contentDescription = "Logo The Loffel"
         )
 
@@ -62,6 +75,7 @@ fun Header(
             text = "The Löffel",
             fontSize = 30.sp,
             fontFamily = fontBold,
+            color = AppColors.textPrimary,
             modifier = if (onHomeClick != null) {
                 Modifier.clickable { onHomeClick() }
             } else Modifier

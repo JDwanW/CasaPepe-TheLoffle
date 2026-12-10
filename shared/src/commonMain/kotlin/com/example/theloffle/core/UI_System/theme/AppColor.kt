@@ -38,16 +38,16 @@ object AppPalettes {
     )
 
     val Dark = AppPalette(
-        foodDone = Color(0xFF7FC97F),
-        foodMissed = Color(0xFFC97F8A),
-        buttonPrimary = Color(0xFFB8E6A3),
-        buttonSecondary = Color(0xFF3F7C59),
-        background = Color.Black,
-        textPrimary = Color.White,
-        settingsRed = Color(0xFFD32F2F),
-        settingsGray = Color.Gray,
-        settingsRedBackground = Color(0xFFFFEBEE),
-        settingsGrayBackground = Color(0xFFEEEEEE),
+        foodDone = Color(0xFF66E06A),
+        foodMissed = Color(0xFFFF5C6B),
+        buttonPrimary = Color(0xFF7CFF4F),
+        buttonSecondary = Color(0xFF2FA84F),
+        background = Color(0xFF121212),
+        textPrimary = Color(0xFFF5F5F5),
+        settingsRed = Color(0xFFFF4D5A),
+        settingsGray = Color(0xFFB3B3B3),
+        settingsRedBackground = Color(0xFF3A1C20),
+        settingsGrayBackground = Color(0xFF242424),
     )
 
     fun forMode(mode: ThemeMode, isSystemDark: Boolean): AppPalette = when (mode) {
