@@ -10,18 +10,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-
-// Contrato de datos que representará toda la pantalla
-data class RecipeUiState(
-    val recipes: List<Recipe> = emptyList(),
-    val filters: List<String> = emptyList(),
-    val selectedFilters: Set<String> = emptySet(),
-    val openedFile: File? = null,
-    val isLoading: Boolean = false,
-    val selectedCollection: Int = 0, // = Mis recetas, 1 Publicadas, 2 Guardadas
-    val collectionRecipes: List<Recipe> = emptyList()
-)
-
 class RecipeViewModel(
     private val repository: RecipeRepo
 ) : ViewModel() {
@@ -34,6 +22,19 @@ class RecipeViewModel(
     init {
         loadInitialFilters()
         onSelectCollection(0)
+    }
+
+    fun onAction(action: RecipeAction) {
+        when (action) {
+            is RecipeAction.OnToggleFilter -> onToggleFilter(action.filter)
+            is RecipeAction.OnSelectFile -> onSelectFile(action.file)
+            RecipeAction.OnCloseFile -> onCloseFile()
+            is RecipeAction.OnLoadRecipeById -> loadRecipeById(action.id)
+            is RecipeAction.OnSelectCollection -> onSelectCollection(action.index)
+            is RecipeAction.OnRecipeClick,
+            is RecipeAction.OnConfirmSelection,
+            RecipeAction.OnNavigateBack -> Unit // Los gestiona RecipeScreenRoot
+        }
     }
 
     private fun loadInitialFilters() {
