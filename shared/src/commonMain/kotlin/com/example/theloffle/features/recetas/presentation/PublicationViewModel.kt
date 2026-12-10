@@ -8,16 +8,6 @@ import androidx.lifecycle.viewModelScope
 import com.example.theloffle.core.UserSession
 import com.example.theloffle.features.recetas.domain.repository.RecipeRepo
 import kotlinx.coroutines.launch
-import com.example.theloffle.features.recetas.domain.model.Recipe
-
-data class PublicationUiState(
-    val recipe: Recipe? = null,
-    val isLoading: Boolean = false,
-    val errorMessage: String? = null,
-    val isSaved: Boolean = false,
-    val isOwnRecipe: Boolean = false // Para ver si la receta es del usuario o no
-)
-
 class PublicationViewModel(
     private val recipeRepository: RecipeRepo,
     private val session: UserSession
@@ -25,7 +15,14 @@ class PublicationViewModel(
 
     var uiState by mutableStateOf(PublicationUiState())
         private set
-    
+    fun onAction(action: PublicationAction) {
+        when (action) {
+            is PublicationAction.OnLoadRecipe -> loadRecipeById(action.recipeId)
+            PublicationAction.OnToggleSaved -> onToggleSaved()
+            PublicationAction.OnClosePublication -> onClosePublication()
+            PublicationAction.OnNavigateBack -> Unit // Lo gestiona PublicationScreenRoot
+        }
+    }
     fun loadRecipeById(recipeId: Int) {
         viewModelScope.launch {
             uiState = uiState.copy(isLoading = true, errorMessage = null)

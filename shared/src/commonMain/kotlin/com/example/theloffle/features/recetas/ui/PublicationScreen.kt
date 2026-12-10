@@ -39,6 +39,7 @@ import com.example.theloffle.core.UI_System.theme.AppColors
 import com.example.theloffle.features.recetas.presentation.PublicationUiState
 import com.example.theloffle.features.recetas.presentation.PublicationViewModel
 import com.example.theloffle.core.UI_System.components.Header
+import com.example.theloffle.features.recetas.presentation.PublicationAction
 import com.example.theloffle.features.recetas.ui.components.RecipeDetailLayout
 
 @Composable
@@ -54,7 +55,7 @@ fun PublicationScreenRoot(
     val uiState = viewModel.uiState
 
     LaunchedEffect(recipeId) {
-        viewModel.loadRecipeById(recipeId)
+        viewModel.onAction(PublicationAction.OnLoadRecipe(recipeId))
     }
 
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -82,7 +83,7 @@ fun PublicationScreenRoot(
                     bottomActions = {
                         if (!uiState.isOwnRecipe) {
                             Button(
-                                onClick = viewModel::onToggleSaved,
+                                onClick = {viewModel.onAction(PublicationAction.OnToggleSaved)},
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = AppColors.buttonPrimary,
                                     contentColor = AppColors.textPrimary
@@ -99,9 +100,12 @@ fun PublicationScreenRoot(
                         // Boton para volver atras
                         if (showBackButton) {
                             OutlinedButton(
-                                onClick = onNavigateBack,
+                                onClick = {
+                                    viewModel.onAction(PublicationAction.OnClosePublication)
+                                    onNavigateBack()
+                                },
                                 modifier = Modifier.fillMaxWidth()
-                            ) {
+                            ){
                                 Text("Volver")
                             }
                         }

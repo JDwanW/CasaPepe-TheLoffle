@@ -50,6 +50,7 @@ import coil3.compose.AsyncImage
 import com.example.theloffle.core.UI_System.components.Header
 import com.example.theloffle.core.UI_System.theme.AppColors
 import com.example.theloffle.features.recetas.domain.model.File
+import com.example.theloffle.features.recetas.presentation.RecipeAction
 import com.example.theloffle.features.recetas.presentation.RecipeUiState
 import com.example.theloffle.features.recetas.presentation.RecipeViewModel
 
@@ -69,14 +70,15 @@ fun RecipeScreenRoot(
     RecipeScreen(
         uiState = uiState,
         isSelectionMode = isSelectionMode,
-        onToggleFilter = viewModel::onToggleFilter,
-        onSelectFile = viewModel::onSelectFile,
-        onRecipeClick = onRecipeClick,
-        onConfirmSelection = onConfirmSelection,
+        onAction = { action ->
+            when (action) {
+                is RecipeAction.OnRecipeClick -> onRecipeClick(action.recipeId)
+                is RecipeAction.OnConfirmSelection -> onConfirmSelection(action.recipeId)
+                RecipeAction.OnNavigateBack -> onNavigateBack()
+                else -> viewModel.onAction(action)
+            }
+        },
         onNavigateToCreateRecipe = onNavigateToCreateRecipe,
-        onCloseFile = viewModel::onCloseFile,
-        onSelectCollection = viewModel::onSelectCollection,
-        onNavigateBack = onNavigateBack,
         onNavigateToHome = onNavigateToHome,
         modifier = modifier
     )
@@ -87,14 +89,8 @@ fun RecipeScreenRoot(
 private fun RecipeScreen(
     uiState: RecipeUiState,
     isSelectionMode: Boolean,
-    onToggleFilter: (String) -> Unit,
-    onSelectFile: (File) -> Unit,
-    onRecipeClick: (Int) -> Unit,
-    onConfirmSelection: (Int) -> Unit,
+    onAction: (RecipeAction) -> Unit,
     onNavigateToCreateRecipe: () -> Unit,
-    onCloseFile: () -> Unit,
-    onSelectCollection: (Int) -> Unit,
-    onNavigateBack: () -> Unit,
     onNavigateToHome: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -132,7 +128,7 @@ private fun RecipeScreen(
                         } else if (selectedCollectionIndex != index) {
                             selectedCollectionIndex = index
                             selectedRecipeId = null
-                            onSelectCollection(index)
+                            onAction(RecipeAction.OnSelectCollection(index))
                         }
                     },
                     selectedContentColor = AppColors.textPrimary,
@@ -155,8 +151,8 @@ private fun RecipeScreen(
                     selected = isSelected,
                     enabled = !isSelected,
                     onClick = {
-                        onToggleFilter(filterName)
-                        onSelectFile(thisFile)
+                        onAction(RecipeAction.OnToggleFilter(filterName))
+                        onAction(RecipeAction.OnSelectFile(thisFile))
                     },
                     label = { Text(filterName) }
                 )
@@ -212,7 +208,7 @@ private fun RecipeScreen(
                                     if (isSelectionMode) {
                                         selectedRecipeId = if (selectedRecipeId == recipe.id) null else recipe.id
                                     } else {
-                                        onRecipeClick(recipe.id)
+                                        onAction(RecipeAction.OnRecipeClick(recipe.id))
                                     }
                                 },
                             border = if (isCardSelected) BorderStroke(3.dp, AppColors.buttonPrimary) else null,
@@ -285,7 +281,7 @@ private fun RecipeScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Button(
-                    onClick = { selectedRecipeId?.let { onConfirmSelection(it) } },
+                    onClick = { selectedRecipeId?.let {onAction(RecipeAction.OnConfirmSelection(it))} },
                     enabled = selectedRecipeId != null,
                     colors = ButtonDefaults.buttonColors(
                         containerColor = AppColors.buttonPrimary,
@@ -297,7 +293,7 @@ private fun RecipeScreen(
                 }
 
                 OutlinedButton(
-                    onClick = onNavigateBack,
+                    onClick = {onAction(RecipeAction.OnNavigateBack)},
                     colors = ButtonDefaults.outlinedButtonColors(
                         contentColor = MaterialTheme.colorScheme.error
                     ),
