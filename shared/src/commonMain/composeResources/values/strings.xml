@@ -1,5 +1,11 @@
 <resources>
 
+    <!-- HomeScreen-->
+    <string name="meal_register_title">¿Cómo quieres registrar tu comida?</string>
+    <string name="meal_register_from_lists">De mis listas</string>
+    <string name="meal_register_create_recipe">Crear receta</string>
+
+
     <!-- CreateRecipeScreen-->
     <string name="create_recipe_saving">Guardando...</string>
     <string name="create_recipe_upload">Subir Receta</string>

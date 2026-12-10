@@ -2,6 +2,11 @@
 <resources>
 
 
+    <!-- HomeScreen-->
+    <string name="meal_register_title">Wie möchtest du deine Mahlzeit eintragen?</string>
+    <string name="meal_register_from_lists">Aus meinen Listen</string>
+    <string name="meal_register_create_recipe">Rezept erstellen</string>
+
     <!-- CreateRecipeScreen-->
     <string name="create_recipe_saving">Wird gespeichert...</string>
     <string name="create_recipe_upload">Rezept hochladen</string>

@@ -1,6 +1,11 @@
 
 <resources>
 
+    <!-- HomeScreen-->
+    <string name="meal_register_title">How would you like to log your meal?</string>
+    <string name="meal_register_from_lists">From my lists</string>
+    <string name="meal_register_create_recipe">Create recipe</string>
+
     <!-- CreateRecipeScreen-->
     <string name="create_recipe_saving">Saving...</string>
     <string name="create_recipe_upload">Upload recipe</string>

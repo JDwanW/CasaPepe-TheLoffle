@@ -1,5 +1,10 @@
 <resources>
 
+    <!-- HomeScreen-->
+    <string name="meal_register_title">你想如何记录这顿饭？</string>
+    <string name="meal_register_from_lists">从我的列表中选择</string>
+    <string name="meal_register_create_recipe">创建食谱</string>
+
     <!-- CreateRecipeScreen-->
     <string name="create_recipe_saving">正在保存...</string>
     <string name="create_recipe_upload">上传食谱</string>
