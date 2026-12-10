@@ -15,6 +15,7 @@ fun SettingsScreenRoot(
     onLanguageClick: (String) -> Unit,
     selectedThemeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit
+    onAboutClick: () -> Unit,
 ) {
     SettingsScreen(
         backClick = onBackClick,
@@ -26,6 +27,7 @@ fun SettingsScreenRoot(
         onLanguageClick = onLanguageClick,
         selectedThemeMode = selectedThemeMode,
         onThemeModeChange = onThemeModeChange
+        onAboutClick = onAboutClick
     )
 }
 

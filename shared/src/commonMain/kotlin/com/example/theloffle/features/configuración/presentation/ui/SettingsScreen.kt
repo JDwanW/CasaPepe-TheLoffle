@@ -84,6 +84,7 @@ fun SettingsScreen(
     onLanguageClick: (String) -> Unit,
     selectedThemeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit
+    onAboutClick: () -> Unit
 ) {
 
     var showLanguageDialog by remember {
@@ -221,7 +222,7 @@ fun SettingsScreen(
             title = stringResource(Res.string.settings_about),
             subtitle = stringResource(Res.string.settings_about_subtitle),
             icon = Res.drawable.icon_info,
-            onClick = { }
+            onClick = {onAboutClick()}
         )
 
         Spacer(Modifier.height(22.dp))
@@ -298,7 +299,7 @@ private fun SettingsItem(
                 .size(42.dp)
                 .background(
                     if (isDanger) AppColors.settingsRedBackground
-                    else AppColors.settingsGrayBackground,
+                    else AppColors.buttonPrimary,
                     RoundedCornerShape(12.dp)
                 ),
             contentAlignment = Alignment.Center

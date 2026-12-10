@@ -77,4 +77,12 @@
     <string name="personal_data_username">Nombre de usuario</string>
     <string name="personal_data_email">Correo electrónico</string>
 
+    <!-- AboutScreen -->
+    <string name="text_about">TheLöffel nació con una idea sencilla: hacer que cocinar sea más fácil,
+                    "divertido y accesible para todos.\n\n" +
+                    "Queremos ayudarte a descubrir nuevas " +
+                    "recetas, encontrar inspiración en la " +
+                    "cocina y disfrutar preparando tus " +
+                    "platos favoritos.</string>
+
 </resources>
