@@ -2,6 +2,62 @@
 <resources>
 
 
+    <!-- HomeScreen-->
+    <string name="meal_register_title">Wie möchtest du deine Mahlzeit eintragen?</string>
+    <string name="meal_register_from_lists">Aus meinen Listen</string>
+    <string name="meal_register_create_recipe">Rezept erstellen</string>
+
+    <!-- CreateRecipeScreen-->
+    <string name="create_recipe_saving">Wird gespeichert...</string>
+    <string name="create_recipe_upload">Rezept hochladen</string>
+    <string name="create_recipe_publish">Rezept veröffentlichen</string>
+    <string name="create_recipe_cancel">Abbrechen</string>
+
+    <!-- RecipeDetailLayout-->
+    <string name="recipe_name_hint">Rezeptname *</string>
+    <string name="recipe_add_photo">+ Rezeptfoto hinzufügen (optional)</string>
+    <string name="recipe_author_label">Rezept von: %1$s</string>
+    <string name="recipe_author_you">dir</string>
+    <string name="recipe_author_unknown">unbekannt</string>
+    <string name="recipe_status_draft">Entwurf</string>
+    <string name="recipe_status_unpublished">Nicht veröffentlicht</string>
+    <string name="recipe_add_category">Kategorie / Filter hinzufügen *</string>
+    <string name="recipe_no_more_filters">Keine weiteren Filter verfügbar</string>
+    <string name="recipe_description_title">Beschreibung</string>
+    <string name="recipe_description_hint">Zubereitungsschritte eingeben (optional)...</string>
+    <string name="recipe_no_description">Keine Beschreibung verfügbar.</string>
+    <string name="recipe_ingredients_title">Zutaten:</string>
+    <string name="recipe_select_ingredient">Zutat aus der Liste auswählen</string>
+    <string name="recipe_no_more_ingredients">Keine weiteren Zutaten verfügbar</string>
+    <string name="recipe_ingredients_hint">Füge Zutaten über die Auswahlliste hinzu.</string>
+    <string name="recipe_no_ingredients">Keine Zutaten angegeben.</string>
+
+    <!-- RecipeScreen-->
+    <string name="recipe_tab_my_recipes">Meine Rezepte</string>
+    <string name="recipe_tab_published">Veröffentlicht</string>
+    <string name="recipe_tab_saved">Gespeichert</string>
+    <string name="recipe_tab_create">Rezept erstellen</string>
+    <string name="recipe_category_empty">In dieser Kategorie sind keine Rezepte gespeichert</string>
+    <string name="recipe_select_category">Wähle eine Kategorie, um die Rezepte zu sehen</string>
+    <string name="recipe_no_image">Kein Bild</string>
+    <string name="recipe_add_to_log">In mein Ernährungstagebuch eintragen</string>
+    <string name="recipe_cancel_logging">Eintrag abbrechen</string>
+
+    <!-- SearchScreen-->
+    <string name="search_username_placeholder">Benutzernamen eingeben</string>
+    <string name="search_no_results">Keine Rezepte zu deiner Suche gefunden</string>
+    <string name="search_no_recipes">Aktuell werden keine Rezepte angezeigt</string>
+    <string name="search_no_image">Kein Bild</string>
+
+
+    <!-- ProfileScreen -->
+    <string name="profile_recipe_singular">veröffentlichtes Rezept</string>
+    <string name="profile_recipe_plural">veröffentlichte Rezepte</string>
+    <string name="profile_settings">Einstellungen</string>
+    <string name="profile_published_recipes">Veröffentlichte Rezepte</string>
+    <string name="profile_empty_own">Du hast noch keine Rezepte veröffentlicht.</string>
+    <string name="profile_empty_other">Diese Person hat noch keine Rezepte veröffentlicht.</string>
+    <string name="profile_no_image">Kein Bild</string>
 
     <!-- feature Inicio -->
     <string name="auth_email">E-Mail-Adresse</string>

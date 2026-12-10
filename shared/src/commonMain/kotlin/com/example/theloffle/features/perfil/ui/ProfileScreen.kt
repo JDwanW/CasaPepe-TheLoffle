@@ -50,8 +50,17 @@ import com.example.theloffle.features.perfil.presentation.ProfileAction
 import com.example.theloffle.features.perfil.presentation.ProfileUiState
 import com.example.theloffle.features.perfil.presentation.ProfileViewModel
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import theloffle.shared.generated.resources.Res
+import theloffle.shared.generated.resources.profile_empty_other
+import theloffle.shared.generated.resources.profile_empty_own
+import theloffle.shared.generated.resources.profile_no_image
+import theloffle.shared.generated.resources.profile_published_recipes
+import theloffle.shared.generated.resources.profile_recipe_plural
+import theloffle.shared.generated.resources.profile_recipe_singular
+import theloffle.shared.generated.resources.profile_settings
 import theloffle.shared.generated.resources.profile_unfilled
+import theloffle.shared.generated.resources.settings_version
 
 @Composable
 fun ProfileScreenRoot(
@@ -136,7 +145,7 @@ private fun ProfileScreen(
                 )
 
                 Text(
-                    text = "${uiState.publishedCount} ${if (uiState.publishedCount == 1) "receta publicada" else "recetas publicadas"}",
+                    text = "${uiState.publishedCount} ${if (uiState.publishedCount == 1) stringResource(Res.string.profile_recipe_singular) else stringResource(Res.string.profile_recipe_plural)}",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = AppColors.textPrimary.copy(alpha = 0.75f)
@@ -155,7 +164,7 @@ private fun ProfileScreen(
                     )
                 ) {
                     Text(
-                        text = "Ajustes",
+                        text = stringResource(Res.string.profile_settings),
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 13.sp
                     )
@@ -166,7 +175,7 @@ private fun ProfileScreen(
         HorizontalDivider(color = AppColors.buttonPrimary.copy(alpha = 0.5f))
 
         Text(
-            text = "Recetas publicadas",
+            text = stringResource(Res.string.profile_published_recipes),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
             color = AppColors.textPrimary
@@ -207,9 +216,9 @@ private fun ProfileScreen(
                 ) {
                     Text(
                         text = if (uiState.isOwnProfile) {
-                            "Aún no has publicado ninguna receta."
+                            stringResource(Res.string.profile_empty_own)
                         } else {
-                            "Este usuario aún no ha publicado ninguna receta."
+                            stringResource(Res.string.profile_empty_other)
                         },
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -252,7 +261,7 @@ private fun ProfileScreen(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Text(
-                                            text = "Sin imagen",
+                                            text = stringResource(Res.string.profile_no_image),
                                             textAlign = TextAlign.Center,
                                             autoSize = TextAutoSize.StepBased(
                                                 minFontSize = 10.sp,

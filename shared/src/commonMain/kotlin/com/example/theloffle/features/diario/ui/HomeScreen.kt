@@ -36,6 +36,12 @@ import com.example.theloffle.features.diario.presentation.HomeUiState
 import com.example.theloffle.features.diario.presentation.HomeViewModel
 import com.example.theloffle.features.diario.presentation.components.RegisterBlock
 import com.example.theloffle.features.diario.presentation.components.ScrollBlock
+import org.jetbrains.compose.resources.stringResource
+import theloffle.shared.generated.resources.Res
+import theloffle.shared.generated.resources.meal_register_create_recipe
+import theloffle.shared.generated.resources.meal_register_from_lists
+import theloffle.shared.generated.resources.meal_register_title
+import theloffle.shared.generated.resources.settings_about
 
 @Composable
 fun HomeScreenRoot(
@@ -111,7 +117,7 @@ private fun HomeScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
-                    text = "¿Cómo quieres registrar tu comida?",
+                    text = stringResource(Res.string.meal_register_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = AppColors.textPrimary
@@ -132,7 +138,7 @@ private fun HomeScreen(
                         .fillMaxWidth()
                         .height(50.dp)
                 ) {
-                    Text("De mis listas", fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(Res.string.meal_register_from_lists), fontWeight = FontWeight.SemiBold)
                 }
 
                 OutlinedButton(
@@ -147,7 +153,7 @@ private fun HomeScreen(
                         .fillMaxWidth()
                         .height(50.dp)
                 ) {
-                    Text("Crear receta", fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(Res.string.meal_register_create_recipe), fontWeight = FontWeight.SemiBold)
                 }
 
                 Spacer(modifier = Modifier.height(16.dp))

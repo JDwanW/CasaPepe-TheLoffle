@@ -44,6 +44,13 @@ import com.example.theloffle.core.UI_System.components.Header
 import com.example.theloffle.features.buscador.presentation.SearchAction
 import com.example.theloffle.features.buscador.presentation.SearchUiState
 import com.example.theloffle.features.buscador.presentation.SearchViewModel
+import org.jetbrains.compose.resources.stringResource
+import theloffle.shared.generated.resources.Res
+import theloffle.shared.generated.resources.search_no_image
+import theloffle.shared.generated.resources.search_no_recipes
+import theloffle.shared.generated.resources.search_no_results
+import theloffle.shared.generated.resources.search_username_placeholder
+
 
 @Composable
 fun SearchScreenRoot(
@@ -88,7 +95,7 @@ private fun SearchScreen(
             // TODO: se debe modificar la funcion en SearchViewModel para la logica de busqueda
             onValueChange = { onAction(SearchAction.OnSearchQueryChange(it)) },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Introduzca nombre de usuario") },
+            placeholder = { Text(stringResource(Res.string.search_username_placeholder)) },
             singleLine = true,
             shape = RoundedCornerShape(12.dp),
             colors = OutlinedTextFieldDefaults.colors(
@@ -136,11 +143,13 @@ private fun SearchScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = if (uiState.searchQuery.isNotEmpty() || uiState.selectedFilters.isNotEmpty()) {
-                            "No se encontraron recetas para tu búsqueda"
-                        } else {
-                            "No se esta mostrando ninguna receta"
-                        },
+                        text = stringResource(
+                            if (uiState.searchQuery.isNotEmpty() || uiState.selectedFilters.isNotEmpty()) {
+                                Res.string.search_no_results
+                            } else {
+                                Res.string.search_no_recipes
+                            }
+                        ),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -180,7 +189,7 @@ private fun SearchScreen(
                                             .background(MaterialTheme.colorScheme.primaryContainer)
                                     ){
                                         Text(
-                                            text = "Sin imagen",
+                                            text = stringResource(Res.string.search_no_image),
                                             textAlign = TextAlign.Center,
                                             autoSize = TextAutoSize.StepBased(
                                                 minFontSize = 10.sp,

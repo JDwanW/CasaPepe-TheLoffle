@@ -133,6 +133,7 @@ fun App(
             currentDestination?.hasRoute<Route.LogInScreen>() == true ||
             currentDestination?.hasRoute<Route.RegisterScreen>() == true ||
             currentDestination?.hasRoute<Route.SettingsScreen>() == true ||
+            currentDestination?.hasRoute<Route.AboutScreen>() == true ||
             isRecipeInSelectionMode
         )
 
@@ -478,7 +479,6 @@ fun App(
                         onLanguageClick = onLanguageClick,
                         selectedThemeMode = themeMode,
                         onThemeModeChange = { containerRepo.setThemeMode(it) },
-
                         onAboutClick = {
                             navController.navigate(Route.AboutScreen)
                         }

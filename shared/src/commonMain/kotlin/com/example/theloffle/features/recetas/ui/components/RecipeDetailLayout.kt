@@ -48,6 +48,27 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.example.theloffle.core.UI_System.components.Header
 import com.example.theloffle.core.UI_System.theme.AppColors
+import org.jetbrains.compose.resources.stringResource
+import theloffle.shared.generated.resources.Res
+import theloffle.shared.generated.resources.recipe_add_category
+import theloffle.shared.generated.resources.recipe_add_photo
+import theloffle.shared.generated.resources.recipe_author_label
+import theloffle.shared.generated.resources.recipe_author_unknown
+import theloffle.shared.generated.resources.recipe_author_you
+import theloffle.shared.generated.resources.recipe_description_hint
+import theloffle.shared.generated.resources.recipe_description_title
+import theloffle.shared.generated.resources.recipe_ingredients_hint
+import theloffle.shared.generated.resources.recipe_ingredients_title
+import theloffle.shared.generated.resources.recipe_name_hint
+import theloffle.shared.generated.resources.recipe_no_description
+import theloffle.shared.generated.resources.recipe_no_image
+import theloffle.shared.generated.resources.recipe_no_ingredients
+import theloffle.shared.generated.resources.recipe_no_more_filters
+import theloffle.shared.generated.resources.recipe_no_more_ingredients
+import theloffle.shared.generated.resources.recipe_select_ingredient
+import theloffle.shared.generated.resources.recipe_status_draft
+import theloffle.shared.generated.resources.recipe_status_unpublished
+import theloffle.shared.generated.resources.settings_about
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -110,7 +131,7 @@ fun RecipeDetailLayout(
                     onValueChange = onNameChange,
                     placeholder = {
                         Text(
-                            "Nombre de la receta *",
+                            stringResource(Res.string.recipe_name_hint),
                             modifier = Modifier.fillMaxWidth(),
                             textAlign = TextAlign.Center
                         )
@@ -160,7 +181,7 @@ fun RecipeDetailLayout(
                     )
                 } else {
                     Text(
-                        text = if (isEditable) "+ Añadir foto de la receta (Opcional)" else "Sin imagen",
+                        text = if (isEditable) stringResource(Res.string.recipe_add_photo) else stringResource(Res.string.recipe_no_image),
                         color = AppColors.textPrimary,
                         fontWeight = FontWeight.SemiBold,
                         textAlign = TextAlign.Center,
@@ -176,7 +197,11 @@ fun RecipeDetailLayout(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Receta realizada por: ${author?.ifBlank { "Tú" } ?: "Autor desconocido"}",
+                    text = stringResource(
+                        Res.string.recipe_author_label,
+                        author?.ifBlank { stringResource(Res.string.recipe_author_you) }
+                            ?: stringResource(Res.string.recipe_author_unknown)
+                    ),
                     style = MaterialTheme.typography.titleMedium,
                     color = AppColors.textPrimary,
                     fontWeight = FontWeight.SemiBold
@@ -184,9 +209,9 @@ fun RecipeDetailLayout(
                 Spacer(modifier = Modifier.weight(1f))
                 Text(
                     text = when {
-                        isEditable -> "Borrador"
+                        isEditable -> stringResource(Res.string.recipe_status_draft)
                         published -> "★ $rating"
-                        else -> "No publicado"
+                        else -> stringResource(Res.string.recipe_status_unpublished)
                     },
                     modifier = Modifier
                         .background(color = AppColors.buttonPrimary, shape = RoundedCornerShape(8.dp))
@@ -208,7 +233,7 @@ fun RecipeDetailLayout(
                         value = "",
                         onValueChange = {},
                         readOnly = true,
-                        label = { Text("Añadir categoría / filtro *") },
+                        label = { stringResource(Res.string.recipe_add_category) },
                         trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = filtersExpanded) },
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
@@ -221,7 +246,7 @@ fun RecipeDetailLayout(
                     ) {
                         if (remainingTags.isEmpty()) {
                             DropdownMenuItem(
-                                text = { Text("No hay más filtros disponibles") },
+                                text = { stringResource(Res.string.recipe_no_more_filters) },
                                 onClick = { filtersExpanded = false }
                             )
                         } else {
@@ -293,7 +318,7 @@ fun RecipeDetailLayout(
             ) {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        text = "Descripción",
+                        text = stringResource(Res.string.recipe_description_title),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = AppColors.textPrimary,
@@ -311,7 +336,7 @@ fun RecipeDetailLayout(
                             decorationBox = { innerTextField ->
                                 if (description.isEmpty()) {
                                     Text(
-                                        text = "Escribe los pasos de preparación (opcional)...",
+                                        text = stringResource(Res.string.recipe_description_hint),
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = AppColors.textPrimary.copy(alpha = 0.6f)
                                     )
@@ -321,7 +346,7 @@ fun RecipeDetailLayout(
                         )
                     } else {
                         Text(
-                            text = description.takeIf { it.isNotBlank() } ?: "Sin descripción disponible.",
+                            text = description.takeIf { it.isNotBlank() } ?: stringResource(Res.string.recipe_no_description),
                             style = MaterialTheme.typography.bodyMedium,
                             color = AppColors.textPrimary,
                             lineHeight = 18.sp
@@ -343,7 +368,7 @@ fun RecipeDetailLayout(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = "Ingredientes:",
+                        text = stringResource(Res.string.recipe_ingredients_title),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = AppColors.textPrimary
@@ -359,7 +384,7 @@ fun RecipeDetailLayout(
                                 value = "",
                                 onValueChange = {},
                                 readOnly = true,
-                                placeholder = { Text("Seleccionar ingrediente de la lista") },
+                                placeholder = { stringResource(Res.string.recipe_select_ingredient) },
                                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = ingredientsExpanded) },
                                 shape = RoundedCornerShape(10.dp),
                                 colors = OutlinedTextFieldDefaults.colors(
@@ -376,7 +401,7 @@ fun RecipeDetailLayout(
                             ) {
                                 if (remainingIngredients.isEmpty()) {
                                     DropdownMenuItem(
-                                        text = { Text("No hay más ingredientes disponibles") },
+                                        text = { stringResource(Res.string.recipe_no_more_ingredients) },
                                         onClick = { ingredientsExpanded = false }
                                     )
                                 } else {
@@ -396,7 +421,7 @@ fun RecipeDetailLayout(
 
                     if (ingredients.isEmpty()) {
                         Text(
-                            text = if (isEditable) "Añade ingredientes desde el desplegable." else "Sin ingredientes especificados.",
+                            text = if (isEditable) stringResource(Res.string.recipe_ingredients_hint) else stringResource(Res.string.recipe_no_ingredients),
                             style = MaterialTheme.typography.bodySmall,
                             color = AppColors.textPrimary.copy(alpha = 0.75f)
                         )
