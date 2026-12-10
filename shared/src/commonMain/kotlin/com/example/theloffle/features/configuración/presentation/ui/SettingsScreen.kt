@@ -300,7 +300,8 @@ private fun SettingsItem(
 private fun AppearanceDialog(
     selectedMode: ThemeMode,
     onDismiss: () -> Unit,
-    onModeSelected: (ThemeMode) -> Unit
+    onModeSelected: (ThemeMode) -> Unit,
+    onThemeMode: ThemeMode
 ) {
     val options = listOf(
         ThemeMode.SYSTEM to "Sistema",
