@@ -1,18 +1,74 @@
 package com.example.theloffle.core.UI_System.theme
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
-//Todo :  crear un lightscheme y un darkscheme
+enum class ThemeMode {
+    SYSTEM,
+    LIGHT,
+    DARK
+}
+
+data class AppPalette(
+    val foodDone: Color,
+    val foodMissed: Color,
+    val buttonPrimary: Color,
+    val buttonSecondary: Color,
+    val background: Color,
+    val textPrimary: Color,
+    val settingsRed: Color,
+    val settingsGray: Color,
+    val settingsRedBackground: Color,
+    val settingsGrayBackground: Color,
+)
+
+object AppPalettes {
+    val Light = AppPalette(
+        foodDone = Color(0xFF7FC97F),
+        foodMissed = Color(0xFFC97F8A),
+        buttonPrimary = Color(0xFFB8E6A3),
+        buttonSecondary = Color(0xFF3F7C59),
+        background = Color.White,
+        textPrimary = Color(0xFF234132),
+        settingsRed = Color(0xFFD32F2F),
+        settingsGray = Color.Gray,
+        settingsRedBackground = Color(0xFFFFEBEE),
+        settingsGrayBackground = Color(0xFFEEEEEE),
+    )
+
+    val Dark = AppPalette(
+        foodDone = Color(0xFF7FC97F),
+        foodMissed = Color(0xFFC97F8A),
+        buttonPrimary = Color(0xFFB8E6A3),
+        buttonSecondary = Color(0xFF3F7C59),
+        background = Color.Black,
+        textPrimary = Color.White,
+        settingsRed = Color(0xFFD32F2F),
+        settingsGray = Color.Gray,
+        settingsRedBackground = Color(0xFFFFEBEE),
+        settingsGrayBackground = Color(0xFFEEEEEE),
+    )
+
+    fun forMode(mode: ThemeMode, isSystemDark: Boolean): AppPalette = when (mode) {
+        ThemeMode.SYSTEM -> if (isSystemDark) Dark else Light
+        ThemeMode.LIGHT -> Light
+        ThemeMode.DARK -> Dark
+    }
+}
+
+val LocalAppColors = staticCompositionLocalOf { AppPalettes.Light }
+val LocalThemeMode = staticCompositionLocalOf { ThemeMode.SYSTEM }
+
 object AppColors {
-    val foodDone = Color(0xFF7FC97F)
-    val foodMissed = Color(0xFFC97F8A)
-    val buttonPrimary = Color(0xFFB8E6A3)
-    val buttonSecondary = Color(0xFF3F7C59)
-    val background = Color.White
-    val textPrimary = Color(0xFF234132)
-    //val textSecondary = Color(0xFF777777)
-    val settingsRed = Color(0xFFD32F2F)
-    val settingsGray = Color.Gray
-    val settingsRedBackground = Color(0xFFFFEBEE)
-    val settingsGrayBackground = Color(0xFFEEEEEE)
+    val foodDone: Color @Composable get() = LocalAppColors.current.foodDone
+    val foodMissed: Color @Composable get() = LocalAppColors.current.foodMissed
+    val buttonPrimary: Color @Composable get() = LocalAppColors.current.buttonPrimary
+    val buttonSecondary: Color @Composable get() = LocalAppColors.current.buttonSecondary
+    val background: Color @Composable get() = LocalAppColors.current.background
+    val textPrimary: Color @Composable get() = LocalAppColors.current.textPrimary
+    val settingsRed: Color @Composable get() = LocalAppColors.current.settingsRed
+    val settingsGray: Color @Composable get() = LocalAppColors.current.settingsGray
+    val settingsRedBackground: Color @Composable get() = LocalAppColors.current.settingsRedBackground
+    val settingsGrayBackground: Color @Composable get() = LocalAppColors.current.settingsGrayBackground
 }

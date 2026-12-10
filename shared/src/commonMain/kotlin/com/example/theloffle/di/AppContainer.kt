@@ -1,5 +1,6 @@
 package com.example.theloffle.di
 
+import com.example.theloffle.core.UI_System.theme.ThemeMode
 import com.example.theloffle.core.UserSession
 import com.example.theloffle.db.TheLoffleDatabase
 import com.example.theloffle.features.inicio.data.AuthRepoImp
@@ -20,6 +21,9 @@ import com.example.theloffle.features.diario.data.datasource.MealLogLocalDataSou
 //PROFILE
 import com.example.theloffle.features.perfil.data.repository.UserRepoImp
 import com.example.theloffle.features.perfil.domain.repository.UserRepo
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 interface AppContainer {
     val authRepoInstance : AuthRepo
@@ -28,9 +32,18 @@ interface AppContainer {
     val recipeRepoInstance: RecipeRepo
     val searchRepoInstance: SearchRepo
     val profileRepoInstance: UserRepo
+    val themeMode: StateFlow<ThemeMode>
+    fun setThemeMode(mode: ThemeMode)
 }
 
 class DefaultAppContainer (private val database: TheLoffleDatabase? = null): AppContainer{
+    private val _themeMode = MutableStateFlow(ThemeMode.SYSTEM)
+    override val themeMode: StateFlow<ThemeMode> = _themeMode.asStateFlow()
+
+    override fun setThemeMode(mode: ThemeMode) {
+        _themeMode.value = mode
+    }
+
     override val sessionInstance: UserSession by lazy {
         UserSession()
     }
