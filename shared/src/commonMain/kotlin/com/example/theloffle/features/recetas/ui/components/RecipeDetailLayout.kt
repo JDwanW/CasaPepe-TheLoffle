@@ -70,6 +70,20 @@ import theloffle.shared.generated.resources.recipe_status_draft
 import theloffle.shared.generated.resources.recipe_status_unpublished
 import theloffle.shared.generated.resources.settings_about
 
+/*
+* Esta es la pantalla compartida tanto para publicacion como creacion de recetas de la app en la que queremos mostrar los siguientes elementos:
+* 1. Logo de la App con action para volver a HomeScreen
+* 2. Contenido: aqui depende si entramos como readers o writers:
+*   Readers/Publicacion: se mostraria la informacion de la receta
+*   Writers/Creacion: se daria las opciones de rellenar la informacion de la receta
+* Informacion de la receta:
+* 1. Nombre de la receta
+* 2. Foto de la receta
+* 3. Autor de la receta y su valoracion(publicacion)
+* 4. Filtros de la receta
+* 5. Descripcion de la receta
+* 6. Ingredientes de la receta
+* */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun RecipeDetailLayout(

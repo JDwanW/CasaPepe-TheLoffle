@@ -26,6 +26,10 @@ import theloffle.shared.generated.resources.create_recipe_saving
 import theloffle.shared.generated.resources.create_recipe_upload
 import theloffle.shared.generated.resources.settings_about
 
+/*
+* Esta es la pantalla de la creacion(recetas) de la app en la que queremos mostrar los siguientes elementos:
+* 1. Llamamos a RecipeDetailLayout
+* */
 @Composable
 fun CreateRecipeScreenRoot(
     foodPage: FoodPages,

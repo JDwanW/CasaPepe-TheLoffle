@@ -20,7 +20,6 @@ class MealRegisterViewModel(
     init {
         loadFormInitialData()
     }
-
     fun onAction(action: MealRegisterAction) {
         when (action) {
             is MealRegisterAction.OnInitMealType -> initMealType(action.mealType)
@@ -36,12 +35,10 @@ class MealRegisterViewModel(
             MealRegisterAction.OnNavigateBack -> Unit // Gestionado en CreateRecipeScreenRoot
         }
     }
-
     // Se llama desde MealRegisterScreenRoot con la comida que trajo la navegación
     fun initMealType(mealType: FoodPages) {
         uiState = uiState.copy(selectedMealType = mealType)
     }
-
     private fun loadFormInitialData() {
         viewModelScope.launch {
             val filters = repository.getFilterList()
@@ -52,39 +49,31 @@ class MealRegisterViewModel(
             )
         }
     }
-
     fun onTitleChanged(newName: String) {
         uiState = uiState.copy(name = newName)
     }
-
     fun onDescriptionChanged(newDescription: String) {
         uiState = uiState.copy(description = newDescription)
     }
-
     fun onAddIngredient(ingredient: String) {
         if (ingredient.isNotBlank() && !uiState.ingredients.contains(ingredient)) {
             uiState = uiState.copy(ingredients = uiState.ingredients + ingredient)
         }
     }
-
     fun onRemoveIngredient(ingredient: String) {
         uiState = uiState.copy(ingredients = uiState.ingredients - ingredient)
     }
-
-
     // Guarda en el registro una receta ya creada(ya no)
     // Rehecha mas simple con la bbdd, ahora usa una receta existente solo confirma su id
     fun onSaveExistingRecipe(recipe: Recipe) {
         uiState = uiState.copy(isSuccess = true, savedRecipeId = recipe.id)
     }
-
     // Guarda o publica asociando la comida (selectedMealType)
     fun onSaveRecipe(imageBytes: ByteArray?, isPublished: Boolean) {
         if (uiState.name.isBlank() || uiState.ingredients.isEmpty()) {
             uiState = uiState.copy(errorMessage = "El nombre y al menos un ingrediente son obligatorios.")
             return
         }
-
         viewModelScope.launch {
             uiState = uiState.copy(isLoading = true, errorMessage = null)
 
@@ -116,18 +105,15 @@ class MealRegisterViewModel(
             }
         }
     }
-
     fun resetSuccessState() {
         uiState = uiState.copy(isSuccess = false)
     }
-
     // Para añadir y quitar tags
     fun onAddTag(tag: String) {
         if (tag.isNotBlank() && !uiState.chosenTags.contains(tag)) {
             uiState = uiState.copy(chosenTags = uiState.chosenTags + tag)
         }
     }
-
     fun onRemoveTag(tag: String) {
         uiState = uiState.copy(chosenTags = uiState.chosenTags - tag)
     }

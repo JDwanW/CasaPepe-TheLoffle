@@ -52,6 +52,9 @@ import theloffle.shared.generated.resources.search_no_results
 import theloffle.shared.generated.resources.search_username_placeholder
 
 
+/*
+* Aqui creamos
+* */
 @Composable
 fun SearchScreenRoot(
     viewModel: SearchViewModel,
@@ -73,7 +76,15 @@ fun SearchScreenRoot(
         modifier = modifier
     )
 }
-
+/*
+* Esta es la pantalla del buscador de la app en la que queremos mostrar los siguientes elementos:
+* 1. Logo de la App con action para volver a HomeScreen
+* 2. Buscador: aqui es donde podremos hacer una busqueda segun el texto que pongamos
+* 3. Filtros: aqui mostraremos todos los filtros que tiene la aplicacion
+* 4. Recetas: aqui se mostraran:
+*       - No hay filtro: se motraran recetas random
+*       - Si hay filtro: se mostraran las recetas que tengan como minimos todos los filtros selecionados
+* */
 @Composable
 private fun SearchScreen(
     uiState: SearchUiState,
@@ -92,7 +103,6 @@ private fun SearchScreen(
         // Se crea aqui la barra del buscador
         OutlinedTextField(
             value = uiState.searchQuery,
-            // TODO: se debe modificar la funcion en SearchViewModel para la logica de busqueda
             onValueChange = { onAction(SearchAction.OnSearchQueryChange(it)) },
             modifier = Modifier.fillMaxWidth(),
             placeholder = { Text(stringResource(Res.string.search_username_placeholder)) },
@@ -121,7 +131,6 @@ private fun SearchScreen(
                 )
             }
         }
-
         // Se muestra aqui los resultados de la busqueda
         Spacer(modifier = Modifier.height(16.dp))
         when {
@@ -157,7 +166,7 @@ private fun SearchScreen(
             }
             else -> {
                 LazyVerticalGrid(
-                    columns = GridCells.Fixed(2),
+                    columns = GridCells.Adaptive(minSize = 180.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier.weight(1f)
