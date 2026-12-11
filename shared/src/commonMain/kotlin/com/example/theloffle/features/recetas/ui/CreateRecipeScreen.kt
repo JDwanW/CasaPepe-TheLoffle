@@ -11,12 +11,17 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.theloffle.core.UI_System.theme.AppColors
 import com.example.theloffle.features.diario.domain.model.FoodPages
 import com.example.theloffle.features.diario.presentation.MealRegisterViewModel
 import com.example.theloffle.features.recetas.ui.components.RecipeDetailLayout
+import io.github.vinceglb.filekit.dialogs.FileKitType
+import io.github.vinceglb.filekit.dialogs.compose.rememberFilePickerLauncher
+import io.github.vinceglb.filekit.readBytes
+import kotlinx.coroutines.launch
 
 @Composable
 fun CreateRecipeScreenRoot(
@@ -32,6 +37,17 @@ fun CreateRecipeScreenRoot(
         viewModel.initMealType(foodPage)
     }
 
+    // Creamos el lanzador de corrutinas
+    val scope = rememberCoroutineScope()
+
+    val imageLauncher = rememberFilePickerLauncher(type = FileKitType.Image) { archivo ->
+        scope.launch {
+            // Leemos la foto y guardamos los bytes
+            val bytes = archivo?.readBytes()
+            viewModel.onImageSelected(bytes)
+        }
+    }
+
     RecipeDetailLayout(
         isEditable = true,
         name = uiState.name,
@@ -43,7 +59,7 @@ fun CreateRecipeScreenRoot(
         description = uiState.description,
         ingredients = uiState.ingredients,
         onNameChange = viewModel::onTitleChanged,
-        onPickImageClick = { /* TODO: Disparar PhotoPicker */ },
+        onPickImageClick = { imageLauncher.launch() },
         availableTags = uiState.selectedTags,
         onAddTag = viewModel::onAddTag,
         onRemoveTag = viewModel::onRemoveTag,

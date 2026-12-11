@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.example.theloffle.core.UI_System.components.Header
+import com.example.theloffle.features.recetas.ui.components.rememberImage
 
 @Composable
 fun SearchScreenRoot(
@@ -165,7 +166,7 @@ private fun SearchScreen(
                             Box(modifier = Modifier.fillMaxSize()) {
                                 if (!recipe.imageUrl.isNullOrEmpty()) {
                                     AsyncImage(
-                                        model = recipe.imageUrl,
+                                        model = rememberImage(recipe.imageUrl),
                                         contentDescription = recipe.name,
                                         contentScale = ContentScale.Crop,
                                         modifier = Modifier.fillMaxSize()

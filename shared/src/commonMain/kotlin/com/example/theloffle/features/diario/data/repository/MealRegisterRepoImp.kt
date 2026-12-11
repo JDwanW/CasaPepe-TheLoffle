@@ -2,15 +2,18 @@ package com.example.theloffle.features.diario.data.repository
 
 import com.example.theloffle.core.UserSession
 import com.example.theloffle.core.database.workDispatcher
+import com.example.theloffle.core.imageReducer.imageReducer
 import com.example.theloffle.core.todayAsText
 import com.example.theloffle.features.diario.data.datasource.MealLogLocalDataSource
 import com.example.theloffle.features.diario.domain.model.FoodPages
 import com.example.theloffle.features.diario.domain.repository.MealRegisterRepo
 import com.example.theloffle.features.recetas.domain.model.Recipe
 import com.example.theloffle.features.recetas.domain.repository.RecipeRepo
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import theloffle.shared.generated.resources.Res
+import kotlin.io.encoding.Base64
 
 // Right now the list is hardcode but we can make it dynamic from bbdd
 private val filters2 = listOf(
@@ -91,14 +94,25 @@ class MealRegisterRepoImp(
         imageBytes: ByteArray?,
         targetMeal: FoodPages
     ): Result<Int> {
-        val id = recipeRepo.saveRecipe(recipe)
+        // Reducimos la imagen para que no de problemas de tamaño de lectura en Android
+        val reduceImage = imageBytes?.let { bytes ->
+            withContext(Dispatchers.Default) {
+                imageReducer(bytes, 800, 70)
+            }
+        }
+        // Encodeamos la imagen reducida para que se guarde en formato texto que es como se
+        //guarda en nuestra bbdd
+        val textImage = reduceImage?.let { "data:image/jpeg;base64," + Base64.encode(it) }
+        // Aniadimos la url de la imagen y se guarda
+        val recipeToSave = recipe.copy(imageUrl = textImage ?: recipe.imageUrl)
+        val id = recipeRepo.saveRecipe(recipeToSave)
         if(id <= 0){
             return Result.failure(Exception("No se ha podido guardar la receta"))
         }
         return Result.success(id)
     }
 
-    // Reistramos la comida si cumple las condiciones
+    // Registramos la comida si cumple las condiciones
     override suspend fun registerMeal(
         recipeId: Int,
         slot: FoodPages

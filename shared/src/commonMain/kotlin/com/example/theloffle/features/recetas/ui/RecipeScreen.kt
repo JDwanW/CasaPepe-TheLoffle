@@ -50,6 +50,7 @@ import coil3.compose.AsyncImage
 import com.example.theloffle.core.UI_System.components.Header
 import com.example.theloffle.core.UI_System.theme.AppColors
 import com.example.theloffle.features.recetas.domain.model.File
+import com.example.theloffle.features.recetas.ui.components.rememberImage
 
 @Composable
 fun RecipeScreenRoot(
@@ -221,7 +222,7 @@ private fun RecipeScreen(
                             Box(modifier = Modifier.fillMaxSize()) {
                                 if (!recipe.imageUrl.isNullOrEmpty()) {
                                     AsyncImage(
-                                        model = recipe.imageUrl,
+                                        model = rememberImage(recipe.imageUrl),
                                         contentDescription = recipe.name,
                                         contentScale = ContentScale.Crop,
                                         modifier = Modifier.fillMaxSize()

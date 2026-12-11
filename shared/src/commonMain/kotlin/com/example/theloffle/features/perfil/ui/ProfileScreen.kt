@@ -48,6 +48,7 @@ import com.example.theloffle.core.UI_System.components.Header
 import com.example.theloffle.core.UI_System.theme.AppColors
 import com.example.theloffle.features.perfil.presentation.ProfileUiState
 import com.example.theloffle.features.perfil.presentation.ProfileViewModel
+import com.example.theloffle.features.recetas.ui.components.rememberImage
 import org.jetbrains.compose.resources.painterResource
 import theloffle.shared.generated.resources.Res
 import theloffle.shared.generated.resources.profile_unfilled
@@ -235,7 +236,7 @@ private fun ProfileScreen(
                             Box(modifier = Modifier.fillMaxSize()) {
                                 if (!recipe.imageUrl.isNullOrEmpty()) {
                                     AsyncImage(
-                                        model = recipe.imageUrl,
+                                        model = rememberImage(recipe.imageUrl),
                                         contentDescription = recipe.name,
                                         contentScale = ContentScale.Crop,
                                         modifier = Modifier.fillMaxSize()

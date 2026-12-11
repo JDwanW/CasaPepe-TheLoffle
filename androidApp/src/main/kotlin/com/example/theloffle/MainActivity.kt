@@ -18,7 +18,8 @@ import com.example.theloffle.di.DefaultAppContainer
 import com.example.theloffle.notifications.Notification
 import kotlinx.serialization.json.Json
 import androidx.lifecycle.viewmodel.compose.viewModel
-
+import io.github.vinceglb.filekit.FileKit
+import io.github.vinceglb.filekit.dialogs.init
 
 
 class MainActivity : ComponentActivity() {
@@ -28,6 +29,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        // Para poder conseguir fotos de la galeria
+        FileKit.init(this)
 
         // Create the DataBase
         val database = createDataBase(this)

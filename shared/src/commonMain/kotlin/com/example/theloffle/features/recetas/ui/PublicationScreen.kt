@@ -40,6 +40,7 @@ import com.example.theloffle.features.recetas.presentation.PublicationUiState
 import com.example.theloffle.features.recetas.presentation.PublicationViewModel
 import com.example.theloffle.core.UI_System.components.Header
 import com.example.theloffle.features.recetas.ui.components.RecipeDetailLayout
+import com.example.theloffle.features.recetas.ui.components.rememberImage
 
 @Composable
 fun PublicationScreenRoot(
@@ -69,7 +70,7 @@ fun PublicationScreenRoot(
                 RecipeDetailLayout(
                     isEditable = false,
                     name = recipe.name,
-                    imageModel = recipe.imageUrl,
+                    imageModel = rememberImage(recipe.imageUrl),
                     author = recipe.author,
                     published = recipe.published,
                     rating = recipe.rating ?: 0.0,

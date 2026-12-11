@@ -68,6 +68,7 @@ kotlin {
             implementation("io.coil-kt.coil3:coil-network-ktor3:3.0.4")
             implementation("io.ktor:ktor-client-core:3.0.0")
             implementation(libs.kotlinx.datetime)
+            api("io.github.vinceglb:filekit-dialogs-compose:0.17.0")
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -78,6 +79,7 @@ kotlin {
         }
         jvmMain.dependencies {
             implementation(libs.sqldelight.sqlite.driver)
+            implementation("io.ktor:ktor-client-cio:3.0.0")
         }
     }
 }

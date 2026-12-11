@@ -26,6 +26,7 @@ import coil3.compose.AsyncImage
 import com.example.theloffle.core.UI_System.theme.AppColors
 import com.example.theloffle.features.perfil.domain.model.User
 import com.example.theloffle.features.recetas.domain.model.Recipe
+import com.example.theloffle.features.recetas.ui.components.rememberImage
 import org.jetbrains.compose.resources.painterResource
 import theloffle.shared.generated.resources.Res
 import theloffle.shared.generated.resources.profile_unfilled
@@ -74,7 +75,7 @@ fun PublicationBlock(
 
         // 2. Imagen principal de la receta (soporta URL y file:// local)
         AsyncImage(
-            model = recipe.imageUrl,
+            model = rememberImage(recipe.imageUrl),
             contentDescription = recipe.name,
             modifier = Modifier
                 .fillMaxWidth()

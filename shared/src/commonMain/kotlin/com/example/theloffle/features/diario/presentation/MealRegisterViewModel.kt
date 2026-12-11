@@ -64,6 +64,11 @@ class MealRegisterViewModel(
         uiState = uiState.copy(description = newDescription)
     }
 
+    // Guarda en el estado los bytes de la imagen elegida
+    fun onImageSelected(bytes: ByteArray?) {
+        uiState = uiState.copy(selectedImageBytes = bytes)
+    }
+
     fun onAddIngredient(ingredient: String) {
         if (ingredient.isNotBlank() && !uiState.ingredients.contains(ingredient)) {
             uiState = uiState.copy(ingredients = uiState.ingredients + ingredient)
