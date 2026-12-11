@@ -126,9 +126,13 @@
     <string name="settings_back">Back</string>
 
 
+    <!-- AppearanceDialog -->
+    <string name="settings_theme_system">System default</string>
+    <string name="settings_theme_light">Light mode</string>
+    <string name="settings_theme_dark">Dark mode</string>
+    <string name="settings_dialog_close">Close</string>
+
     <!-- PersonalDataScreen -->
-
-
     <string name="personal_data_title">Personal information</string>
     <string name="personal_data_name">First name</string>
     <string name="personal_data_surname">Last name</string>
@@ -137,7 +141,6 @@
 
 
     <!-- AboutScreen -->
-
     <string name="about_title">About TheLöffel</string>
     <string name="about_app_name">TheLöffel</string>
     <string name="about_version">Version 1.0</string>

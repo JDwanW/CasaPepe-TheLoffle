@@ -60,6 +60,7 @@ import theloffle.shared.generated.resources.settings_back
 import theloffle.shared.generated.resources.settings_change_password
 import theloffle.shared.generated.resources.settings_change_password_subtitle
 import theloffle.shared.generated.resources.settings_delete_account
+import theloffle.shared.generated.resources.settings_dialog_close
 import theloffle.shared.generated.resources.settings_information_section
 import theloffle.shared.generated.resources.settings_language
 import theloffle.shared.generated.resources.settings_language_subtitle
@@ -71,6 +72,9 @@ import theloffle.shared.generated.resources.settings_personal_data_subtitle
 import theloffle.shared.generated.resources.settings_preferences_section
 import theloffle.shared.generated.resources.settings_privacy
 import theloffle.shared.generated.resources.settings_privacy_subtitle
+import theloffle.shared.generated.resources.settings_theme_dark
+import theloffle.shared.generated.resources.settings_theme_light
+import theloffle.shared.generated.resources.settings_theme_system
 import theloffle.shared.generated.resources.settings_title
 import theloffle.shared.generated.resources.settings_version
 
@@ -88,6 +92,10 @@ fun SettingsScreen(
 ) {
 
     var showLanguageDialog by remember {
+        mutableStateOf(false)
+    }
+
+    var showAppearanceDialog by remember {
         mutableStateOf(false)
     }
 
@@ -164,6 +172,14 @@ fun SettingsScreen(
             }
         )
 
+        //para cambiar la apariencia de la app
+        SettingsItem(
+            title = stringResource(Res.string.settings_appearance),
+            subtitle = stringResource(Res.string.settings_appearance_subtitle),
+            icon = Res.drawable.icon_appearance,
+            onClick = { showAppearanceDialog = true}
+        )
+
         if (showLanguageDialog) {
             LanguageDialog(
                 onDismiss = {
@@ -175,6 +191,19 @@ fun SettingsScreen(
                 }
             )
         }
+
+        if (showAppearanceDialog) {
+            AppearanceDialog(
+                selectedMode = selectedThemeMode,
+                onDismiss = { showAppearanceDialog = false },
+                onModeSelected = { mode ->
+                    onThemeModeChange(mode)
+                    showAppearanceDialog = false
+                }
+            )
+        }
+
+
 
         Spacer(Modifier.height(22.dp))
 
@@ -296,17 +325,17 @@ private fun SettingsItem(
 
         }
     }
-}@Composable
+}
+@Composable
 private fun AppearanceDialog(
     selectedMode: ThemeMode,
     onDismiss: () -> Unit,
-    onModeSelected: (ThemeMode) -> Unit,
-    onThemeMode: ThemeMode
+    onModeSelected: (ThemeMode) -> Unit
 ) {
     val options = listOf(
-        ThemeMode.SYSTEM to "Sistema",
-        ThemeMode.LIGHT to "Modo claro",
-        ThemeMode.DARK to "Modo oscuro"
+        ThemeMode.SYSTEM to stringResource(Res.string.settings_theme_system),
+        ThemeMode.LIGHT to stringResource(Res.string.settings_theme_light),
+        ThemeMode.DARK to stringResource(Res.string.settings_theme_dark),
     )
 
     AlertDialog(
@@ -335,7 +364,7 @@ private fun AppearanceDialog(
         confirmButton = {},
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cerrar")
+                stringResource(Res.string.settings_dialog_close)
             }
         }
     )

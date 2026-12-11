@@ -124,8 +124,14 @@
     <string name="settings_version">TheLöffel · Version 1.0</string>
     <string name="settings_back">Zurück</string>
 
-    <!-- PersonalDataScreen -->
+    <!-- AppearanceDialog -->
+    <string name="settings_theme_system">Systemeinstellung</string>
+    <string name="settings_theme_light">Heller Modus</string>
+    <string name="settings_theme_dark">Dunkler Modus</string>
+    <string name="settings_dialog_close">Schließen</string>
 
+
+    <!-- PersonalDataScreen -->
 
     <string name="personal_data_title">Persönliche Daten</string>
     <string name="personal_data_name">Vorname</string>

@@ -125,6 +125,12 @@
     <string name="settings_version">TheLöffel · Versión 1.0</string>
     <string name="settings_back">Volver</string>
 
+    <!-- AppearanceDialog -->
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_light">Modo claro</string>
+    <string name="settings_theme_dark">Modo oscuro</string>
+    <string name="settings_dialog_close">Cerrar</string>
+
 
     <!-- PersonalDataScreen -->
 
