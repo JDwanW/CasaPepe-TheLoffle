@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.update
+import kotlin.coroutines.cancellation.CancellationException
 
 data class PersonalDataUiState(
     val name: String = "",
@@ -17,6 +18,12 @@ data class PersonalDataUiState(
     val isLoading: Boolean = false,
     val errorMessage: String? = null
 )
+
+// Estado del formulario de cambio de contraseña
+data class ChangePasswordUiState(
+    val isLoading: Boolean = false,
+    val isSuccess: Boolean? = null
+)
 class SettingsViewModel(
     private val authRepo: AuthRepo
 ) : ViewModel() {
@@ -25,6 +32,13 @@ class SettingsViewModel(
 
     val personalDataUiState: StateFlow<PersonalDataUiState> =
         _personalDataUiState.asStateFlow()
+
+    // El ViewModel actualiza este estado al solicitar el cambio y al recibir el resultado
+    private val _changePasswordUiState = MutableStateFlow(ChangePasswordUiState())
+
+    // La pantalla observa el estado para mostrar el progreso o el resultado
+    val changePasswordUiState: StateFlow<ChangePasswordUiState> =
+        _changePasswordUiState.asStateFlow()
 
     //pasa la función al repository
     fun logout() {
@@ -69,6 +83,24 @@ class SettingsViewModel(
                         errorMessage = e.message ?: "Error al cargar los datos"
                     )
                 }
+            }
+        }
+    }
+
+
+    fun changePassword(currentPassword: String, newPassword: String) {
+        // Evita enviar la solicitud dos veces.
+        if (_changePasswordUiState.value.isLoading) return
+        _changePasswordUiState.value = ChangePasswordUiState(isLoading = true)
+
+        viewModelScope.launch {
+            try {
+                val success = authRepo.changePassword(currentPassword, newPassword)
+                _changePasswordUiState.value = ChangePasswordUiState(isSuccess = success)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _changePasswordUiState.value = ChangePasswordUiState(isSuccess = false)
             }
         }
     }

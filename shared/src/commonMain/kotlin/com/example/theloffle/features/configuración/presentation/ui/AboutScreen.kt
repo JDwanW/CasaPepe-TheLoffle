@@ -33,9 +33,9 @@ import theloffle.shared.generated.resources.about_history_title
 import theloffle.shared.generated.resources.about_title
 import theloffle.shared.generated.resources.about_version
 import theloffle.shared.generated.resources.arrow_back
-
-
-
+import theloffle.shared.generated.resources.settings_about
+import theloffle.shared.generated.resources.settings_change_password
+import theloffle.shared.generated.resources.settings_title
 
 
 @Composable
@@ -45,7 +45,6 @@ fun AboutScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
             .statusBarsPadding()
             .padding(horizontal = 20.dp)
     ) {
@@ -63,15 +62,16 @@ fun AboutScreen(
                 modifier = Modifier
                     .size(40.dp)
                     .clickable { onBackClick() },
-                tint = Color.Black
+                tint = AppColors.settingsGray
             )
 
             Spacer(modifier = Modifier.width(20.dp))
 
             Text(
                 text = stringResource(Res.string.about_title),
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold
+                fontSize = 26.sp,
+                fontWeight = FontWeight.Bold,
+                color = AppColors.textPrimary
             )
         }
 
@@ -93,7 +93,7 @@ fun AboutScreen(
 
         Spacer(modifier = Modifier.height(40.dp))
 
-        // Geschichte
+        // historia de TheLöffel
         Text(
             text = stringResource(Res.string.about_history_title),
             fontSize = 19.sp,
@@ -102,6 +102,7 @@ fun AboutScreen(
 
         Spacer(modifier = Modifier.height(14.dp))
 
+        // historia de theLöffel texto1
         Text(
             text = stringResource(Res.string.about_history_text_1),
             fontSize = 15.sp,
@@ -111,6 +112,7 @@ fun AboutScreen(
 
         Spacer(modifier = Modifier.height(20.dp))
 
+        // historia de theLöffel texto2
         Text(
             text = stringResource(Res.string.about_history_text_2),
             fontSize = 15.sp,

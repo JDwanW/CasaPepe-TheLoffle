@@ -90,6 +90,7 @@ import com.example.theloffle.features.recetas.ui.CreateRecipeScreenRoot
 import com.example.theloffle.features.buscador.ui.SearchScreenRoot
 import com.example.theloffle.features.buscador.presentation.SearchViewModel
 //PROFILE SCREEN
+import com.example.theloffle.features.configuración.presentation.ui.ChangePasswordScreenRoot
 import com.example.theloffle.features.perfil.ui.ProfileScreenRoot
 import com.example.theloffle.features.perfil.presentation.ProfileViewModel
 //OTHER'S SCREEN
@@ -139,7 +140,8 @@ fun App(
         val routeUsername = backStackEntry?.toRoute<Route.ProfileScreen>()?.username
         val loggedUser = currentUsername
         routeUsername != null &&
-                !routeUsername.removePrefix("@").equals(loggedUser?.removePrefix("@"), ignoreCase = true)
+                !routeUsername.removePrefix("@")
+                    .equals(loggedUser?.removePrefix("@"), ignoreCase = true)
     } else {
         false
     }
@@ -149,19 +151,40 @@ fun App(
     * no se muestra cuando estas en algunas de las que se ven abajo(es una negacion !)
     * */
     val bottomItems = listOf(
-        BottomBarItem(Route.HomeScreen, "Inicio", Res.drawable.main_filled, Res.drawable.main_unfilled),
-        BottomBarItem(Route.RecipeScreen(), "Recetas", Res.drawable.recipe_filled, Res.drawable.recipe_unfilled),
-        BottomBarItem(Route.SearchScreen, "Buscar", Res.drawable.search_filled, Res.drawable.search_unfilled),
-        BottomBarItem(Route.ProfileScreen(), "Perfil", Res.drawable.profile_filled, Res.drawable.profile_unfilled)
+        BottomBarItem(
+            Route.HomeScreen,
+            "Inicio",
+            Res.drawable.main_filled,
+            Res.drawable.main_unfilled
+        ),
+        BottomBarItem(
+            Route.RecipeScreen(),
+            "Recetas",
+            Res.drawable.recipe_filled,
+            Res.drawable.recipe_unfilled
+        ),
+        BottomBarItem(
+            Route.SearchScreen,
+            "Buscar",
+            Res.drawable.search_filled,
+            Res.drawable.search_unfilled
+        ),
+        BottomBarItem(
+            Route.ProfileScreen(),
+            "Perfil",
+            Res.drawable.profile_filled,
+            Res.drawable.profile_unfilled
+        )
     )
     val showBottomBar = !(
             currentDestination?.hasRoute<Route.PublicationScreen>() == true ||
-            currentDestination?.hasRoute<Route.CreateRecipeScreen>() == true ||
-            currentDestination?.hasRoute<Route.LogInScreen>() == true ||
-            currentDestination?.hasRoute<Route.RegisterScreen>() == true ||
-            currentDestination?.hasRoute<Route.SettingsScreen>() == true ||
-            isRecipeInSelectionMode ||
-            isViewingOtherProfile
+                    currentDestination?.hasRoute<Route.CreateRecipeScreen>() == true ||
+                    currentDestination?.hasRoute<Route.LogInScreen>() == true ||
+                    currentDestination?.hasRoute<Route.RegisterScreen>() == true ||
+                    currentDestination?.hasRoute<Route.SettingsScreen>() == true ||
+                    currentDestination?.hasRoute<Route.AboutScreen>() == true ||
+                    isRecipeInSelectionMode ||
+                    isViewingOtherProfile
             )
 
     LaunchedEffect(toScreen) {
@@ -546,7 +569,8 @@ private fun AppNavHost(
                     onLanguageClick = onLanguageClick,
                     selectedThemeMode = themeMode,
                     onThemeModeChange = { containerRepo.setThemeMode(it) },
-                    onAboutClick = { navController.navigate(Route.AboutScreen) }
+                    onAboutClick = { navController.navigate(Route.AboutScreen) },
+                    changePasswordClick = { navController.navigate(Route.ChangePasswordScreen) }
                 )
             }
 
@@ -562,6 +586,18 @@ private fun AppNavHost(
 
             composable<Route.AboutScreen> {
                 AboutScreen(onBackClick = { navController.popBackStack() })
+            }
+
+            composable<Route.ChangePasswordScreen> {
+                val viewModel: SettingsViewModel = viewModel {
+                    SettingsViewModel(
+                        authRepo = containerRepo.authRepoInstance
+                    )
+                }
+                ChangePasswordScreenRoot(
+                    viewModel = viewModel,
+                    backClick = { navController.popBackStack() }
+                )
             }
         }
     }

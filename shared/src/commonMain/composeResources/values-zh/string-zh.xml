@@ -81,10 +81,10 @@
 
     <!-- SettingsScreen -->
 
-    <!-- 标题 -->
+    <!-- TITEL -->
     <string name="settings_title">设置</string>
 
-    <!-- 账户 -->
+    <!-- ACCOUNT -->
     <string name="settings_account_section">账户</string>
 
     <string name="settings_personal_data">个人信息</string>
@@ -96,7 +96,7 @@
     <string name="settings_privacy">隐私</string>
     <string name="settings_privacy_subtitle">个人资料可见性</string>
 
-    <!-- 偏好设置 -->
+    <!-- PREFERENCIAS -->
     <string name="settings_preferences_section">偏好设置</string>
 
     <string name="settings_appearance">外观</string>
@@ -108,20 +108,25 @@
     <string name="settings_notifications">通知</string>
     <string name="settings_notifications_subtitle">管理通知</string>
 
-    <!-- 信息 -->
+    <!-- INFORMATION -->
     <string name="settings_information_section">信息</string>
 
     <string name="settings_about">关于 TheLöffel</string>
     <string name="settings_about_subtitle">应用背后的故事</string>
 
-    <!-- 账户与安全 -->
+    <!-- ACCOUNT AND SECURITY -->
     <string name="settings_logout">退出登录</string>
     <string name="settings_delete_account">删除账户</string>
 
-    <!-- 其他 -->
+    <!-- OTHERS -->
     <string name="settings_version">TheLöffel · 版本 1.0</string>
     <string name="settings_back">返回</string>
 
+    <!-- AppearanceDialog -->
+    <string name="settings_theme_system">跟随系统</string>
+    <string name="settings_theme_light">浅色模式</string>
+    <string name="settings_theme_dark">深色模式</string>
+    <string name="settings_dialog_close">关闭</string>
 
     <!-- PersonalDataScreen -->
 
@@ -143,5 +148,13 @@
     <string name="about_history_text_2">我们希望帮助你发现新食谱，在厨房中寻找灵感，并享受制作自己喜爱美食的过程。</string>
     <string name="about_footer">用 ♥ 与对烹饪的热爱精心打造。</string>
     <string name="about_back">返回</string>
+
+    <!-- ChangePasswordScreen -->
+    <string name="change_password_current">当前密码</string>
+    <string name="change_password_new">新密码</string>
+    <string name="change_password_confirm">确认新密码</string>
+    <string name="change_password_mismatch">两次输入的新密码不一致。</string>
+    <string name="change_password_success">密码已更改。</string>
+    <string name="change_password_failed">无法更改密码，请重试。</string>
 
 </resources>

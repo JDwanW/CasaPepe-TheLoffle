@@ -125,6 +125,12 @@
     <string name="settings_version">TheLöffel · Versión 1.0</string>
     <string name="settings_back">Volver</string>
 
+    <!-- AppearanceDialog -->
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_light">Modo claro</string>
+    <string name="settings_theme_dark">Modo oscuro</string>
+    <string name="settings_dialog_close">Cerrar</string>
+
 
     <!-- PersonalDataScreen -->
 
@@ -146,6 +152,12 @@
     <string name="about_footer">Hecho con ♥ y pasión por la cocina.</string>
     <string name="about_back">Volver</string>
 
-
+    <!-- ChangePasswordScreen -->
+    <string name="change_password_current">Contraseña actual</string>
+    <string name="change_password_new">Nueva contraseña</string>
+    <string name="change_password_confirm">Confirmar nueva contraseña</string>
+    <string name="change_password_mismatch">Las contraseñas no coinciden.</string>
+    <string name="change_password_success">Tu contraseña se ha cambiado correctamente.</string>
+    <string name="change_password_failed">No se ha podido cambiar la contraseña. Inténtalo de nuevo.</string>
 
 </resources>

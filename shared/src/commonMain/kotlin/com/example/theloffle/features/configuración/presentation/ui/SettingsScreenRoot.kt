@@ -13,6 +13,7 @@ fun SettingsScreenRoot(
     onBackClick: () -> Unit,
     onNavigateToPersonalData: () -> Unit,
     onLanguageClick: (String) -> Unit,
+    changePasswordClick: () -> Unit,
     selectedThemeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit,
     onAboutClick: () -> Unit,
@@ -23,7 +24,7 @@ fun SettingsScreenRoot(
             viewModel.logout()
         },
         showDataPersonal = onNavigateToPersonalData,
-        changePassword = {},
+        changePassword = changePasswordClick,
         onLanguageClick = onLanguageClick,
         selectedThemeMode = selectedThemeMode,
         onThemeModeChange = onThemeModeChange,

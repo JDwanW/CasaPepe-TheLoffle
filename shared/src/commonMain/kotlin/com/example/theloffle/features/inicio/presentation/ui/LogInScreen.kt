@@ -109,8 +109,9 @@ fun LogInScreen(
                 colors = ButtonDefaults.buttonColors(
                     containerColor = AppColors.buttonPrimary,
                     contentColor = AppColors.textPrimary)
+
             ) {
-                stringResource(Res.string.try_again_button)
+                Text(text = stringResource(Res.string.try_again_button))
             }
 
         } else {
