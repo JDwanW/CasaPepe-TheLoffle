@@ -4,13 +4,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import com.example.theloffle.features.inicio.presentation.model.LogInViewModell
+import com.example.theloffle.features.inicio.presentation.model.LogInViewModel
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.seconds
 
 @Composable
 fun LogInScreenRoot(
-    viewModel: LogInViewModell,
+    viewModel: LogInViewModel,
     backClick: () -> Unit,
     onLoginSuccess: () -> Unit,
     onRegisterClick: () -> Unit

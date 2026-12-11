@@ -42,7 +42,20 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.example.theloffle.core.UI_System.components.Header
 import com.example.theloffle.features.recetas.ui.components.rememberImage
+import com.example.theloffle.features.buscador.presentation.SearchAction
+import com.example.theloffle.features.buscador.presentation.SearchUiState
+import com.example.theloffle.features.buscador.presentation.SearchViewModel
+import org.jetbrains.compose.resources.stringResource
+import theloffle.shared.generated.resources.Res
+import theloffle.shared.generated.resources.search_no_image
+import theloffle.shared.generated.resources.search_no_recipes
+import theloffle.shared.generated.resources.search_no_results
+import theloffle.shared.generated.resources.search_username_placeholder
 
+
+/*
+* Aqui creamos
+* */
 @Composable
 fun SearchScreenRoot(
     viewModel: SearchViewModel,
@@ -54,21 +67,29 @@ fun SearchScreenRoot(
 
     SearchScreen(
         uiState = uiState,
-        onSearchQueryChange = viewModel::onSearchQueryChange,
-        onToggleFilter = viewModel::onToggleFilter,
-        onRecipeClick = onRecipeClick,
-        onNavigateToHome = onNavigateToHome,
+        onAction = { action ->
+            when (action) {
+                is SearchAction.OnRecipeClick -> onRecipeClick(action.recipeId)
+                SearchAction.OnNavigateToHome -> onNavigateToHome()
+                else -> viewModel.onAction(action)
+            }
+        },
         modifier = modifier
     )
 }
-
+/*
+* Esta es la pantalla del buscador de la app en la que queremos mostrar los siguientes elementos:
+* 1. Logo de la App con action para volver a HomeScreen
+* 2. Buscador: aqui es donde podremos hacer una busqueda segun el texto que pongamos
+* 3. Filtros: aqui mostraremos todos los filtros que tiene la aplicacion
+* 4. Recetas: aqui se mostraran:
+*       - No hay filtro: se motraran recetas random
+*       - Si hay filtro: se mostraran las recetas que tengan como minimos todos los filtros selecionados
+* */
 @Composable
 private fun SearchScreen(
     uiState: SearchUiState,
-    onSearchQueryChange: (String) -> Unit,
-    onToggleFilter: (String) -> Unit,
-    onRecipeClick: (Int) -> Unit,
-    onNavigateToHome: () -> Unit = {},
+    onAction: (SearchAction) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -78,15 +99,14 @@ private fun SearchScreen(
     ) {
         // Se le pasa onHomeClick permitiendole el onClick para usar el logo como route a HomeScreen
         Header(
-            onHomeClick = onNavigateToHome
+            onHomeClick = { onAction(SearchAction.OnNavigateToHome) }
         )
         // Se crea aqui la barra del buscador
         OutlinedTextField(
             value = uiState.searchQuery,
-            // TODO: se debe modificar la funcion en SearchViewModel para la logica de busqueda
-            onValueChange = onSearchQueryChange,
+            onValueChange = { onAction(SearchAction.OnSearchQueryChange(it)) },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Introduzca nombre de usuario") },
+            placeholder = { Text(stringResource(Res.string.search_username_placeholder)) },
             singleLine = true,
             shape = RoundedCornerShape(12.dp),
             colors = OutlinedTextFieldDefaults.colors(
@@ -107,12 +127,11 @@ private fun SearchScreen(
                     // TODO: se debe modificar la funcion en RecipeViewModel para que la busqueda sea por
                     //  nota de valoracion de la publicacion.
                     //  Creo que idealmente seria crear una nueva funcion para mantener esta
-                    onClick = { onToggleFilter(filterName) },
+                    onClick = { onAction(SearchAction.OnToggleFilter(filterName)) },
                     label = { Text(filterName) }
                 )
             }
         }
-
         // Se muestra aqui los resultados de la busqueda
         Spacer(modifier = Modifier.height(16.dp))
         when {
@@ -134,11 +153,13 @@ private fun SearchScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = if (uiState.searchQuery.isNotEmpty() || uiState.selectedFilters.isNotEmpty()) {
-                            "No se encontraron recetas para tu búsqueda"
-                        } else {
-                            "No se esta mostrando ninguna receta"
-                        },
+                        text = stringResource(
+                            if (uiState.searchQuery.isNotEmpty() || uiState.selectedFilters.isNotEmpty()) {
+                                Res.string.search_no_results
+                            } else {
+                                Res.string.search_no_recipes
+                            }
+                        ),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -146,7 +167,7 @@ private fun SearchScreen(
             }
             else -> {
                 LazyVerticalGrid(
-                    columns = GridCells.Fixed(2),
+                    columns = GridCells.Adaptive(minSize = 180.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier.weight(1f)
@@ -158,7 +179,7 @@ private fun SearchScreen(
                         Card(
                             modifier = Modifier
                                 .height(140.dp)
-                                .clickable { onRecipeClick(recipe.id) },
+                                .clickable { onAction(SearchAction.OnRecipeClick(recipe.id)) },
                             colors = CardDefaults.cardColors(
                                 containerColor = MaterialTheme.colorScheme.surfaceVariant
                             )
@@ -178,7 +199,7 @@ private fun SearchScreen(
                                             .background(MaterialTheme.colorScheme.primaryContainer)
                                     ){
                                         Text(
-                                            text = "Sin imagen",
+                                            text = stringResource(Res.string.search_no_image),
                                             textAlign = TextAlign.Center,
                                             autoSize = TextAutoSize.StepBased(
                                                 minFontSize = 10.sp,

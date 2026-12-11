@@ -1,6 +1,64 @@
 <resources>
 
-    <!-- feature Inicio -->
+    <!-- HomeScreen-->
+    <string name="meal_register_title">¿Cómo quieres registrar tu comida?</string>
+    <string name="meal_register_from_lists">De mis listas</string>
+    <string name="meal_register_create_recipe">Crear receta</string>
+
+
+    <!-- CreateRecipeScreen-->
+    <string name="create_recipe_saving">Guardando...</string>
+    <string name="create_recipe_upload">Subir Receta</string>
+    <string name="create_recipe_publish">Publicar Receta</string>
+    <string name="create_recipe_cancel">Cancelar Receta</string>
+
+    <!-- RecipeDetailLayout-->
+    <string name="recipe_name_hint">Nombre de la receta *</string>
+    <string name="recipe_add_photo">+ Añadir foto de la receta (Opcional)</string>
+    <string name="recipe_author_label">Receta realizada por: %1$s</string>
+    <string name="recipe_author_you">Tú</string>
+    <string name="recipe_author_unknown">Autor desconocido</string>
+    <string name="recipe_status_draft">Borrador</string>
+    <string name="recipe_status_unpublished">No publicado</string>
+    <string name="recipe_add_category">Añadir categoría / filtro *</string>
+    <string name="recipe_no_more_filters">No hay más filtros disponibles</string>
+    <string name="recipe_description_title">Descripción</string>
+    <string name="recipe_description_hint">Escribe los pasos de preparación (opcional)...</string>
+    <string name="recipe_no_description">Sin descripción disponible.</string>
+    <string name="recipe_ingredients_title">Ingredientes:</string>
+    <string name="recipe_select_ingredient">Seleccionar ingrediente de la lista</string>
+    <string name="recipe_no_more_ingredients">No hay más ingredientes disponibles</string>
+    <string name="recipe_ingredients_hint">Añade ingredientes desde el desplegable.</string>
+    <string name="recipe_no_ingredients">Sin ingredientes especificados.</string>
+
+    <!-- RecipeScreen-->
+    <string name="recipe_tab_my_recipes">Mis Recetas</string>
+    <string name="recipe_tab_published">Publicadas</string>
+    <string name="recipe_tab_saved">Guardadas</string>
+    <string name="recipe_tab_create">Crear Receta</string>
+    <string name="recipe_category_empty">No hay recetas guardadas en esta categoría</string>
+    <string name="recipe_select_category">Selecciona una categoría para ver sus recetas</string>
+    <string name="recipe_no_image">Sin imagen</string>
+    <string name="recipe_add_to_log">Añadir a mi registro</string>
+    <string name="recipe_cancel_logging">Cancelar registro</string>
+
+
+    <!-- SearchScreen-->
+    <string name="search_username_placeholder">Introduzca nombre de usuario</string>
+    <string name="search_no_results">No se encontraron recetas para tu búsqueda</string>
+    <string name="search_no_recipes">No se está mostrando ninguna receta</string>
+    <string name="search_no_image">Sin imagen</string>
+
+    <!-- ProfileScreen -->
+    <string name="profile_recipe_singular">receta publicada</string>
+    <string name="profile_recipe_plural">recetas publicadas</string>
+    <string name="profile_settings">Ajustes</string>
+    <string name="profile_published_recipes">Recetas publicadas</string>
+    <string name="profile_empty_own">Aún no has publicado ninguna receta.</string>
+    <string name="profile_empty_other">Este usuario aún no ha publicado ninguna receta.</string>
+    <string name="profile_no_image">Sin imagen</string>
+
+    <!-- LogIn-Register Screen shared Strings -->
     <string name="auth_email">Correo electrónico</string>
     <string name="auth_password">Contraseña</string>
     <string name="try_again_button">Volver</string>
@@ -22,7 +80,6 @@
     <string name="register_successfull_messsage">¡Registro exitosa!</string>
     <string name="register_failed_message">¡Error de registro! Has usado una mail/nickname usado.</string>
     <string name="back_log_in">Volver al inicio de sesión</string>
-
 
 
     <!-- SettingsScreen -->

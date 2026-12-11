@@ -69,6 +69,11 @@ kotlin {
             implementation("io.ktor:ktor-client-core:3.0.0")
             implementation(libs.kotlinx.datetime)
             api("io.github.vinceglb:filekit-dialogs-compose:0.17.0")
+            implementation(compose.material3AdaptiveNavigationSuite)
+            implementation("org.jetbrains.compose.material3.adaptive:adaptive:1.2.0")
+            implementation("org.jetbrains.compose.material3.adaptive:adaptive-layout:1.2.0")
+            implementation("org.jetbrains.compose.material3.adaptive:adaptive-navigation:1.2.0")
+            implementation("org.jetbrains.compose.ui:ui-backhandler:1.7.3")
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

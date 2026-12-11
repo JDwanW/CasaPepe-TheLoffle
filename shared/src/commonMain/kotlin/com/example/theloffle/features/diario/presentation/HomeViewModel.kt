@@ -10,15 +10,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import com.example.theloffle.features.recetas.domain.model.Recipe
-
-data class HomeUiState(
-    val selectedMeal: FoodPages = FoodPages.NONE,
-    val registeredMeals: Map<FoodPages, Int> = emptyMap(),
-    val feedRecipes: List<Recipe> = emptyList(),
-    val isLoading: Boolean = false,
-    val errorMessage: String? = null
-)
 
 class HomeViewModel(
     private val repository: RecipeRepo,
@@ -32,6 +23,18 @@ class HomeViewModel(
     init {
         loadFeed()
         loadRegisteredMeals()
+    }
+
+    fun onAction(action: HomeAction) {
+        when (action) {
+            is HomeAction.OnMealSelected -> onMealSelected(action.meal)
+            is HomeAction.OnRegisterMealRecipe -> registerMealRecipe(action.meal, action.recipeId)
+            HomeAction.OnRefreshFeed -> {
+                loadFeed()
+                loadRegisteredMeals()
+            }
+            else -> Unit // Las acciones de navegación las gestiona HomeScreenRoot
+        }
     }
 
     fun loadFeed() {
@@ -49,6 +52,7 @@ class HomeViewModel(
                 }
             }
         }
+
     }
 
     fun loadRegisteredMeals() {

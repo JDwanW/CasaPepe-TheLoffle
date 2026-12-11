@@ -7,7 +7,8 @@ import androidx.compose.ui.graphics.Color
 enum class ThemeMode {
     SYSTEM,
     LIGHT,
-    DARK
+    DARK,
+    DALTONIC
 }
 
 data class AppPalette(
@@ -38,22 +39,37 @@ object AppPalettes {
     )
 
     val Dark = AppPalette(
-        foodDone = Color(0xFF7FC97F),
-        foodMissed = Color(0xFFC97F8A),
-        buttonPrimary = Color(0xFFB8E6A3),
-        buttonSecondary = Color(0xFF3F7C59),
-        background = Color.Black,
-        textPrimary = Color.White,
-        settingsRed = Color(0xFFD32F2F),
-        settingsGray = Color.Gray,
-        settingsRedBackground = Color(0xFFFFEBEE),
-        settingsGrayBackground = Color(0xFFEEEEEE),
+        foodDone = Color(0xFF66E06A),
+        foodMissed = Color(0xFFFF5C6B),
+        buttonPrimary = Color(0xFF7CFF4F),
+        buttonSecondary = Color(0xFF2FA84F),
+        background = Color(0xFF121212),
+        textPrimary = Color(0xFFF5F5F5),
+        settingsRed = Color(0xFFFF4D5A),
+        settingsGray = Color(0xFFB3B3B3),
+        settingsRedBackground = Color(0xFF3A1C20),
+        settingsGrayBackground = Color(0xFF242424),
+    )
+
+    // Paleta accesible para daltonismo basada en Okabe-Ito (evita la confusión rojo/verde)
+    val Daltonic = AppPalette(
+        foodDone = Color(0xFF009E73),       // bluish green
+        foodMissed = Color(0xFFD55E00),     // vermilion
+        buttonPrimary = Color(0xFF56B4E9),  // sky blue
+        buttonSecondary = Color(0xFFE69F00),// orange
+        background = Color(0xFFFFFFFF),
+        textPrimary = Color(0xFF1A1A1A),
+        settingsRed = Color(0xFFD55E00),    // vermilion
+        settingsGray = Color(0xFF7A7A7A),
+        settingsRedBackground = Color(0xFFFBEADF),
+        settingsGrayBackground = Color(0xFFF0F0F0),
     )
 
     fun forMode(mode: ThemeMode, isSystemDark: Boolean): AppPalette = when (mode) {
         ThemeMode.SYSTEM -> if (isSystemDark) Dark else Light
         ThemeMode.LIGHT -> Light
         ThemeMode.DARK -> Dark
+        ThemeMode.DALTONIC -> Daltonic
     }
 }
 

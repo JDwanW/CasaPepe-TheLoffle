@@ -51,6 +51,22 @@ import com.example.theloffle.core.UI_System.components.Header
 import com.example.theloffle.core.UI_System.theme.AppColors
 import com.example.theloffle.features.recetas.domain.model.File
 import com.example.theloffle.features.recetas.ui.components.rememberImage
+import com.example.theloffle.features.recetas.presentation.RecipeAction
+import com.example.theloffle.features.recetas.presentation.RecipeUiState
+import com.example.theloffle.features.recetas.presentation.RecipeViewModel
+import org.jetbrains.compose.resources.stringResource
+import theloffle.shared.generated.resources.Res
+import theloffle.shared.generated.resources.recipe_add_to_log
+import theloffle.shared.generated.resources.recipe_cancel_logging
+import theloffle.shared.generated.resources.recipe_category_empty
+import theloffle.shared.generated.resources.recipe_no_image
+import theloffle.shared.generated.resources.recipe_select_category
+import theloffle.shared.generated.resources.recipe_tab_create
+import theloffle.shared.generated.resources.recipe_tab_my_recipes
+import theloffle.shared.generated.resources.recipe_tab_published
+import theloffle.shared.generated.resources.recipe_tab_saved
+import theloffle.shared.generated.resources.settings_about
+
 
 @Composable
 fun RecipeScreenRoot(
@@ -68,40 +84,44 @@ fun RecipeScreenRoot(
     RecipeScreen(
         uiState = uiState,
         isSelectionMode = isSelectionMode,
-        onToggleFilter = viewModel::onToggleFilter,
-        onSelectFile = viewModel::onSelectFile,
-        onRecipeClick = onRecipeClick,
-        onConfirmSelection = onConfirmSelection,
+        onAction = { action ->
+            when (action) {
+                is RecipeAction.OnRecipeClick -> onRecipeClick(action.recipeId)
+                is RecipeAction.OnConfirmSelection -> onConfirmSelection(action.recipeId)
+                RecipeAction.OnNavigateBack -> onNavigateBack()
+                else -> viewModel.onAction(action)
+            }
+        },
         onNavigateToCreateRecipe = onNavigateToCreateRecipe,
-        onCloseFile = viewModel::onCloseFile,
-        onSelectCollection = viewModel::onSelectCollection,
-        onNavigateBack = onNavigateBack,
         onNavigateToHome = onNavigateToHome,
         modifier = modifier
     )
 }
-
+/*
+* Esta es la pantalla del listado de recetas de la app en la que queremos mostrar los siguientes elementos:
+* 1. Logo de la App con action para volver a HomeScreen
+* 2. Opciones: tipos de recetas visibles y creacion de recetas
+* 3. Filtros: aqui mostraremos todos los filtros que tiene la aplicacion
+* 4. Recetas: aqui se mostraran:
+*       - No hay filtro: se motraran recetas random
+*       - Si hay filtro: se mostraran las recetas que tengan como minimos todos los filtros selecionados
+* */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun RecipeScreen(
     uiState: RecipeUiState,
     isSelectionMode: Boolean,
-    onToggleFilter: (String) -> Unit,
-    onSelectFile: (File) -> Unit,
-    onRecipeClick: (Int) -> Unit,
-    onConfirmSelection: (Int) -> Unit,
+    onAction: (RecipeAction) -> Unit,
     onNavigateToCreateRecipe: () -> Unit,
-    onCloseFile: () -> Unit,
-    onSelectCollection: (Int) -> Unit,
-    onNavigateBack: () -> Unit,
     onNavigateToHome: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    // Aqui asignamos las opciones que tiene receta
     val collections = remember(isSelectionMode) {
         if (isSelectionMode) {
-            listOf("Mis Recetas", "Publicadas", "Guardadas")
+            listOf(Res.string.recipe_tab_my_recipes,Res.string.recipe_tab_published,Res.string.recipe_tab_saved)
         } else {
-            listOf("Mis Recetas", "Publicadas", "Guardadas", "Crear Receta")
+            listOf(Res.string.recipe_tab_my_recipes,Res.string.recipe_tab_published,Res.string.recipe_tab_saved,Res.string.recipe_tab_create)
         }
     }
     var selectedCollectionIndex by remember { mutableStateOf(0) }
@@ -116,7 +136,10 @@ private fun RecipeScreen(
         Header(
             onHomeClick = if (isSelectionMode) null else onNavigateToHome
         )
-
+        /*
+        * Aqui se muestra en una unica row todas las opciones que tiene esta pantalla:
+        * Tipos: Mis Recetas, Publicadas, Guardadas y Crear Receta
+        * */
         SecondaryTabRow(
             selectedTabIndex = selectedCollectionIndex,
             modifier = Modifier.fillMaxWidth()
@@ -131,18 +154,20 @@ private fun RecipeScreen(
                         } else if (selectedCollectionIndex != index) {
                             selectedCollectionIndex = index
                             selectedRecipeId = null
-                            onSelectCollection(index)
+                            onAction(RecipeAction.OnSelectCollection(index))
                         }
                     },
                     selectedContentColor = AppColors.textPrimary,
                     unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                    text = { Text(text = title, fontSize = 12.sp, fontWeight = FontWeight.SemiBold) }
+                    text = { Text(text = stringResource(title), fontSize = 12.sp, fontWeight = FontWeight.SemiBold) }
                 )
             }
         }
 
         Spacer(modifier = Modifier.height(12.dp))
-
+        /*
+        * Aqui se muestra el listado de filtros que proporcionamos al usuario
+        *  */
         LazyRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             contentPadding = PaddingValues(vertical = 4.dp)
@@ -154,8 +179,8 @@ private fun RecipeScreen(
                     selected = isSelected,
                     enabled = !isSelected,
                     onClick = {
-                        onToggleFilter(filterName)
-                        onSelectFile(thisFile)
+                        onAction(RecipeAction.OnToggleFilter(filterName))
+                        onAction(RecipeAction.OnSelectFile(thisFile))
                     },
                     label = { Text(filterName) }
                 )
@@ -163,7 +188,10 @@ private fun RecipeScreen(
         }
 
         Spacer(modifier = Modifier.height(16.dp))
-
+        /*
+        * Aqui se muestra el listado de recetas:
+        * Nada si no tienes ninguna receta en esa opcion(Mis Recetas, Publicadas o Guardadas)
+        *  */
         when {
             uiState.isLoading -> {
                 Box(
@@ -183,8 +211,8 @@ private fun RecipeScreen(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = if (uiState.selectedFilters.isNotEmpty()) "No hay recetas guardadas en esta categoria"
-                        else "Selecciona una categoria para ver sus recetas",
+                        text = if (uiState.selectedFilters.isNotEmpty()) stringResource(Res.string.recipe_category_empty)
+                        else stringResource(Res.string.recipe_select_category),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center
@@ -193,7 +221,7 @@ private fun RecipeScreen(
             }
             else -> {
                 LazyVerticalGrid(
-                    columns = GridCells.Fixed(2),
+                    columns = GridCells.Adaptive(minSize = 180.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier.weight(1f)
@@ -211,7 +239,7 @@ private fun RecipeScreen(
                                     if (isSelectionMode) {
                                         selectedRecipeId = if (selectedRecipeId == recipe.id) null else recipe.id
                                     } else {
-                                        onRecipeClick(recipe.id)
+                                        onAction(RecipeAction.OnRecipeClick(recipe.id))
                                     }
                                 },
                             border = if (isCardSelected) BorderStroke(3.dp, AppColors.buttonPrimary) else null,
@@ -235,7 +263,7 @@ private fun RecipeScreen(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Text(
-                                            text = "Sin imagen",
+                                            text = stringResource(Res.string.recipe_no_image),
                                             textAlign = TextAlign.Center,
                                             autoSize = TextAutoSize.StepBased(
                                                 minFontSize = 10.sp,
@@ -284,7 +312,7 @@ private fun RecipeScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Button(
-                    onClick = { selectedRecipeId?.let { onConfirmSelection(it) } },
+                    onClick = { selectedRecipeId?.let {onAction(RecipeAction.OnConfirmSelection(it))} },
                     enabled = selectedRecipeId != null,
                     colors = ButtonDefaults.buttonColors(
                         containerColor = AppColors.buttonPrimary,
@@ -292,17 +320,17 @@ private fun RecipeScreen(
                     ),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Añadir a mi registro")
+                    Text(stringResource(Res.string.recipe_add_to_log))
                 }
 
                 OutlinedButton(
-                    onClick = onNavigateBack,
+                    onClick = {onAction(RecipeAction.OnNavigateBack)},
                     colors = ButtonDefaults.outlinedButtonColors(
                         contentColor = MaterialTheme.colorScheme.error
                     ),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Cancelar registro")
+                    Text(stringResource(Res.string.recipe_cancel_logging))
                 }
             }
         }

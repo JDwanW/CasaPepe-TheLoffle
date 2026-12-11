@@ -46,12 +46,22 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.example.theloffle.core.UI_System.components.Header
 import com.example.theloffle.core.UI_System.theme.AppColors
+import com.example.theloffle.features.perfil.presentation.ProfileAction
 import com.example.theloffle.features.perfil.presentation.ProfileUiState
 import com.example.theloffle.features.perfil.presentation.ProfileViewModel
 import com.example.theloffle.features.recetas.ui.components.rememberImage
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
 import theloffle.shared.generated.resources.Res
+import theloffle.shared.generated.resources.profile_empty_other
+import theloffle.shared.generated.resources.profile_empty_own
+import theloffle.shared.generated.resources.profile_no_image
+import theloffle.shared.generated.resources.profile_published_recipes
+import theloffle.shared.generated.resources.profile_recipe_plural
+import theloffle.shared.generated.resources.profile_recipe_singular
+import theloffle.shared.generated.resources.profile_settings
 import theloffle.shared.generated.resources.profile_unfilled
+import theloffle.shared.generated.resources.settings_version
 
 @Composable
 fun ProfileScreenRoot(
@@ -65,28 +75,37 @@ fun ProfileScreenRoot(
 
     ProfileScreen(
         uiState = uiState,
-        onRecipeClick = onRecipeClick,
-        onSettingsClick = onSettingsClick,
-        onNavigateToHome = onNavigateToHome,
+        onAction = { action ->
+            when (action) {
+                is ProfileAction.OnRecipeClick -> onRecipeClick(action.recipeId)
+                ProfileAction.OnSettingsClick -> onSettingsClick()
+                ProfileAction.OnNavigateToHome -> onNavigateToHome()
+                else -> viewModel.onAction(action)
+            }
+        },
         modifier = modifier
     )
 }
-
+/*
+* Esta es la pantalla del usuario de la app en la que queremos mostrar los siguientes elementos:
+* 1. Logo de la App con action para volver a HomeScreen
+* 2. Informacion del usuario: foto de perfil, nombre de usuario, numero de publicaciones
+* 3. Boton de ajustes: un boton que nos manda a la pantalla de configuracion
+* 4. Lista publicaciones: en caso de tener publicaciones se mostrarian aqui
+* */
 @Composable
 private fun ProfileScreen(
     uiState: ProfileUiState,
-    onRecipeClick: (Int) -> Unit,
-    onSettingsClick: () -> Unit,
-    onNavigateToHome: () -> Unit,
+    onAction: (ProfileAction) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(horizontal = 24.dp, vertical = 16.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Header(onHomeClick = onNavigateToHome)
+        Header(onHomeClick = {onAction(ProfileAction.OnNavigateToHome)})
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -133,7 +152,7 @@ private fun ProfileScreen(
                 )
 
                 Text(
-                    text = "${uiState.publishedCount} ${if (uiState.publishedCount == 1) "receta publicada" else "recetas publicadas"}",
+                    text = "${uiState.publishedCount} ${if (uiState.publishedCount == 1) stringResource(Res.string.profile_recipe_singular) else stringResource(Res.string.profile_recipe_plural)}",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = AppColors.textPrimary.copy(alpha = 0.75f)
@@ -143,7 +162,7 @@ private fun ProfileScreen(
             // Boton de ajustes, solo si es su perfil
             if (uiState.isOwnProfile) {
                 Button(
-                    onClick = onSettingsClick,
+                    onClick = {onAction(ProfileAction.OnSettingsClick)},
                     shape = RoundedCornerShape(10.dp),
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                     colors = ButtonDefaults.buttonColors(
@@ -152,7 +171,7 @@ private fun ProfileScreen(
                     )
                 ) {
                     Text(
-                        text = "Ajustes",
+                        text = stringResource(Res.string.profile_settings),
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 13.sp
                     )
@@ -163,7 +182,7 @@ private fun ProfileScreen(
         HorizontalDivider(color = AppColors.buttonPrimary.copy(alpha = 0.5f))
 
         Text(
-            text = "Recetas publicadas",
+            text = stringResource(Res.string.profile_published_recipes),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
             color = AppColors.textPrimary
@@ -204,9 +223,9 @@ private fun ProfileScreen(
                 ) {
                     Text(
                         text = if (uiState.isOwnProfile) {
-                            "Aún no has publicado ninguna receta."
+                            stringResource(Res.string.profile_empty_own)
                         } else {
-                            "Este usuario aún no ha publicado ninguna receta."
+                            stringResource(Res.string.profile_empty_other)
                         },
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -216,7 +235,7 @@ private fun ProfileScreen(
             }
             else -> {
                 LazyVerticalGrid(
-                    columns = GridCells.Fixed(2),
+                    columns = GridCells.Adaptive(minSize = 180.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier.weight(1f)
@@ -228,7 +247,7 @@ private fun ProfileScreen(
                         Card(
                             modifier = Modifier
                                 .height(140.dp)
-                                .clickable { onRecipeClick(recipe.id) },
+                                .clickable { onAction(ProfileAction.OnRecipeClick(recipe.id)) },
                             colors = CardDefaults.cardColors(
                                 containerColor = MaterialTheme.colorScheme.surfaceVariant
                             )
@@ -249,7 +268,7 @@ private fun ProfileScreen(
                                         contentAlignment = Alignment.Center
                                     ) {
                                         Text(
-                                            text = "Sin imagen",
+                                            text = stringResource(Res.string.profile_no_image),
                                             textAlign = TextAlign.Center,
                                             autoSize = TextAutoSize.StepBased(
                                                 minFontSize = 10.sp,

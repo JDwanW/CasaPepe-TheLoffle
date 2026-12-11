@@ -10,25 +10,6 @@ import com.example.theloffle.features.diario.domain.repository.MealRegisterRepo
 import com.example.theloffle.features.recetas.domain.model.Recipe
 import kotlinx.coroutines.launch
 
-data class MealRegisterUiState(
-    val selectedMealType: FoodPages = FoodPages.NONE,
-    val savedRecipeId: Int?= null,
-    val name: String = "",
-    val author: String = "",
-    val ingredients: List<String> = emptyList(),
-    val availableIngredients: List<String> = emptyList(),
-    val selectedTags: List<String> = emptyList(),
-    val chosenTags: List<String> = emptyList(),
-    val description: String = "",
-    val published: Boolean? = false,
-    val rating: Double = 0.0,
-    val imageUri: String? = null,
-    val selectedImageBytes: ByteArray? = null,
-    val isLoading: Boolean = false,
-    val isSuccess: Boolean = false,
-    val errorMessage: String? = null
-)
-
 class MealRegisterViewModel(
     private val repository: MealRegisterRepo
 ) : ViewModel() {
@@ -39,12 +20,25 @@ class MealRegisterViewModel(
     init {
         loadFormInitialData()
     }
-
+    fun onAction(action: MealRegisterAction) {
+        when (action) {
+            is MealRegisterAction.OnInitMealType -> initMealType(action.mealType)
+            is MealRegisterAction.OnTitleChanged -> onTitleChanged(action.newName)
+            is MealRegisterAction.OnDescriptionChanged -> onDescriptionChanged(action.newDescription)
+            is MealRegisterAction.OnAddIngredient -> onAddIngredient(action.ingredient)
+            is MealRegisterAction.OnRemoveIngredient -> onRemoveIngredient(action.ingredient)
+            is MealRegisterAction.OnAddTag -> onAddTag(action.tag)
+            is MealRegisterAction.OnRemoveTag -> onRemoveTag(action.tag)
+            is MealRegisterAction.OnSaveExistingRecipe -> onSaveExistingRecipe(action.recipe)
+            is MealRegisterAction.OnSaveRecipe -> onSaveRecipe(action.imageBytes, action.isPublished)
+            MealRegisterAction.OnResetSuccessState -> resetSuccessState()
+            MealRegisterAction.OnNavigateBack -> Unit // Gestionado en CreateRecipeScreenRoot
+        }
+    }
     // Se llama desde MealRegisterScreenRoot con la comida que trajo la navegación
     fun initMealType(mealType: FoodPages) {
         uiState = uiState.copy(selectedMealType = mealType)
     }
-
     private fun loadFormInitialData() {
         viewModelScope.launch {
             val filters = repository.getFilterList()
@@ -55,11 +49,9 @@ class MealRegisterViewModel(
             )
         }
     }
-
     fun onTitleChanged(newName: String) {
         uiState = uiState.copy(name = newName)
     }
-
     fun onDescriptionChanged(newDescription: String) {
         uiState = uiState.copy(description = newDescription)
     }
@@ -74,25 +66,20 @@ class MealRegisterViewModel(
             uiState = uiState.copy(ingredients = uiState.ingredients + ingredient)
         }
     }
-
     fun onRemoveIngredient(ingredient: String) {
         uiState = uiState.copy(ingredients = uiState.ingredients - ingredient)
     }
-
-
     // Guarda en el registro una receta ya creada(ya no)
     // Rehecha mas simple con la bbdd, ahora usa una receta existente solo confirma su id
     fun onSaveExistingRecipe(recipe: Recipe) {
         uiState = uiState.copy(isSuccess = true, savedRecipeId = recipe.id)
     }
-
     // Guarda o publica asociando la comida (selectedMealType)
     fun onSaveRecipe(imageBytes: ByteArray?, isPublished: Boolean) {
         if (uiState.name.isBlank() || uiState.ingredients.isEmpty()) {
             uiState = uiState.copy(errorMessage = "El nombre y al menos un ingrediente son obligatorios.")
             return
         }
-
         viewModelScope.launch {
             uiState = uiState.copy(isLoading = true, errorMessage = null)
 
@@ -124,18 +111,15 @@ class MealRegisterViewModel(
             }
         }
     }
-
     fun resetSuccessState() {
         uiState = uiState.copy(isSuccess = false)
     }
-
     // Para añadir y quitar tags
     fun onAddTag(tag: String) {
         if (tag.isNotBlank() && !uiState.chosenTags.contains(tag)) {
             uiState = uiState.copy(chosenTags = uiState.chosenTags + tag)
         }
     }
-
     fun onRemoveTag(tag: String) {
         uiState = uiState.copy(chosenTags = uiState.chosenTags - tag)
     }

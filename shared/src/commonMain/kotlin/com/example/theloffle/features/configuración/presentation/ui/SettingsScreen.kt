@@ -90,9 +90,6 @@ fun SettingsScreen(
     var showLanguageDialog by remember {
         mutableStateOf(false)
     }
-    var showAppearanceDialog by remember {
-        mutableStateOf(false)
-    }
 
     Column(
         modifier = Modifier
@@ -151,37 +148,11 @@ fun SettingsScreen(
 
             )
 
-        //para ver settings de privacidad / private/public account
-        SettingsItem(
-            title = stringResource(Res.string.settings_privacy),
-            subtitle = stringResource(Res.string.settings_privacy_subtitle),
-            icon = Res.drawable.icon_privacy,
-            onClick = { }
-        )
-
         Spacer(Modifier.height(22.dp))
 
         //aqui empieza la section de preferencias
         SettingsSection(stringResource(Res.string.settings_preferences_section))
 
-        //para cambiar la apariencia de la app
-        SettingsItem(
-            title = stringResource(Res.string.settings_appearance),
-            subtitle = stringResource(Res.string.settings_appearance_subtitle),
-            icon = Res.drawable.icon_appearance,
-            onClick = { showAppearanceDialog = true }
-        )
-
-        if (showAppearanceDialog) {
-            AppearanceDialog(
-                selectedMode = selectedThemeMode,
-                onDismiss = { showAppearanceDialog = false },
-                onModeSelected = { mode ->
-                    onThemeModeChange(mode)
-                    showAppearanceDialog = false
-                }
-            )
-        }
 
         //para cambiar el idioma de la applicación
         SettingsItem(
@@ -205,14 +176,6 @@ fun SettingsScreen(
             )
         }
 
-        //para turn on/turn of notificaciónes
-        SettingsItem(
-            title = stringResource(Res.string.settings_notifications),
-            subtitle = stringResource(Res.string.settings_notifications_subtitle),
-            icon = Res.drawable.icon_notification,
-            onClick = { }
-        )
-
         Spacer(Modifier.height(22.dp))
 
         //aqui empizea la section de información sobre TheLöffel
@@ -229,7 +192,7 @@ fun SettingsScreen(
         HorizontalDivider(color = AppColors.settingsGray)
         Spacer(Modifier.height(12.dp))
 
-        //Aqui vienen los botones para LogOut y delete account
+        //Aqui viene el boton para logOut
 
         //Botón LotOut
         SettingsItem(
@@ -238,15 +201,6 @@ fun SettingsScreen(
             isDanger = true,
             showArrow = false,
             onClick = onLogoutClick
-        )
-
-        //Botón delete account
-        SettingsItem(
-            title = stringResource(Res.string.settings_delete_account),
-            icon = Res.drawable.icon_delete,
-            isDanger = true,
-            showArrow = false,
-            onClick = { }
         )
 
         Spacer(Modifier.height(28.dp))
@@ -351,7 +305,8 @@ private fun AppearanceDialog(
     val options = listOf(
         ThemeMode.SYSTEM to "Sistema",
         ThemeMode.LIGHT to "Modo claro",
-        ThemeMode.DARK to "Modo oscuro"
+        ThemeMode.DARK to "Modo oscuro",
+        ThemeMode.DALTONIC to "Modo daltónico (Okabe-Ito)"
     )
 
     AlertDialog(

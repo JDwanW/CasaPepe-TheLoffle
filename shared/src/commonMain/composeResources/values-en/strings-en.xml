@@ -1,8 +1,65 @@
 
 <resources>
 
+    <!-- HomeScreen-->
+    <string name="meal_register_title">How would you like to log your meal?</string>
+    <string name="meal_register_from_lists">From my lists</string>
+    <string name="meal_register_create_recipe">Create recipe</string>
 
-    <!-- feature Inicio -->
+    <!-- CreateRecipeScreen-->
+    <string name="create_recipe_saving">Saving...</string>
+    <string name="create_recipe_upload">Upload recipe</string>
+    <string name="create_recipe_publish">Publish recipe</string>
+    <string name="create_recipe_cancel">Cancel</string>
+
+    <!-- RecipeDetailLayout-->
+    <string name="recipe_name_hint">Recipe name *</string>
+    <string name="recipe_add_photo">+ Add a recipe photo (optional)</string>
+    <string name="recipe_author_label">Recipe by: %1$s</string>
+    <string name="recipe_author_you">You</string>
+    <string name="recipe_author_unknown">Unknown author</string>
+    <string name="recipe_status_draft">Draft</string>
+    <string name="recipe_status_unpublished">Unpublished</string>
+    <string name="recipe_add_category">Add a category / filter *</string>
+    <string name="recipe_no_more_filters">No more filters available</string>
+    <string name="recipe_description_title">Description</string>
+    <string name="recipe_description_hint">Enter the preparation steps (optional)...</string>
+    <string name="recipe_no_description">No description available.</string>
+    <string name="recipe_ingredients_title">Ingredients:</string>
+    <string name="recipe_select_ingredient">Select an ingredient from the list</string>
+    <string name="recipe_no_more_ingredients">No more ingredients available</string>
+    <string name="recipe_ingredients_hint">Add ingredients from the dropdown menu.</string>
+    <string name="recipe_no_ingredients">No ingredients listed.</string>
+
+
+    <!-- RecipeScreen-->
+    <string name="recipe_tab_my_recipes">My recipes</string>
+    <string name="recipe_tab_published">Published</string>
+    <string name="recipe_tab_saved">Saved</string>
+    <string name="recipe_tab_create">Create recipe</string>
+    <string name="recipe_category_empty">No saved recipes in this category</string>
+    <string name="recipe_select_category">Select a category to see its recipes</string>
+    <string name="recipe_no_image">No image</string>
+    <string name="recipe_add_to_log">Add to my food diary</string>
+    <string name="recipe_cancel_logging">Cancel entry</string>
+
+    <!-- SearchScreen-->
+    <string name="search_username_placeholder">Enter a username</string>
+    <string name="search_no_results">No recipes match your search</string>
+    <string name="search_no_recipes">No recipes to display</string>
+    <string name="search_no_image">No image</string>
+
+    <!-- ProfileScreen -->
+    <string name="profile_recipe_singular">published recipe</string>
+    <string name="profile_recipe_plural">published recipes</string>
+    <string name="profile_settings">Settings</string>
+    <string name="profile_published_recipes">Published recipes</string>
+    <string name="profile_empty_own">You haven’t published any recipes yet.</string>
+    <string name="profile_empty_other">This user hasn’t published any recipes yet.</string>
+    <string name="profile_no_image">No image</string>
+
+
+    <!-- LogIn-Register Screen shared Strings -->
     <string name="auth_email">Email address</string>
     <string name="auth_password">Password</string>
     <string name="try_again_button">Back</string>

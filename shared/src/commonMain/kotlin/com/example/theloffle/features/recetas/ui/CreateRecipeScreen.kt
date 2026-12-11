@@ -16,13 +16,25 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.theloffle.core.UI_System.theme.AppColors
 import com.example.theloffle.features.diario.domain.model.FoodPages
+import com.example.theloffle.features.diario.presentation.MealRegisterAction
 import com.example.theloffle.features.diario.presentation.MealRegisterViewModel
 import com.example.theloffle.features.recetas.ui.components.RecipeDetailLayout
 import io.github.vinceglb.filekit.dialogs.FileKitType
 import io.github.vinceglb.filekit.dialogs.compose.rememberFilePickerLauncher
 import io.github.vinceglb.filekit.readBytes
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
+import theloffle.shared.generated.resources.Res
+import theloffle.shared.generated.resources.create_recipe_cancel
+import theloffle.shared.generated.resources.create_recipe_publish
+import theloffle.shared.generated.resources.create_recipe_saving
+import theloffle.shared.generated.resources.create_recipe_upload
+import theloffle.shared.generated.resources.settings_about
 
+/*
+* Esta es la pantalla de la creacion(recetas) de la app en la que queremos mostrar los siguientes elementos:
+* 1. Llamamos a RecipeDetailLayout
+* */
 @Composable
 fun CreateRecipeScreenRoot(
     foodPage: FoodPages,
@@ -58,15 +70,15 @@ fun CreateRecipeScreenRoot(
         tags = uiState.chosenTags,
         description = uiState.description,
         ingredients = uiState.ingredients,
-        onNameChange = viewModel::onTitleChanged,
+        onNameChange = { viewModel.onAction(MealRegisterAction.OnTitleChanged(it)) },
         onPickImageClick = { imageLauncher.launch() },
         availableTags = uiState.selectedTags,
-        onAddTag = viewModel::onAddTag,
-        onRemoveTag = viewModel::onRemoveTag,
+        onAddTag = { viewModel.onAction(MealRegisterAction.OnAddTag(it)) },
+        onRemoveTag = { viewModel.onAction(MealRegisterAction.OnRemoveTag(it)) },
         availableIngredients = uiState.availableIngredients,
-        onAddIngredient = viewModel::onAddIngredient,
-        onRemoveIngredient = viewModel::onRemoveIngredient,
-        onDescriptionChange = viewModel::onDescriptionChanged,
+        onAddIngredient = { viewModel.onAction(MealRegisterAction.OnAddIngredient(it)) },
+        onRemoveIngredient = { viewModel.onAction(MealRegisterAction.OnRemoveIngredient(it)) },
+        onDescriptionChange = { viewModel.onAction(MealRegisterAction.OnDescriptionChanged(it)) },
         bottomActions = {
             Column(
                 modifier = Modifier.fillMaxWidth(),
@@ -81,7 +93,7 @@ fun CreateRecipeScreenRoot(
                         enabled = !uiState.isLoading && isFormValid,
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text(if (uiState.isLoading) "Guardando..." else "Subir Receta")
+                        Text(if (uiState.isLoading) stringResource(Res.string.create_recipe_saving) else stringResource(Res.string.create_recipe_upload))
                     }
 
                     Button(
@@ -93,7 +105,7 @@ fun CreateRecipeScreenRoot(
                         ),
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text(if (uiState.isLoading) "Guardando..." else "Publicar Receta")
+                        Text(if (uiState.isLoading) stringResource(Res.string.create_recipe_saving) else stringResource(Res.string.create_recipe_publish))
                     }
                 }
 
@@ -104,7 +116,7 @@ fun CreateRecipeScreenRoot(
                     ),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Cancelar Receta")
+                    Text(stringResource(Res.string.create_recipe_cancel))
                 }
             }
         },
