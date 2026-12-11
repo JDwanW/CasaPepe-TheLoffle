@@ -149,4 +149,12 @@
     <string name="about_history_text_2">We want to help you discover new recipes, find inspiration in the kitchen, and enjoy preparing your favorite dishes.</string>
     <string name="about_footer">Made with ♥ and a passion for cooking.</string>
     <string name="about_back">Back</string>
+
+    <!-- ChangePasswordScreen -->
+    <string name="change_password_current">Current password</string>
+    <string name="change_password_new">New password</string>
+    <string name="change_password_confirm">Confirm new password</string>
+    <string name="change_password_mismatch">The passwords do not match.</string>
+    <string name="change_password_success">Your password has been changed.</string>
+    <string name="change_password_failed">Could not change your password. Please try again.</string>
 </resources>

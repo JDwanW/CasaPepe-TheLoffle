@@ -78,6 +78,8 @@ import com.example.theloffle.features.buscador.ui.SearchViewModel
 import com.example.theloffle.features.configuración.presentation.model.SettingsViewModel
 //ABOUT SCREEN
 import com.example.theloffle.features.configuración.presentation.ui.AboutScreen
+import com.example.theloffle.features.configuración.presentation.ui.ChangePasswordScreen
+import com.example.theloffle.features.configuración.presentation.ui.ChangePasswordScreenRoot
 import com.example.theloffle.features.configuración.presentation.ui.PersonalDataScreen
 import com.example.theloffle.features.configuración.presentation.ui.PersonalDataScreenRoot
 import com.example.theloffle.features.configuración.presentation.ui.SettingsScreen
@@ -123,25 +125,46 @@ fun App(
         val routeUsername = backStackEntry?.toRoute<Route.ProfileScreen>()?.username
         val loggedUser = currentUsername
         routeUsername != null &&
-                !routeUsername.removePrefix("@").equals(loggedUser?.removePrefix("@"), ignoreCase = true)
+                !routeUsername.removePrefix("@")
+                    .equals(loggedUser?.removePrefix("@"), ignoreCase = true)
     } else {
         false
     }
     val showBottomBar = !(
             currentDestination?.hasRoute<Route.PublicationScreen>() == true ||
-            currentDestination?.hasRoute<Route.CreateRecipeScreen>() == true ||
-            currentDestination?.hasRoute<Route.LogInScreen>() == true ||
-            currentDestination?.hasRoute<Route.RegisterScreen>() == true ||
-            currentDestination?.hasRoute<Route.SettingsScreen>() == true ||
-            currentDestination?.hasRoute<Route.AboutScreen>() == true ||
-            isRecipeInSelectionMode
-        )
+                    currentDestination?.hasRoute<Route.CreateRecipeScreen>() == true ||
+                    currentDestination?.hasRoute<Route.LogInScreen>() == true ||
+                    currentDestination?.hasRoute<Route.RegisterScreen>() == true ||
+                    currentDestination?.hasRoute<Route.SettingsScreen>() == true ||
+                    currentDestination?.hasRoute<Route.AboutScreen>() == true ||
+                    isRecipeInSelectionMode
+            )
 
     val bottomItems = listOf(
-        BottomBarItem(Route.HomeScreen, "Inicio", Res.drawable.main_filled, Res.drawable.main_unfilled),
-        BottomBarItem(Route.RecipeScreen(), "Recetas", Res.drawable.recipe_filled, Res.drawable.recipe_unfilled),
-        BottomBarItem(Route.SearchScreen, "Buscar", Res.drawable.search_filled, Res.drawable.search_unfilled),
-        BottomBarItem(Route.ProfileScreen(), "Perfil", Res.drawable.profile_filled, Res.drawable.profile_unfilled)
+        BottomBarItem(
+            Route.HomeScreen,
+            "Inicio",
+            Res.drawable.main_filled,
+            Res.drawable.main_unfilled
+        ),
+        BottomBarItem(
+            Route.RecipeScreen(),
+            "Recetas",
+            Res.drawable.recipe_filled,
+            Res.drawable.recipe_unfilled
+        ),
+        BottomBarItem(
+            Route.SearchScreen,
+            "Buscar",
+            Res.drawable.search_filled,
+            Res.drawable.search_unfilled
+        ),
+        BottomBarItem(
+            Route.ProfileScreen(),
+            "Perfil",
+            Res.drawable.profile_filled,
+            Res.drawable.profile_unfilled
+        )
     )
 
     LaunchedEffect(toScreen) {
@@ -168,349 +191,380 @@ fun App(
         MaterialTheme(
             colorScheme = if (darkTheme) darkColorScheme() else lightColorScheme()
         ) {
-    Scaffold(
-        containerColor = AppColors.background,
-        bottomBar = {
-            if(showBottomBar){
-                BottomBar(
-                    buttons = bottomItems,
-                    isSelected = { route ->
-                        when {
-                            isViewingOtherProfile && route is Route.SearchScreen -> true
-                            isViewingOtherProfile && route is Route.ProfileScreen -> false
-                            else -> currentDestination?.hasRoute(route::class) == true
+            Scaffold(
+                containerColor = AppColors.background,
+                bottomBar = {
+                    if (showBottomBar) {
+                        BottomBar(
+                            buttons = bottomItems,
+                            isSelected = { route ->
+                                when {
+                                    isViewingOtherProfile && route is Route.SearchScreen -> true
+                                    isViewingOtherProfile && route is Route.ProfileScreen -> false
+                                    else -> currentDestination?.hasRoute(route::class) == true
+                                }
+                            },
+                            onItemClick = { route ->
+                                if (route is Route.ProfileScreen && isViewingOtherProfile) {
+                                    navController.navigate(Route.ProfileScreen()) {
+                                        popUpTo(navController.graph.findStartDestination().id) {
+                                            saveState = false
+                                        }
+                                    }
+                                } else {
+                                    navController.navigate(route) {
+                                        popUpTo(navController.graph.findStartDestination().id) {
+                                            saveState = true
+                                        }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
+                                }
+                            },
+                            modifier = Modifier.navigationBarsPadding()
+                        )
+                    }
+                }
+            ) { innerPadding ->
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    NavHost(
+                        navController = navController,
+
+                        startDestination = //Route.SettingsScreen,
+                            if (isLoggedIn) Route.HomeScreen else Route.LogInScreen,
+
+                        modifier = Modifier.fillMaxSize()
+                    ) {
+
+                        composable<Route.LogInScreen> {
+
+                            val viewModel: LogInViewModell = viewModel {
+                                LogInViewModell(
+                                    repository = containerRepo.authRepoInstance
+                                )
+                            }
+
+                            LogInScreenRoot(
+                                viewModel = viewModel,
+
+                                backClick = {
+                                    navController.popBackStack()
+                                },
+
+                                onLoginSuccess = {
+                                    navController.navigate(Route.HomeScreen) {
+                                        popUpTo<Route.LogInScreen> {
+                                            inclusive = true
+                                        }
+                                        launchSingleTop = true
+                                    }
+                                },
+
+                                onRegisterClick = {
+                                    navController.navigate(Route.RegisterScreen)
+                                }
+                            )
                         }
-                    },
-                    onItemClick = { route ->
-                        if (route is Route.ProfileScreen && isViewingOtherProfile) {
-                            navController.navigate(Route.ProfileScreen()) {
-                                popUpTo(navController.graph.findStartDestination().id) {
-                                    saveState = false
+
+                        composable<Route.RegisterScreen> {
+                            val viewModel: RegisterViewModel = viewModel {
+                                RegisterViewModel(
+                                    repository = containerRepo.authRepoInstance
+                                )
+                            }
+                            RegisterScreenRoot(
+                                viewModel = viewModel,
+
+                                backClick = {
+                                    navController.popBackStack()
+                                },
+                                onRegisterSuccess = {
+                                    navController.navigate(Route.HomeScreen) {
+                                        popUpTo<Route.RegisterScreen> {
+                                            inclusive = true
+                                        }
+                                        launchSingleTop = true
+                                    }
+                                }
+                            )
+                        }
+                        composable<Route.HomeScreen> { homeBackStackEntry ->
+                            val viewModel: HomeViewModel = viewModel {
+                                HomeViewModel(
+                                    repository = containerRepo.recipeRepoInstance,
+                                    mealRepository = containerRepo.mealRegisterRepoInstance
+                                )
+                            }
+
+                            val savedStateHandle = homeBackStackEntry.savedStateHandle
+                            val mealName = savedStateHandle.get<String>("registered_meal")
+                            val recipeId = savedStateHandle.get<Int>("registered_recipe_id")
+
+                            LaunchedEffect(mealName, recipeId) {
+                                if (mealName != null && recipeId != null) {
+                                    viewModel.registerMealRecipe(
+                                        FoodPages.valueOf(mealName),
+                                        recipeId
+                                    )
+                                    savedStateHandle.remove<String>("registered_meal")
+                                    savedStateHandle.remove<Int>("registered_recipe_id")
                                 }
                             }
-                        } else {
-                            navController.navigate(route) {
-                                popUpTo(navController.graph.findStartDestination().id) {
-                                    saveState = true
-                                }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
+                            HomeScreenRoot(
+                                viewModel = viewModel,
+                                onNavigateToSelectRecipe = { foodPage ->
+                                    navController.navigate(
+                                        Route.RecipeScreen(
+                                            isSelectionMode = true,
+                                            mealId = foodPage.name
+                                        )
+                                    )
+                                },
+                                onNavigateToCreateRecipe = { foodPage ->
+                                    navController.navigate(Route.CreateRecipeScreen(mealId = foodPage.name))
+                                },
+                                onPublicationClick = { recipeId ->
+                                    navController.navigate(Route.PublicationScreen(recipeId = recipeId))
+                                },
+                                onUserClick = { username ->
+                                    navController.navigate(Route.ProfileScreen(username = username))
+                                },
+                                modifier = Modifier.padding(innerPadding)
+                            )
                         }
-                    },
-                    modifier = Modifier.navigationBarsPadding()
-                )
+                        composable<Route.RecipeScreen> { backStackEntry ->
+                            val routeData = backStackEntry.toRoute<Route.RecipeScreen>()
+                            val viewModel: RecipeViewModel = viewModel {
+                                RecipeViewModel(repository = containerRepo.recipeRepoInstance)
+                            }
+                            val mealRegisterViewModel: MealRegisterViewModel = viewModel {
+                                MealRegisterViewModel(repository = containerRepo.mealRegisterRepoInstance)
+                            }
+                            LaunchedEffect(routeData.mealId) {
+                                if (routeData.isSelectionMode) {
+                                    mealRegisterViewModel.initMealType(FoodPages.valueOf(routeData.mealId))
+                                }
+                            }
+                            var selectedIdToReturn by remember { mutableStateOf<Int?>(null) }
+                            LaunchedEffect(mealRegisterViewModel.uiState.isSuccess) {
+                                if (mealRegisterViewModel.uiState.isSuccess) {
+                                    mealRegisterViewModel.resetSuccessState()
+                                    selectedIdToReturn?.let { id ->
+                                        navController.previousBackStackEntry?.savedStateHandle?.apply {
+                                            set("registered_meal", routeData.mealId)
+                                            set("registered_recipe_id", id)
+                                        }
+                                    }
+                                    navController.popBackStack()
+                                }
+                            }
+                            RecipeScreenRoot(
+                                viewModel = viewModel,
+                                isSelectionMode = routeData.isSelectionMode,
+                                onRecipeClick = { recipeId ->
+                                    navController.navigate(Route.PublicationScreen(recipeId = recipeId))
+                                },
+                                onConfirmSelection = { selectedRecipeId ->
+                                    selectedIdToReturn = selectedRecipeId
+                                    val selectedRecipe =
+                                        viewModel.uiState.value.recipes.find { it.id == selectedRecipeId }
+                                    if (selectedRecipe != null) {
+                                        mealRegisterViewModel.onSaveExistingRecipe(selectedRecipe)
+                                    }
+                                },
+                                onNavigateToCreateRecipe = {
+                                    navController.navigate(Route.CreateRecipeScreen(mealId = FoodPages.NONE.name))
+                                },
+                                onNavigateBack = {
+                                    navController.popBackStack()
+                                },
+                                onNavigateToHome = {
+                                    navController.navigate(Route.HomeScreen) {
+                                        popUpTo<Route.HomeScreen> { inclusive = true }
+                                    }
+                                },
+                                modifier = Modifier.padding(innerPadding)
+                            )
+                        }
+                        composable<Route.CreateRecipeScreen> { backStackEntry ->
+                            val routeData = backStackEntry.toRoute<Route.CreateRecipeScreen>()
+                            val foodPage = FoodPages.valueOf(routeData.mealId)
+
+                            val viewModel: MealRegisterViewModel = viewModel {
+                                MealRegisterViewModel(repository = containerRepo.mealRegisterRepoInstance)
+                            }
+
+                            LaunchedEffect(foodPage) {
+                                viewModel.initMealType(foodPage)
+                            }
+
+                            LaunchedEffect(viewModel.uiState.isSuccess) {
+                                if (viewModel.uiState.isSuccess) {
+                                    viewModel.resetSuccessState()
+                                    if (foodPage != FoodPages.NONE) {
+                                        navController.previousBackStackEntry?.savedStateHandle?.apply {
+                                            set("registered_meal", foodPage.name)
+                                            set(
+                                                "registered_recipe_id",
+                                                viewModel.uiState.savedRecipeId ?: 0
+                                            )
+                                        }
+                                    }
+                                    navController.popBackStack()
+                                }
+                            }
+                            CreateRecipeScreenRoot(
+                                foodPage = foodPage,
+                                viewModel = viewModel,
+                                onNavigateBack = {
+                                    navController.popBackStack()
+                                },
+                                modifier = Modifier.padding(innerPadding)
+                            )
+                        }
+                        composable<Route.SearchScreen> { // Se instancia el ViewModel pasando las dependencias de tu contenedor
+                            val viewModel: SearchViewModel = viewModel {
+                                SearchViewModel(repository = containerRepo.searchRepoInstance)
+                            }
+                            SearchScreenRoot(
+                                viewModel = viewModel,
+                                onRecipeClick = { recipeId ->
+                                    navController.navigate(Route.PublicationScreen(recipeId = recipeId))
+                                },
+                                onNavigateToHome = {
+                                    navController.navigate(Route.HomeScreen) {
+                                        popUpTo<Route.HomeScreen> { inclusive = true }
+                                    }
+                                },
+                                modifier = Modifier.padding(innerPadding)
+                            )
+                        }
+                        composable<Route.PublicationScreen> { backStackEntry ->
+                            val routeData = backStackEntry.toRoute<Route.PublicationScreen>()
+                            val recipeId = routeData.recipeId
+
+                            val viewModel: PublicationViewModel = viewModel {
+                                PublicationViewModel(
+                                    recipeRepository = containerRepo.recipeRepoInstance,
+                                    session = containerRepo.sessionInstance
+                                )
+                            }
+
+                            PublicationScreenRoot(
+                                recipeId = recipeId,
+                                viewModel = viewModel,
+                                onNavigateToHome = {
+                                    navController.navigate(Route.HomeScreen) {
+                                        popUpTo<Route.HomeScreen> { inclusive = true }
+                                    }
+                                },
+                                // Gestion del boton de atras(Solo sale en desktop)
+                                showBackButton = showBackButton,
+                                onNavigateBack = { navController.popBackStack() },
+                                modifier = Modifier.padding(innerPadding)
+                            )
+                        }
+                        composable<Route.ProfileScreen> { backStackEntry ->
+                            val routeData = backStackEntry.toRoute<Route.ProfileScreen>()
+                            val targetUsername = routeData.username ?: currentUsername ?: ""
+
+                            val viewModel: ProfileViewModel = viewModel(key = targetUsername) {
+                                ProfileViewModel(
+                                    targetUsername = targetUsername,
+                                    currentUsername = currentUsername,
+                                    userRepository = containerRepo.profileRepoInstance,
+                                    recipeRepository = containerRepo.recipeRepoInstance
+                                )
+                            }
+
+                            ProfileScreenRoot(
+                                viewModel = viewModel,
+                                onRecipeClick = { recipeId ->
+                                    navController.navigate(Route.PublicationScreen(recipeId = recipeId))
+                                },
+                                onSettingsClick = {
+                                    navController.navigate(Route.SettingsScreen) {
+                                        launchSingleTop = true
+                                    }
+                                },
+                                onNavigateToHome = {
+                                    navController.navigate(Route.HomeScreen) {
+                                        popUpTo<Route.HomeScreen> { inclusive = true }
+                                    }
+                                },
+                                modifier = Modifier.padding(innerPadding)
+                            )
+                        }
+
+                        composable<Route.SettingsScreen> {
+                            val viewModel: SettingsViewModel = viewModel {
+                                SettingsViewModel(
+                                    authRepo = containerRepo.authRepoInstance
+                                )
+                            }
+                            SettingsScreenRoot(
+                                viewModel = viewModel,
+                                onNavigateToPersonalData = {
+                                    navController.navigate(Route.PersonalDataScreen)
+                                },
+                                onBackClick = {
+                                    navController.popBackStack()
+                                },
+                                onLanguageClick = onLanguageClick,
+                                selectedThemeMode = themeMode,
+                                onThemeModeChange = { containerRepo.setThemeMode(it) },
+                                onAboutClick = {
+                                    navController.navigate(Route.AboutScreen)
+                                },
+                                changePasswordClick = {
+                                    navController.navigate(Route.ChangePasswordScreen)
+                                }
+                            )
+                        }
+
+                        composable<Route.PersonalDataScreen> {
+
+                            val viewModel: SettingsViewModel = viewModel {
+                                SettingsViewModel(
+                                    authRepo = containerRepo.authRepoInstance
+                                )
+                            }
+
+                            PersonalDataScreenRoot(
+                                viewModel = viewModel,
+                                onBackClick = {
+                                    navController.popBackStack()
+                                }
+                            )
+                        }
+
+                        composable<Route.AboutScreen> {
+                            AboutScreen(
+                                onBackClick = {
+                                    navController.popBackStack()
+                                }
+                            )
+                        }
+
+                        composable<Route.ChangePasswordScreen> {
+                            val viewModel: SettingsViewModel = viewModel {
+                                SettingsViewModel(
+                                    authRepo = containerRepo.authRepoInstance
+                                )
+                            }
+                            ChangePasswordScreenRoot(
+                                viewModel = viewModel,
+                                backClick = { navController.popBackStack() }
+                            )
+                        }
+                    }
+                }
             }
-        }
-    ) { innerPadding ->
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
-        ) {
-            NavHost(
-                navController = navController,
-                
-                startDestination = //Route.SettingsScreen,
-                    if (isLoggedIn) Route.HomeScreen else Route.LogInScreen,
-
-                modifier = Modifier.fillMaxSize()
-            ) {
-
-                composable<Route.LogInScreen> {
-
-                    val viewModel: LogInViewModell = viewModel {
-                        LogInViewModell(
-                            repository = containerRepo.authRepoInstance
-                        )
-                    }
-
-                    LogInScreenRoot(
-                        viewModel = viewModel,
-
-                        backClick = {
-                            navController.popBackStack()
-                        },
-
-                        onLoginSuccess = {
-                            navController.navigate(Route.HomeScreen) {
-                                popUpTo<Route.LogInScreen> {
-                                    inclusive = true
-                                }
-                                launchSingleTop = true
-                            }
-                        },
-
-                        onRegisterClick = {
-                            navController.navigate(Route.RegisterScreen)
-                        }
-                    )
-                }
-
-                composable<Route.RegisterScreen> {
-                    val viewModel: RegisterViewModel = viewModel {
-                        RegisterViewModel(
-                            repository = containerRepo.authRepoInstance
-                        )
-                    }
-                    RegisterScreenRoot(
-                        viewModel = viewModel,
-
-                        backClick = {
-                            navController.popBackStack()
-                        },
-                        onRegisterSuccess = {
-                            navController.navigate(Route.HomeScreen) {
-                                popUpTo<Route.RegisterScreen> {
-                                    inclusive = true
-                                }
-                                launchSingleTop = true
-                            }
-                        }
-                    )
-                }
-                composable<Route.HomeScreen> { homeBackStackEntry ->
-                    val viewModel: HomeViewModel = viewModel {
-                        HomeViewModel(
-                            repository = containerRepo.recipeRepoInstance,
-                            mealRepository = containerRepo.mealRegisterRepoInstance
-                        )
-                    }
-
-                    val savedStateHandle = homeBackStackEntry.savedStateHandle
-                    val mealName = savedStateHandle.get<String>("registered_meal")
-                    val recipeId = savedStateHandle.get<Int>("registered_recipe_id")
-
-                    LaunchedEffect(mealName, recipeId) {
-                        if (mealName != null && recipeId != null) {
-                            viewModel.registerMealRecipe(FoodPages.valueOf(mealName), recipeId)
-                            savedStateHandle.remove<String>("registered_meal")
-                            savedStateHandle.remove<Int>("registered_recipe_id")
-                        }
-                    }
-                    HomeScreenRoot(
-                        viewModel = viewModel,
-                        onNavigateToSelectRecipe = { foodPage ->
-                            navController.navigate(Route.RecipeScreen(isSelectionMode = true, mealId = foodPage.name))
-                        },
-                        onNavigateToCreateRecipe = { foodPage ->
-                            navController.navigate(Route.CreateRecipeScreen(mealId = foodPage.name))
-                        },
-                        onPublicationClick = { recipeId ->
-                            navController.navigate(Route.PublicationScreen(recipeId = recipeId))
-                        },
-                        onUserClick = { username ->
-                            navController.navigate(Route.ProfileScreen(username = username))
-                        },
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
-                composable<Route.RecipeScreen> { backStackEntry ->
-                    val routeData = backStackEntry.toRoute<Route.RecipeScreen>()
-                    val viewModel: RecipeViewModel = viewModel {
-                        RecipeViewModel(repository = containerRepo.recipeRepoInstance)
-                    }
-                    val mealRegisterViewModel: MealRegisterViewModel = viewModel{
-                        MealRegisterViewModel(repository = containerRepo.mealRegisterRepoInstance)
-                    }
-                    LaunchedEffect(routeData.mealId) {
-                        if (routeData.isSelectionMode) {
-                            mealRegisterViewModel.initMealType(FoodPages.valueOf(routeData.mealId))
-                        }
-                    }
-                    var selectedIdToReturn by remember { mutableStateOf<Int?>(null) }
-                    LaunchedEffect(mealRegisterViewModel.uiState.isSuccess) {
-                        if (mealRegisterViewModel.uiState.isSuccess) {
-                            mealRegisterViewModel.resetSuccessState()
-                            selectedIdToReturn?.let { id ->
-                                navController.previousBackStackEntry?.savedStateHandle?.apply {
-                                    set("registered_meal", routeData.mealId)
-                                    set("registered_recipe_id", id)
-                                }
-                            }
-                            navController.popBackStack()
-                        }
-                    }
-                    RecipeScreenRoot(
-                        viewModel = viewModel,
-                        isSelectionMode = routeData.isSelectionMode,
-                        onRecipeClick = { recipeId ->
-                            navController.navigate(Route.PublicationScreen(recipeId = recipeId))
-                        },
-                        onConfirmSelection = { selectedRecipeId ->
-                            selectedIdToReturn = selectedRecipeId
-                            val selectedRecipe = viewModel.uiState.value.recipes.find { it.id == selectedRecipeId }
-                            if (selectedRecipe != null) {
-                                mealRegisterViewModel.onSaveExistingRecipe(selectedRecipe)
-                            }
-                        },
-                        onNavigateToCreateRecipe = {
-                            navController.navigate(Route.CreateRecipeScreen(mealId = FoodPages.NONE.name))
-                        },
-                        onNavigateBack = {
-                            navController.popBackStack()
-                        },
-                        onNavigateToHome = {
-                            navController.navigate(Route.HomeScreen) {
-                                popUpTo<Route.HomeScreen> { inclusive = true }
-                            }
-                        },
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
-                composable<Route.CreateRecipeScreen> { backStackEntry ->
-                    val routeData = backStackEntry.toRoute<Route.CreateRecipeScreen>()
-                    val foodPage = FoodPages.valueOf(routeData.mealId)
-
-                    val viewModel: MealRegisterViewModel = viewModel {
-                        MealRegisterViewModel(repository = containerRepo.mealRegisterRepoInstance)
-                    }
-
-                    LaunchedEffect(foodPage) {
-                        viewModel.initMealType(foodPage)
-                    }
-
-                    LaunchedEffect(viewModel.uiState.isSuccess) {
-                        if (viewModel.uiState.isSuccess) {
-                            viewModel.resetSuccessState()
-                            if (foodPage != FoodPages.NONE) {
-                                navController.previousBackStackEntry?.savedStateHandle?.apply {
-                                    set("registered_meal", foodPage.name)
-                                    set("registered_recipe_id", viewModel.uiState.savedRecipeId ?: 0)
-                                }
-                            }
-                            navController.popBackStack()
-                        }
-                    }
-                    CreateRecipeScreenRoot(
-                        foodPage = foodPage,
-                        viewModel = viewModel,
-                        onNavigateBack = {
-                            navController.popBackStack()
-                        },
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
-                composable<Route.SearchScreen> { // Se instancia el ViewModel pasando las dependencias de tu contenedor
-                    val viewModel: SearchViewModel = viewModel {
-                        SearchViewModel(repository = containerRepo.searchRepoInstance)
-                    }
-                    SearchScreenRoot(
-                        viewModel = viewModel,
-                        onRecipeClick = { recipeId ->
-                            navController.navigate(Route.PublicationScreen(recipeId = recipeId))
-                        },
-                        onNavigateToHome = {
-                            navController.navigate(Route.HomeScreen){
-                                popUpTo<Route.HomeScreen> {inclusive = true}
-                            }
-                        },
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
-                composable<Route.PublicationScreen>{backStackEntry ->
-                    val routeData = backStackEntry.toRoute<Route.PublicationScreen>()
-                    val recipeId = routeData.recipeId
-
-                    val viewModel: PublicationViewModel = viewModel {
-                        PublicationViewModel(recipeRepository = containerRepo.recipeRepoInstance,
-                            session = containerRepo.sessionInstance)
-                    }
-
-                    PublicationScreenRoot(
-                        recipeId = recipeId,
-                        viewModel = viewModel,
-                        onNavigateToHome = {
-                            navController.navigate(Route.HomeScreen){
-                                popUpTo<Route.HomeScreen> {inclusive = true}
-                            }
-                        },
-                        // Gestion del boton de atras(Solo sale en desktop)
-                        showBackButton = showBackButton,
-                        onNavigateBack = { navController.popBackStack() },
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
-                composable<Route.ProfileScreen> { backStackEntry ->
-                    val routeData = backStackEntry.toRoute<Route.ProfileScreen>()
-                    val targetUsername = routeData.username ?: currentUsername ?: ""
-
-                    val viewModel: ProfileViewModel = viewModel(key = targetUsername) {
-                        ProfileViewModel(
-                            targetUsername = targetUsername,
-                            currentUsername = currentUsername,
-                            userRepository = containerRepo.profileRepoInstance,
-                            recipeRepository = containerRepo.recipeRepoInstance
-                        )
-                    }
-
-                    ProfileScreenRoot(
-                        viewModel = viewModel,
-                        onRecipeClick = { recipeId ->
-                            navController.navigate(Route.PublicationScreen(recipeId = recipeId))
-                        },
-                        onSettingsClick = {
-                            navController.navigate(Route.SettingsScreen) {
-                                launchSingleTop = true
-                            }
-                        },
-                        onNavigateToHome = {
-                            navController.navigate(Route.HomeScreen) {
-                                popUpTo<Route.HomeScreen> { inclusive = true }
-                            }
-                        },
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
-
-                composable<Route.SettingsScreen> {
-                    val viewModel: SettingsViewModel = viewModel {
-                        SettingsViewModel(
-                            authRepo = containerRepo.authRepoInstance
-                        )
-                    }
-                    SettingsScreenRoot(
-                        viewModel = viewModel,
-                        onNavigateToPersonalData = {
-                            navController.navigate(Route.PersonalDataScreen)
-                        },
-                        onBackClick = {
-                            navController.popBackStack()
-                        },
-                        onLanguageClick = onLanguageClick,
-                        selectedThemeMode = themeMode,
-                        onThemeModeChange = { containerRepo.setThemeMode(it) },
-                        onAboutClick = {
-                            navController.navigate(Route.AboutScreen)
-                        }
-                    )
-                }
-
-                composable<Route.PersonalDataScreen> {
-
-                    val viewModel: SettingsViewModel = viewModel {
-                        SettingsViewModel(
-                            authRepo = containerRepo.authRepoInstance
-                        )
-                    }
-
-                    PersonalDataScreenRoot(
-                        viewModel = viewModel,
-                        onBackClick = {
-                            navController.popBackStack()
-                        }
-                    )
-                }
-
-                composable<Route.AboutScreen> {
-                    AboutScreen(
-                        onBackClick = {
-                            navController.popBackStack()
-                        }
-                    )
-                }
-            }
-        }
-    }
         }
     }
 }
+
+

@@ -88,16 +88,15 @@ fun SettingsScreen(
     onLanguageClick: (String) -> Unit,
     selectedThemeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit,
-    onAboutClick: () -> Unit
+    onAboutClick: () -> Unit,
+
 ) {
 
-    var showLanguageDialog by remember {
-        mutableStateOf(false)
-    }
+    // este variable es para saber cuando mostrar el LanguageDialog
+    var showLanguageDialog by remember { mutableStateOf(false) }
 
-    var showAppearanceDialog by remember {
-        mutableStateOf(false)
-    }
+    // este variable es para saber cuando mostrar el LanguageDialog
+    var showAppearanceDialog by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier

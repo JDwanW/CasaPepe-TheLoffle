@@ -33,9 +33,9 @@ import theloffle.shared.generated.resources.about_history_title
 import theloffle.shared.generated.resources.about_title
 import theloffle.shared.generated.resources.about_version
 import theloffle.shared.generated.resources.arrow_back
-
-
-
+import theloffle.shared.generated.resources.settings_about
+import theloffle.shared.generated.resources.settings_change_password
+import theloffle.shared.generated.resources.settings_title
 
 
 @Composable
@@ -70,8 +70,9 @@ fun AboutScreen(
 
             Text(
                 text = stringResource(Res.string.about_title),
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold
+                fontSize = 26.sp,
+                fontWeight = FontWeight.Bold,
+                color = AppColors.textPrimary
             )
         }
 

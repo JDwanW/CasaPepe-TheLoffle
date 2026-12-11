@@ -150,4 +150,12 @@
     <string name="about_history_text_2">Wir möchten dir helfen, neue Rezepte zu entdecken, Inspiration in der Küche zu finden und Freude daran zu haben, deine Lieblingsgerichte zuzubereiten.</string>
     <string name="about_footer">Mit ♥ und Leidenschaft fürs Kochen gemacht.</string>
     <string name="about_back">Zurück</string>
+
+    <!-- ChangePasswordScreen -->
+    <string name="change_password_current">Aktuelles Passwort</string>
+    <string name="change_password_new">Neues Passwort</string>
+    <string name="change_password_confirm">Neues Passwort bestätigen</string>
+    <string name="change_password_mismatch">Die Passwörter stimmen nicht überein.</string>
+    <string name="change_password_success">Dein Passwort wurde geändert.</string>
+    <string name="change_password_failed">Dein Passwort konnte nicht geändert werden. Versuche es erneut.</string>
 </resources>

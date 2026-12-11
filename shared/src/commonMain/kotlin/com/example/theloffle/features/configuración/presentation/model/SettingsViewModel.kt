@@ -17,6 +17,12 @@ data class PersonalDataUiState(
     val isLoading: Boolean = false,
     val errorMessage: String? = null
 )
+
+// Estado del formulario de cambio de contraseña
+data class ChangePasswordUiState(
+    val isLoading: Boolean = false,
+    val isSuccess: Boolean? = null
+)
 class SettingsViewModel(
     private val authRepo: AuthRepo
 ) : ViewModel() {
@@ -25,6 +31,13 @@ class SettingsViewModel(
 
     val personalDataUiState: StateFlow<PersonalDataUiState> =
         _personalDataUiState.asStateFlow()
+
+    // El ViewModel actualiza este estado al solicitar el cambio y al recibir el resultado
+    private val _changePasswordUiState = MutableStateFlow(ChangePasswordUiState())
+
+    // La pantalla observa el estado para mostrar el progreso o el resultado
+    val changePasswordUiState: StateFlow<ChangePasswordUiState> =
+        _changePasswordUiState.asStateFlow()
 
     //pasa la función al repository
     fun logout() {

@@ -149,4 +149,12 @@
     <string name="about_footer">用 ♥ 与对烹饪的热爱精心打造。</string>
     <string name="about_back">返回</string>
 
+    <!-- ChangePasswordScreen -->
+    <string name="change_password_current">当前密码</string>
+    <string name="change_password_new">新密码</string>
+    <string name="change_password_confirm">确认新密码</string>
+    <string name="change_password_mismatch">两次输入的新密码不一致。</string>
+    <string name="change_password_success">密码已更改。</string>
+    <string name="change_password_failed">无法更改密码，请重试。</string>
+
 </resources>
