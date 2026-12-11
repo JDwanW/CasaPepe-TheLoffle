@@ -2,15 +2,14 @@ package com.example.theloffle.features.diario.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -62,7 +61,14 @@ fun HomeScreenRoot(
         modifier = modifier
     )
 }
-
+/*
+* Esta es la pantalla principal de la app en la que queremos mostrar los siguientes elementos:
+* 1. Logo de la App sin action para volver a HomeScreen
+* 2. RegisterBlock: aqui es donde podremos crear o escoger una receta para una comida
+* 3. ScrollBlock: aqui mostraremos las publicaciones mas recientes y recomendados para el usuario
+* 4. NavigationBar: se vera este bar en esta pantalla como esta definido en App.kt
+* 5. mealForBottomSheet: esta es la mini-pantalla que saldria en caso de que se le de a alguno de los registerBlock
+* */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun HomeScreen(
@@ -74,30 +80,85 @@ private fun HomeScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Column(
-            modifier = Modifier.padding(horizontal = 26.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp)
+        BoxWithConstraints(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
         ) {
-            Header()
-            RegisterBlock(
-                registeredMeals = uiState.registeredMeals,
-                onRegisterMealClick = { foodPage ->
-                    mealForBottomSheet = foodPage
-                    onAction(HomeAction.OnMealSelected(foodPage))
-                },
-                onRegisteredMealClick = { recipeId -> onAction(HomeAction.OnPublicationClick(recipeId)) },
-                modifier = Modifier.height(80.dp)
-            )
+            /*
+            * Dependiendo del widht del dispositivo mostraremos el logo y el registerblock en una unica fila o en distintas
+            * El if seria para pantallas de portatil/pc
+            * El else ya seria para dispositivos con un width mas reducido -> moviles/tablets...
+            * En ambos se muestra la misma informacion pero con una diferencia
+            *       - If: unica fila : row + registerBlock
+            *       - Else: dos filas: row y registerBlock
+            * y luego el scrollBlock
+            */
+            if (maxWidth >= 600.dp) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(150.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(24.dp)
+                ) {
+                    Box(
+                        modifier = Modifier.weight(1f),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Header()
+                    }
+                    Box(
+                        modifier = Modifier.weight(1f),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        RegisterBlock(
+                            registeredMeals = uiState.registeredMeals,
+                            onRegisterMealClick = { foodPage ->
+                                mealForBottomSheet = foodPage
+                                onAction(HomeAction.OnMealSelected(foodPage))
+                            },
+                            onRegisteredMealClick = { recipeId ->
+                                onAction(HomeAction.OnPublicationClick(recipeId))
+                            },
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    }
+                }
+            } else {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Header()
+                    RegisterBlock(
+                        registeredMeals = uiState.registeredMeals,
+                        onRegisterMealClick = { foodPage ->
+                            mealForBottomSheet = foodPage
+                            onAction(HomeAction.OnMealSelected(foodPage))
+                        },
+                        onRegisteredMealClick = { recipeId ->
+                            onAction(HomeAction.OnPublicationClick(recipeId))
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            }
         }
         ScrollBlock(
             recipes = uiState.feedRecipes,
             onPublicationClick = { recipeId -> onAction(HomeAction.OnPublicationClick(recipeId)) },
-            onUserClick = { username -> onAction(HomeAction.OnUserClick(username))},
-            modifier = Modifier.fillMaxWidth().weight(1f)
+            onUserClick = { username -> onAction(HomeAction.OnUserClick(username)) },
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
         )
     }
+
     mealForBottomSheet?.let { selectedFoodPage ->
         ModalBottomSheet(
             onDismissRequest = { mealForBottomSheet = null },
@@ -116,9 +177,7 @@ private fun HomeScreen(
                     fontWeight = FontWeight.Bold,
                     color = AppColors.textPrimary
                 )
-
                 Spacer(modifier = Modifier.height(4.dp))
-
                 Button(
                     onClick = {
                         mealForBottomSheet = null
@@ -134,7 +193,6 @@ private fun HomeScreen(
                 ) {
                     Text("De mis listas", fontWeight = FontWeight.SemiBold)
                 }
-
                 OutlinedButton(
                     onClick = {
                         mealForBottomSheet = null
@@ -149,7 +207,6 @@ private fun HomeScreen(
                 ) {
                     Text("Crear receta", fontWeight = FontWeight.SemiBold)
                 }
-
                 Spacer(modifier = Modifier.height(16.dp))
             }
         }

@@ -1,6 +1,7 @@
 package com.example.theloffle.features.recetas.ui
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -22,6 +23,13 @@ import com.example.theloffle.features.recetas.presentation.PublicationViewModel
 import com.example.theloffle.features.recetas.presentation.RecipeViewModel
 import kotlinx.coroutines.launch
 
+/*
+* Esta es la pantalla dividida de recetas de la app en la que queremos mostrar los siguientes elementos:
+* Aqui lo que buscamos es:
+*   Tener dividida la pantalla en dos apartados:
+*   1ra mitad para la pantalla de RecipeScreen
+*   2da mitad para la pantalla de PublicationScreen
+* */
 @OptIn(ExperimentalMaterial3AdaptiveApi::class, ExperimentalComposeUiApi::class)
 @Composable
 fun RecipeListDetailScreen(
@@ -41,60 +49,66 @@ fun RecipeListDetailScreen(
         }
     }
 
-    ListDetailPaneScaffold(
-        directive = navigator.scaffoldDirective,
-        value = navigator.scaffoldValue,
-        modifier = modifier,
-        listPane = {
-            AnimatedPane {
-                RecipeScreenRoot(
-                    viewModel = recipeViewModel,
-                    isSelectionMode = false,
-                    onRecipeClick = { recipeId ->
-                        scope.launch {
-                            navigator.navigateTo(ListDetailPaneScaffoldRole.Detail, recipeId)
-                        }
-                    },
-                    onNavigateToCreateRecipe = onNavigateToCreateRecipe,
-                    onNavigateToHome = onNavigateToHome
-                )
-            }
-        },
-        detailPane = {
-            AnimatedPane {
-                val selectedRecipeId = navigator.currentDestination?.contentKey
-                if (selectedRecipeId != null) {
-                    val detailViewModel = remember(selectedRecipeId) {
-                        PublicationViewModel(
-                            recipeRepository = recipeRepository,
-                            session = session
-                        )
-                    }
+    BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+        val halfWidth = maxWidth / 2
 
-                    PublicationScreenRoot(
-                        recipeId = selectedRecipeId,
-                        viewModel = detailViewModel,
-                        onNavigateToHome = onNavigateToHome,
-                        showBackButton = navigator.canNavigateBack(),
-                        onNavigateBack = {
+        ListDetailPaneScaffold(
+            directive = navigator.scaffoldDirective,
+            value = navigator.scaffoldValue,
+            modifier = Modifier.fillMaxSize(),
+            listPane = {
+                AnimatedPane(
+                    modifier = Modifier.preferredWidth(halfWidth)
+                ) {
+                    RecipeScreenRoot(
+                        viewModel = recipeViewModel,
+                        isSelectionMode = false,
+                        onRecipeClick = { recipeId ->
                             scope.launch {
-                                navigator.navigateBack()
+                                navigator.navigateTo(ListDetailPaneScaffoldRole.Detail, recipeId)
                             }
-                        }
+                        },
+                        onNavigateToCreateRecipe = onNavigateToCreateRecipe,
+                        onNavigateToHome = onNavigateToHome
                     )
-                } else {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = "Selecciona una receta para ver los detalles",
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                }
+            },
+            detailPane = {
+                AnimatedPane {
+                    val selectedRecipeId = navigator.currentDestination?.contentKey
+                    if (selectedRecipeId != null) {
+                        val detailViewModel = remember(selectedRecipeId) {
+                            PublicationViewModel(
+                                recipeRepository = recipeRepository,
+                                session = session
+                            )
+                        }
+
+                        PublicationScreenRoot(
+                            recipeId = selectedRecipeId,
+                            viewModel = detailViewModel,
+                            onNavigateToHome = onNavigateToHome,
+                            showBackButton = navigator.canNavigateBack(),
+                            onNavigateBack = {
+                                scope.launch {
+                                    navigator.navigateBack()
+                                }
+                            }
                         )
+                    } else {
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "Selecciona una receta para ver los detalles",
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     }
                 }
             }
-        }
-    )
+        )
+    }
 }

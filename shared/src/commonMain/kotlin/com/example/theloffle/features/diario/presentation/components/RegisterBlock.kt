@@ -3,14 +3,14 @@ package com.example.theloffle.features.diario.presentation.components
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -30,6 +30,11 @@ import theloffle.shared.generated.resources.dinner
 import theloffle.shared.generated.resources.lunch
 import theloffle.shared.generated.resources.snack
 
+/*
+* Aqui creamos el RegisterBlock:
+* Lo que hacemos es crear X botones donde X lo determina la variable val meals,
+* depende de cuantas comidas metamos en esa lista
+* */
 @Composable
 fun RegisterBlock(
     registeredMeals: Map<FoodPages, Int>,
@@ -37,25 +42,25 @@ fun RegisterBlock(
     onRegisteredMealClick: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Box(
+    val meals = listOf(
+        Triple(FoodPages.BREAKFAST, "Desayuno", Res.drawable.breakfast),
+        Triple(FoodPages.SNACK1, "Merienda 1", Res.drawable.snack),
+        Triple(FoodPages.LUNCH, "Comida", Res.drawable.lunch),
+        Triple(FoodPages.SNACK2, "Merienda 2", Res.drawable.snack),
+        Triple(FoodPages.DINNER, "Cena", Res.drawable.dinner)
+    )
+    BoxWithConstraints(
         modifier = modifier
-            .fillMaxWidth()
-            .background(
-                Color.Transparent,
-                RoundedCornerShape(10.dp)
-            )
-            .navigationBarsPadding()
+            .background(Color.Transparent, RoundedCornerShape(10.dp))
+            .navigationBarsPadding(),
+        contentAlignment = Alignment.Center
     ) {
-        val meals = listOf(
-            Triple(FoodPages.BREAKFAST, "Desayuno", Res.drawable.breakfast),
-            Triple(FoodPages.SNACK1, "Merienda 1", Res.drawable.snack),
-            Triple(FoodPages.LUNCH, "Comida", Res.drawable.lunch),
-            Triple(FoodPages.SNACK2, "Merienda 2", Res.drawable.snack),
-            Triple(FoodPages.DINNER, "Cena", Res.drawable.dinner)
-        )
+        val spacing = 10.dp
+        val totalSpacing = spacing * (meals.size - 1)
+        val buttonSize = ((maxWidth - totalSpacing) / meals.size).coerceIn(44.dp, 60.dp)
         Row(
-            modifier = modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(spacing, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically
         ) {
             meals.forEach { (typeMeal, text, image) ->
@@ -63,9 +68,7 @@ fun RegisterBlock(
                 val isDone = registeredRecipeId != null
 
                 CreateRegisterButton(
-                    modifier = Modifier
-                        .weight(1f)
-                        .aspectRatio(1f),
+                    modifier = Modifier.size(buttonSize),
                     text = text,
                     image = image,
                     isDone = isDone,

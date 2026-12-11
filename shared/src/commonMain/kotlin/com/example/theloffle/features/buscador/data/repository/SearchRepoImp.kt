@@ -5,7 +5,6 @@ import com.example.theloffle.features.recetas.domain.model.Recipe
 import com.example.theloffle.features.recetas.domain.repository.RecipeRepo
 import com.example.theloffle.features.perfil.domain.model.User
 
-// Right now the list is hardcode but we can make it dynamilic from bbdd
 private val filters = listOf(
     "Española",
     "Italiana",
@@ -43,7 +42,6 @@ class SearchRepoImp(
         }
         return !exists
     }
-    // TODO("Search user by username or similars")
     override suspend fun searchUser(query: String): List<User> {
         return emptyList()
     }

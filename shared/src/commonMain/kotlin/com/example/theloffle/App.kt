@@ -4,9 +4,6 @@ import com.example.theloffle.di.DefaultAppContainer
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -17,6 +14,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import org.jetbrains.compose.resources.painterResource
+
+//THEME
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.foundation.isSystemInDarkTheme
 //APP DATA
 import com.example.theloffle.core.UI_System.theme.AppColors
@@ -26,9 +35,10 @@ import com.example.theloffle.core.UI_System.theme.LocalThemeMode
 import com.example.theloffle.core.UI_System.theme.ThemeMode
 import com.example.theloffle.features.diario.domain.model.FoodPages
 
-//ROUTE
+//ROUTE - NAVIGATION
 import com.example.theloffle.core.UI_System.components.BottomBarItem
 
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.toRoute
@@ -36,17 +46,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.NavigationRailItemDefaults
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
 //DATA BASE
 import com.example.theloffle.db.TheLoffleDatabase
 //RESOURCE IMAGE
@@ -59,10 +63,10 @@ import theloffle.shared.generated.resources.recipe_filled
 import theloffle.shared.generated.resources.recipe_unfilled
 import theloffle.shared.generated.resources.search_filled
 import theloffle.shared.generated.resources.search_unfilled
+//APP CONTAINER
+import com.example.theloffle.di.AppContainer
 //VIEW MODEL
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavHostController
-import com.example.theloffle.di.AppContainer
 //LOG-IN SCREEN
 import com.example.theloffle.features.inicio.presentation.model.LogInViewModel
 import com.example.theloffle.features.inicio.presentation.ui.LogInScreenRoot
@@ -97,9 +101,6 @@ import com.example.theloffle.features.configuración.presentation.model.Settings
 //PUBLICATION SCREEN
 import com.example.theloffle.features.recetas.ui.PublicationScreenRoot
 import com.example.theloffle.features.recetas.presentation.PublicationViewModel
-
-import org.jetbrains.compose.resources.painterResource
-
 @Composable
 @Preview
 // Pasamos el database como parametro
@@ -117,6 +118,10 @@ fun App(
     val containerRepo = remember(appContainer, database) {
         appContainer ?: DefaultAppContainer(database)
     }
+    /*
+    * Guardamos una instancia de si el usuario esta logeado y que username tiene este usuario
+    * en isLoggedIn y currentUsername
+    * */
     val isLoggedIn by containerRepo.authRepoInstance
         .isLoggedIn
         .collectAsState()
@@ -138,6 +143,17 @@ fun App(
     } else {
         false
     }
+    /*
+    * Creamos una lista de los botones que va a tener nuestro bottomBar/navigationBar con sus respectivos nombres e iconos
+    * Posteriormente llevaremos una variable showBottomBar para mostrar o no mostrar este bar dependiendo de si estas en que pantallas,
+    * no se muestra cuando estas en algunas de las que se ven abajo(es una negacion !)
+    * */
+    val bottomItems = listOf(
+        BottomBarItem(Route.HomeScreen, "Inicio", Res.drawable.main_filled, Res.drawable.main_unfilled),
+        BottomBarItem(Route.RecipeScreen(), "Recetas", Res.drawable.recipe_filled, Res.drawable.recipe_unfilled),
+        BottomBarItem(Route.SearchScreen, "Buscar", Res.drawable.search_filled, Res.drawable.search_unfilled),
+        BottomBarItem(Route.ProfileScreen(), "Perfil", Res.drawable.profile_filled, Res.drawable.profile_unfilled)
+    )
     val showBottomBar = !(
             currentDestination?.hasRoute<Route.PublicationScreen>() == true ||
             currentDestination?.hasRoute<Route.CreateRecipeScreen>() == true ||
@@ -148,13 +164,6 @@ fun App(
             isViewingOtherProfile
             )
 
-    val bottomItems = listOf(
-        BottomBarItem(Route.HomeScreen, "Inicio", Res.drawable.main_filled, Res.drawable.main_unfilled),
-        BottomBarItem(Route.RecipeScreen(), "Recetas", Res.drawable.recipe_filled, Res.drawable.recipe_unfilled),
-        BottomBarItem(Route.SearchScreen, "Buscar", Res.drawable.search_filled, Res.drawable.search_unfilled),
-        BottomBarItem(Route.ProfileScreen(), "Perfil", Res.drawable.profile_filled, Res.drawable.profile_unfilled)
-    )
-
     LaunchedEffect(toScreen) {
         toScreen?.let {
             navController.navigate(it) {
@@ -162,7 +171,9 @@ fun App(
             }
         }
     }
-
+    /*
+    * Aqui controlamos el theme que esta usando la aplicacion en este momento
+    * */
     val themeMode by containerRepo.themeMode.collectAsState()
     val systemDark = isSystemInDarkTheme()
     val palette = AppPalettes.forMode(themeMode, systemDark)
@@ -273,6 +284,11 @@ fun App(
         }
     }
 }
+/*
+* Aqui controlamos la navegacion/route de la app
+* Cada Screen tiene su propia Route con sus respetivas llamadas xRoot en la que pasamos
+* sus respectivos viewModels y sus Actions
+* */
 @Composable
 private fun AppNavHost(
     navController: NavHostController,
@@ -366,7 +382,6 @@ private fun AppNavHost(
                 val viewModel: RecipeViewModel = viewModel {
                     RecipeViewModel(repository = containerRepo.recipeRepoInstance)
                 }
-
                 if (routeData.isSelectionMode) {
                     val mealRegisterViewModel: MealRegisterViewModel = viewModel {
                         MealRegisterViewModel(repository = containerRepo.mealRegisterRepoInstance)

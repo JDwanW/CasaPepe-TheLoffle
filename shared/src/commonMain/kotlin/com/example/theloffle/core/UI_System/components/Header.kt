@@ -7,9 +7,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
@@ -31,6 +31,11 @@ import theloffle.shared.generated.resources.Res
 import theloffle.shared.generated.resources.logo100
 import theloffle.shared.generated.resources.logo100_blanco
 
+/*
+* Aqui creamos el Header:Logo
+* Tenemos las dos fuentes para probar pero al final decantamos por fontBold
+* Dependiendo del tema que se utilize en la app el logo se muestra en blanco o negro
+* */
 @Composable
 fun Header(
     onHomeClick: (() -> Unit)? = null,
@@ -51,8 +56,8 @@ fun Header(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(100.dp)
-            .padding(top = 50.dp),
+            .statusBarsPadding()
+            .padding(vertical = 12.dp),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {

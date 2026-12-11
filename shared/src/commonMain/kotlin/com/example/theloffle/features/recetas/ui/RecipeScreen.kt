@@ -83,7 +83,15 @@ fun RecipeScreenRoot(
         modifier = modifier
     )
 }
-
+/*
+* Esta es la pantalla del listado de recetas de la app en la que queremos mostrar los siguientes elementos:
+* 1. Logo de la App con action para volver a HomeScreen
+* 2. Opciones: tipos de recetas visibles y creacion de recetas
+* 3. Filtros: aqui mostraremos todos los filtros que tiene la aplicacion
+* 4. Recetas: aqui se mostraran:
+*       - No hay filtro: se motraran recetas random
+*       - Si hay filtro: se mostraran las recetas que tengan como minimos todos los filtros selecionados
+* */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun RecipeScreen(
@@ -94,6 +102,7 @@ private fun RecipeScreen(
     onNavigateToHome: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    // Aqui asignamos las opciones que tiene receta
     val collections = remember(isSelectionMode) {
         if (isSelectionMode) {
             listOf("Mis Recetas", "Publicadas", "Guardadas")
@@ -113,7 +122,10 @@ private fun RecipeScreen(
         Header(
             onHomeClick = if (isSelectionMode) null else onNavigateToHome
         )
-
+        /*
+        * Aqui se muestra en una unica row todas las opciones que tiene esta pantalla:
+        * Tipos: Mis Recetas, Publicadas, Guardadas y Crear Receta
+        * */
         SecondaryTabRow(
             selectedTabIndex = selectedCollectionIndex,
             modifier = Modifier.fillMaxWidth()
@@ -139,7 +151,9 @@ private fun RecipeScreen(
         }
 
         Spacer(modifier = Modifier.height(12.dp))
-
+        /*
+        * Aqui se muestra el listado de filtros que proporcionamos al usuario
+        *  */
         LazyRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             contentPadding = PaddingValues(vertical = 4.dp)
@@ -160,7 +174,10 @@ private fun RecipeScreen(
         }
 
         Spacer(modifier = Modifier.height(16.dp))
-
+        /*
+        * Aqui se muestra el listado de recetas:
+        * Nada si no tienes ninguna receta en esa opcion(Mis Recetas, Publicadas o Guardadas)
+        *  */
         when {
             uiState.isLoading -> {
                 Box(
@@ -190,7 +207,7 @@ private fun RecipeScreen(
             }
             else -> {
                 LazyVerticalGrid(
-                    columns = GridCells.Fixed(2),
+                    columns = GridCells.Adaptive(minSize = 180.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier.weight(1f)

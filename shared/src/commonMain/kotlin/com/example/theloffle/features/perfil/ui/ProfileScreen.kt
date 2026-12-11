@@ -76,7 +76,13 @@ fun ProfileScreenRoot(
         modifier = modifier
     )
 }
-
+/*
+* Esta es la pantalla del usuario de la app en la que queremos mostrar los siguientes elementos:
+* 1. Logo de la App con action para volver a HomeScreen
+* 2. Informacion del usuario: foto de perfil, nombre de usuario, numero de publicaciones
+* 3. Boton de ajustes: un boton que nos manda a la pantalla de configuracion
+* 4. Lista publicaciones: en caso de tener publicaciones se mostrarian aqui
+* */
 @Composable
 private fun ProfileScreen(
     uiState: ProfileUiState,
@@ -86,7 +92,7 @@ private fun ProfileScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(horizontal = 24.dp, vertical = 16.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Header(onHomeClick = {onAction(ProfileAction.OnNavigateToHome)})
@@ -219,7 +225,7 @@ private fun ProfileScreen(
             }
             else -> {
                 LazyVerticalGrid(
-                    columns = GridCells.Fixed(2),
+                    columns = GridCells.Adaptive(minSize = 180.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier.weight(1f)

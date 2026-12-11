@@ -19,6 +19,10 @@ import com.example.theloffle.features.diario.presentation.MealRegisterAction
 import com.example.theloffle.features.diario.presentation.MealRegisterViewModel
 import com.example.theloffle.features.recetas.ui.components.RecipeDetailLayout
 
+/*
+* Esta es la pantalla de la creacion(recetas) de la app en la que queremos mostrar los siguientes elementos:
+* 1. Llamamos a RecipeDetailLayout
+* */
 @Composable
 fun CreateRecipeScreenRoot(
     foodPage: FoodPages,
