@@ -46,4 +46,19 @@ class AuthLocalDataSource(
             users.forEach { insert(it) }
         }
     }
+
+    // Actualiza la contraseña si la actual coincide con la del usuario
+    fun changePassword(
+        username: String,
+        currentPassword: String,
+        newPassword: String
+    ): Boolean {
+        val result = database.userQueries.updatePassword(
+            newPassword = newPassword,
+            username = username,
+            currentPassword = currentPassword
+        )
+
+        return result.value == 1L
+    }
 }

@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.update
+import kotlin.coroutines.cancellation.CancellationException
 
 data class PersonalDataUiState(
     val name: String = "",
@@ -82,6 +83,24 @@ class SettingsViewModel(
                         errorMessage = e.message ?: "Error al cargar los datos"
                     )
                 }
+            }
+        }
+    }
+
+
+    fun changePassword(currentPassword: String, newPassword: String) {
+        // Evita enviar la solicitud dos veces.
+        if (_changePasswordUiState.value.isLoading) return
+        _changePasswordUiState.value = ChangePasswordUiState(isLoading = true)
+
+        viewModelScope.launch {
+            try {
+                val success = authRepo.changePassword(currentPassword, newPassword)
+                _changePasswordUiState.value = ChangePasswordUiState(isSuccess = success)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _changePasswordUiState.value = ChangePasswordUiState(isSuccess = false)
             }
         }
     }

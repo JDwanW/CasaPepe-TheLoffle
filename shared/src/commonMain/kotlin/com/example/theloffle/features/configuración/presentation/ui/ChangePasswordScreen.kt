@@ -35,7 +35,7 @@ fun ChangePasswordScreenRoot(
 
     ChangePasswordScreen(
         backClick = backClick,
-        onChangePassword = { _, _ -> },
+        onChangePassword = viewModel::changePassword,
         isLoading = uiState.isLoading,
         isSuccess = uiState.isSuccess
     )

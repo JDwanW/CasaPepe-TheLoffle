@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.theloffle.core.UI_System.theme.AppColors
 import com.example.theloffle.features.configuración.presentation.model.PersonalDataUiState
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -54,14 +55,15 @@ fun PersonalDataScreen(
                     .align(Alignment.CenterStart)
                     .size(40.dp)
                     .clickable { onBackClick() },
-                tint = Color.Black
+                tint = AppColors.settingsGray
             )
 
             //Titúlo de la pagina -> Configuración
             Text(
-                text = stringResource(Res.string.auth_password),
+                text = stringResource(Res.string.personal_data_title),
                 fontSize = 24.sp,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                color = AppColors.textPrimary
             )
         }
 

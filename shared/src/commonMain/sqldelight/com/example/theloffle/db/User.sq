@@ -33,3 +33,10 @@ SELECT * FROM Users WHERE email = :email;
 insertUser:
 INSERT INTO Users(email, password, username, name, surname, profile_photo) -- Id es automatico
 VALUES (:email, :password, :username, :name, :surname, :profile_photo);
+
+-- Cambia la contraseña solo si la contraseña actual coincide
+updatePassword:
+UPDATE Users
+SET password = :newPassword
+WHERE username = :username
+  AND password = :currentPassword;

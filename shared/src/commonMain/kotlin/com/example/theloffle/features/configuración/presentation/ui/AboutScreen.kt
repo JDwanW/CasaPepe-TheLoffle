@@ -45,7 +45,6 @@ fun AboutScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
             .statusBarsPadding()
             .padding(horizontal = 20.dp)
     ) {
@@ -63,7 +62,7 @@ fun AboutScreen(
                 modifier = Modifier
                     .size(40.dp)
                     .clickable { onBackClick() },
-                tint = Color.Black
+                tint = AppColors.settingsGray
             )
 
             Spacer(modifier = Modifier.width(20.dp))
