@@ -26,11 +26,13 @@ import org.jetbrains.compose.resources.stringResource
 import theloffle.shared.generated.resources.*
 
 
+// Conecta el formulario con el SettingsViewModel
 @Composable
 fun ChangePasswordScreenRoot(
     viewModel: SettingsViewModel,
     backClick: () -> Unit
 ) {
+    // Cuando cambia el estado, la pantalla muestra el progreso o el resultado
     val uiState by viewModel.changePasswordUiState.collectAsState()
 
     ChangePasswordScreen(
@@ -58,6 +60,7 @@ fun ChangePasswordScreen(
             newPassword.isNotBlank() &&
             newPassword == confirmPassword
 
+    // Vaciamos los tres campos cuando el cambio se completa correctamente
     LaunchedEffect(isSuccess) {
         if (isSuccess == true) {
             currentPassword = ""
@@ -87,11 +90,13 @@ fun ChangePasswordScreen(
 
         Spacer(Modifier.height(24.dp))
 
+        // Reutilizamos este campo para las tres contraseñas y ocultamos los caracteres en pantalla
         when {
             isLoading -> {
                 CircularProgressIndicator(color = AppColors.textPrimary)
             }
 
+            // Si el cambio se ha guardado, mostramos la confirmación
             isSuccess == true -> {
                 Image(
                     painter = painterResource(Res.drawable.circle_confirmation),
@@ -107,6 +112,7 @@ fun ChangePasswordScreen(
                 )
             }
 
+            // Mostramos el formulario al entrar y también si hay que reintentar el cambio
             else -> {
                 PasswordField(
                     value = currentPassword,
@@ -130,7 +136,7 @@ fun ChangePasswordScreen(
                     label = Res.string.change_password_confirm,
                     isError = passwordsMismatch
                 )
-
+                // Este aviso aparece al escribir, antes de enviar el formulario
                 if (passwordsMismatch) {
                     Text(
                         text = stringResource(Res.string.change_password_mismatch),
@@ -140,6 +146,7 @@ fun ChangePasswordScreen(
                     )
                 }
 
+                // Este error aparece cuando el ViewModel comunica que el cambio ha fallado
                 if (isSuccess == false) {
                     Text(
                         text = stringResource(Res.string.change_password_failed),
@@ -150,6 +157,7 @@ fun ChangePasswordScreen(
 
                 Spacer(Modifier.height(24.dp))
 
+                // Enviamos la contraseña actual y la nueva. La confirmación solo se usa en el formulario
                 Button(
                     onClick = { onChangePassword(currentPassword, newPassword) },
                     enabled = canSubmit,
@@ -177,7 +185,7 @@ fun ChangePasswordScreen(
         }
     }
 }
-
+// Reutilizamos este campo para las tres contraseñas y ocultamos los caracteres en pantalla
 @Composable
 private fun PasswordField(
     value: String,

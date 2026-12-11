@@ -93,7 +93,7 @@ fun AboutScreen(
 
         Spacer(modifier = Modifier.height(40.dp))
 
-        // Geschichte
+        // historia de TheLöffel
         Text(
             text = stringResource(Res.string.about_history_title),
             fontSize = 19.sp,
@@ -102,6 +102,7 @@ fun AboutScreen(
 
         Spacer(modifier = Modifier.height(14.dp))
 
+        // historia de theLöffel texto1
         Text(
             text = stringResource(Res.string.about_history_text_1),
             fontSize = 15.sp,
@@ -111,6 +112,7 @@ fun AboutScreen(
 
         Spacer(modifier = Modifier.height(20.dp))
 
+        // historia de theLöffel texto2
         Text(
             text = stringResource(Res.string.about_history_text_2),
             fontSize = 15.sp,

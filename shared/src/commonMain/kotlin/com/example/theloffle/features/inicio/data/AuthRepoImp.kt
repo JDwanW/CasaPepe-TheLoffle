@@ -132,20 +132,22 @@ class AuthRepoImp(
         }
     }
 
+    // cambia la contraseña del usuario si la contraseña actual es correcta
     override suspend fun changePassword(
         currentPassword: String,
         newPassword: String
     ): Boolean {
+        // using the active session to identify the account
         val username = session.current.value ?: return false
         if (newPassword.isBlank()) return false
 
         return if (localDataSource != null) {
             withContext(workDispatcher) {
-                // Solo se cambia la contraseña si coincide con la actual.
+                // Solo se cambia la contraseña si coincide con la actual
                 localDataSource.changePassword(username, currentPassword, newPassword)
             }
         } else {
-            // Si no hay base de datos, actualizamos el usuario en memoria.
+            // Si no hay base de datos, actualizamos el usuario en memoria
             val index = users.indexOfFirst { user ->
                 user.username == username && user.password == currentPassword
             }
